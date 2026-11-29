@@ -88,6 +88,12 @@ levar o aluno à página da disciplina.
 - CORS_ALLOWED_ORIGINS: opcional, com os endereços do frontend autorizados a
   chamar a API pelo navegador, separados por vírgula. O padrão é
   http://localhost:5173. Veja a seção CORS abaixo.
+- CANCHA_ADMIN_EMAIL e CANCHA_ADMIN_SENHA: opcionais. Quando as duas estão
+  definidas e ainda não existe nenhum Administrador, a API cria o primeiro ao
+  iniciar, com a senha guardada só como hash BCrypt. A senha precisa ter pelo
+  menos 8 caracteres e o e-mail não pode pertencer a outra conta.
+  CANCHA_ADMIN_NOME (opcional) define o nome; o padrão é "Administrador".
+  Nunca coloque esses valores no repositório.
 
 Para executar pela IDE, configure essas variáveis no campo de variáveis
 de ambiente da configuração de execução. Pelo terminal, forneça-as na
@@ -97,17 +103,21 @@ Os testes utilizam um segredo exclusivo de testes definido em
 src/test/resources/application.yml e não exigem JWT_SECRET no terminal.
 
 ### Estado da implementação
-POST /auth/login autentica alunos cadastrados por e-mail e senha, comparando a senha com o hash BCrypt armazenado. Em caso de sucesso, retorna {"token": "..."}.
+POST /auth/login autentica contas de qualquer perfil por e-mail e senha, comparando a senha com o hash BCrypt armazenado. Em caso de sucesso, retorna {"token": "..."}.
 
 Credenciais incorretas retornam HTTP 401 com a mensagem "E-mail ou senha inválidos". Campos inválidos retornam HTTP 400.
 
-GET /me exige um token válido e retorna id, nome, email e matriculaUnB do aluno autenticado, sem expor senha ou hash.
+GET /me exige um token válido e retorna id, nome, email, matriculaUnB (só para alunos) e papel da conta autenticada, sem expor senha ou hash.
 
 Os alunos do seed podem realizar login em desenvolvimento com as credenciais descritas na seção de dados de exemplo.
 
-A emissão e a validação dos tokens estão implementadas. O login com
-e-mail e senha e o endpoint GET /me serão entregues em tarefa separada.
-Os alunos do seed ainda não podem realizar login.
+### Perfis e autorização
+
+Há três perfis (`papel`): `ALUNO`, `REPRESENTANTE_ESCOLAR` e `ADMINISTRADOR_SISTEMA`. O token emitido no login leva o perfil na claim `papel`, para o frontend saber quem entrou. Na API, a cada requisição a conta do token é lida do banco e o perfil **atual** vira a autoridade `ROLE_<papel>`: assim a troca de perfil, a desativação e a exclusão feitas pelo Administrador valem na hora, mesmo para tokens já emitidos (conta desativada ou excluída recebe 401). As regras de acesso usam `hasRole(...)` na configuração de segurança ou `@PreAuthorize("hasRole('REPRESENTANTE_ESCOLAR')")` nos controllers.
+
+As rotas em `/admin/**` são exclusivas do Administrador: outros perfis recebem HTTP 403.
+
+A migration V12 cria as tabelas dos dois perfis novos, o estado `ativo` das contas (toda conta nasce ativa) e a autoria (`autor_id`) das entregas e dos materiais, vazia na carga de exemplo.
 
 ### CORS
 
@@ -210,6 +220,8 @@ A implementação AlunoAutenticadoAtual obtém o ID do aluno pelo campo subject 
 A seleção de aluno fixo por CANCHA_ALUNO_PROVISORIO_EMAIL foi removida.
 
 Para consultar GET /disciplinas, envie Authorization: Bearer <token>.
+
+Conta de Representante ou de Administrador recebe 403 nas rotas do aluno (a conta é válida, só não é de aluno).
 
 ## Formato de erro
 

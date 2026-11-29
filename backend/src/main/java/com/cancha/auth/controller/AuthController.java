@@ -4,6 +4,7 @@ import com.cancha.auth.dto.AlunoResponse;
 import com.cancha.auth.dto.CadastroRequest;
 import com.cancha.auth.dto.LoginRequest;
 import com.cancha.auth.dto.LoginResponse;
+import com.cancha.auth.dto.UsuarioResponse;
 import com.cancha.auth.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -38,15 +39,15 @@ public class AuthController {
         return service.cadastrar(request);
     }
 
-    @Operation(summary = "Autentica o aluno e retorna um token JWT")
+    @Operation(summary = "Autentica a conta e retorna um token JWT com o perfil de acesso")
     @PostMapping("/auth/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return service.login(request);
     }
 
-    @Operation(summary = "Consulta o perfil do aluno autenticado")
+    @Operation(summary = "Consulta a conta autenticada, com o perfil de acesso")
     @GetMapping("/me")
-    public AlunoResponse me() {
+    public UsuarioResponse me() {
         return service.me();
     }
 }

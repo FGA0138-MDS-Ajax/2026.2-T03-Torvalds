@@ -10,6 +10,7 @@ import com.cancha.auth.dto.CadastroRequest;
 import com.cancha.auth.exception.CadastroDuplicadoException;
 import com.cancha.auth.model.Aluno;
 import com.cancha.auth.repository.AlunoRepository;
+import com.cancha.auth.repository.UsuarioRepository;
 import com.cancha.auth.security.JwtService;
 import com.cancha.discipline.model.Disciplina;
 import com.cancha.discipline.repository.DisciplinaRepository;
@@ -28,10 +29,11 @@ class AuthServiceCadastroTest {
   private final AuthService service =
       new AuthService(
           alunos,
+          mock(UsuarioRepository.class),
           disciplinas,
           matriculas,
           mock(JwtService.class),
-          mock(AlunoAtual.class));
+          mock(UsuarioAutenticado.class));
 
   @BeforeEach
   void prepararCadastro() {

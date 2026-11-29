@@ -1,6 +1,7 @@
 package com.cancha.agenda.model;
 
 import com.cancha.discipline.model.Disciplina;
+import com.cancha.auth.model.Usuario;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -57,4 +58,17 @@ public class Entrega {
   public void setTipo(String tipo) { this.tipo = tipo; }
   public LocalDateTime getPrazo() { return prazo; }
   public void setPrazo(LocalDateTime prazo) { this.prazo = prazo; }
+
+  /** Quem publicou; vazio na carga de exemplo (V12, US11). */
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "autor_id")
+  private Usuario autor;
+
+  public Usuario getAutor() {
+    return autor;
+  }
+
+  public void setAutor(Usuario autor) {
+    this.autor = autor;
+  }
 }

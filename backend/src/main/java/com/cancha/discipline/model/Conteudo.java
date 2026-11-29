@@ -1,5 +1,6 @@
 package com.cancha.discipline.model;
 
+import com.cancha.auth.model.Usuario;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -63,6 +64,18 @@ public class Conteudo {
     return titulo;
   }
 
+  public void setTitulo(String titulo) {
+    this.titulo = titulo;
+  }
+
+  public void setTipo(String tipo) {
+    this.tipo = tipo;
+  }
+
+  public void setUrlOuArquivo(String urlOuArquivo) {
+    this.urlOuArquivo = urlOuArquivo;
+  }
+
   public String getTipo() {
     return tipo;
   }
@@ -73,5 +86,18 @@ public class Conteudo {
 
   public LocalDate getDataPublicacao() {
     return dataPublicacao;
+  }
+
+  /** Quem publicou; vazio na carga de exemplo (V12, US11). */
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "autor_id")
+  private Usuario autor;
+
+  public Usuario getAutor() {
+    return autor;
+  }
+
+  public void setAutor(Usuario autor) {
+    this.autor = autor;
   }
 }
