@@ -25,7 +25,7 @@ class ProximasEntregasServiceTest {
 
   private static final Long ALUNO_ID = 1L;
   private static final DisciplinaResumoResponse COMPILADORES =
-      new DisciplinaResumoResponse(10L, "Compiladores", "2026.2", null);
+      new DisciplinaResumoResponse(10L, "Matemática", "2026.2", null);
   private static final DisciplinaResumoResponse QUALIDADE =
       new DisciplinaResumoResponse(20L, "Qualidade", "2026.2", null);
 

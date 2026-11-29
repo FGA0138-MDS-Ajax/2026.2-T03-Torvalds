@@ -63,7 +63,7 @@ class PublicacaoIntegracaoTest {
     admin = usuarios.saveAndFlush(new Administrador("Admin", "admin@cancha.test", "hash"));
     aluno = usuarios.findByEmail("aluno1@cancha.test").orElseThrow();
     compiladores =
-        jdbc.queryForObject("select id from disciplina where nome = 'Compiladores'", Long.class);
+        jdbc.queryForObject("select id from disciplina where nome = 'Matemática'", Long.class);
     // O Administrador deu Matemática aos dois Representantes.
     for (Usuario rep : new Usuario[] {representante, outroRepresentante}) {
       jdbc.update(
@@ -229,7 +229,7 @@ class PublicacaoIntegracaoTest {
   void soMexeNasTurmasQueOAdministradorLheDeu() throws Exception {
     Long teoria =
         jdbc.queryForObject(
-            "select id from disciplina where nome = 'Teoria dos Números'", Long.class);
+            "select id from disciplina where nome = 'Física'", Long.class);
 
     mockMvc
         .perform(
@@ -326,7 +326,7 @@ class PublicacaoIntegracaoTest {
   void representanteMatriculaUmAlunoCadastradoQuePassaAVerATurma() throws Exception {
     Long teoria =
         jdbc.queryForObject(
-            "select id from disciplina where nome = 'Teoria dos Números'", Long.class);
+            "select id from disciplina where nome = 'Física'", Long.class);
     jdbc.update(
         "insert into disciplina_representante (disciplina_id, representante_id) values (?, ?)",
         teoria,
@@ -346,7 +346,7 @@ class PublicacaoIntegracaoTest {
         .andExpect(jsonPath("$.email").value("aluno1@cancha.test"));
     mockMvc
         .perform(get("/disciplinas").header("Authorization", bearer(aluno)))
-        .andExpect(jsonPath("$[?(@.nome == 'Teoria dos Números')]").isNotEmpty());
+        .andExpect(jsonPath("$[?(@.nome == 'Física')]").isNotEmpty());
 
     matricular(teoria, aluno.getId())
         .andExpect(status().isConflict())
@@ -366,7 +366,7 @@ class PublicacaoIntegracaoTest {
 
     Long teoria =
         jdbc.queryForObject(
-            "select id from disciplina where nome = 'Teoria dos Números'", Long.class);
+            "select id from disciplina where nome = 'Física'", Long.class);
     Long aluno2 = usuarios.findByEmail("aluno2@cancha.test").orElseThrow().getId();
     matricular(teoria, aluno2).andExpect(status().isForbidden());
     mockMvc
@@ -411,16 +411,16 @@ class PublicacaoIntegracaoTest {
         .perform(get("/representante/disciplinas").header("Authorization", bearer(representante)))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(1))
-        .andExpect(jsonPath("$[0].nome").value("Compiladores"));
+        .andExpect(jsonPath("$[0].nome").value("Matemática"));
     mockMvc
         .perform(
             get("/representante/disciplinas/" + compiladores)
                 .header("Authorization", bearer(representante)))
         .andExpect(status().isOk())
-        .andExpect(jsonPath("$.nome").value("Compiladores"))
+        .andExpect(jsonPath("$.nome").value("Matemática"))
         .andExpect(jsonPath("$.atividades[?(@.titulo == 'Lista 4')].minha").value(true))
         .andExpect(jsonPath("$.materiais[?(@.titulo == 'Slides da aula 5')].minha").value(false))
-        .andExpect(jsonPath("$.materiais[?(@.titulo == 'ANTLR')].minha").value(false));
+        .andExpect(jsonPath("$.materiais[?(@.titulo == 'GeoGebra')].minha").value(false));
   }
 
   private MockHttpServletRequestBuilder pedido(String rota) {

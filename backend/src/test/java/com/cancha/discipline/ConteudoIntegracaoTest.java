@@ -25,7 +25,7 @@ class ConteudoIntegracaoTest {
   @Test
   void alunoMatriculadoListaMateriaisDaDisciplina() throws Exception {
     Long alunoId = idDoAluno("aluno1@cancha.test");
-    Long disciplinaId = idDaDisciplina("Compiladores");
+    Long disciplinaId = idDaDisciplina("Matemática");
 
     mockMvc
         .perform(
@@ -33,17 +33,17 @@ class ConteudoIntegracaoTest {
                 .header("Authorization", "Bearer " + jwtService.emitir(alunoId)))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(2))
-        .andExpect(jsonPath("$[0].titulo").value("Introdução aos compiladores"))
-        .andExpect(jsonPath("$[0].tipo").value("Livro"))
-        .andExpect(jsonPath("$[0].urlOuArquivo").value("https://craftinginterpreters.com/"))
+        .andExpect(jsonPath("$[0].titulo").value("Khan Academy: Matemática"))
+        .andExpect(jsonPath("$[0].tipo").value("Vídeo"))
+        .andExpect(jsonPath("$[0].urlOuArquivo").value("https://pt.khanacademy.org/math"))
         .andExpect(jsonPath("$[0].dataPublicacao").exists())
-        .andExpect(jsonPath("$[1].titulo").value("ANTLR"));
+        .andExpect(jsonPath("$[1].titulo").value("GeoGebra"));
   }
 
   @Test
   void alunoSemMatriculaNaoPodeListarMateriaisDaDisciplina() throws Exception {
     Long alunoId = idDoAluno("aluno1@cancha.test");
-    Long disciplinaId = idDaDisciplina("Compiladores");
+    Long disciplinaId = idDaDisciplina("Matemática");
     jdbc.update(
         "delete from matricula where aluno_id = ? and disciplina_id = ?", alunoId, disciplinaId);
 

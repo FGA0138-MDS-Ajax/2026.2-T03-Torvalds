@@ -288,7 +288,7 @@ class AdministracaoIntegracaoTest {
 
   @Test
   void recusaDisciplinaRepetidaPeriodoInvalidoEDisciplinaInexistente() throws Exception {
-    String repetida = "{\"nome\": \"Compiladores\", \"periodoLetivo\": \"2026.2\"}";
+    String repetida = "{\"nome\": \"Matemática\", \"periodoLetivo\": \"2026.2\"}";
     mockMvc
         .perform(
             post("/admin/disciplinas")
@@ -298,7 +298,7 @@ class AdministracaoIntegracaoTest {
         .andExpect(status().isConflict());
     Long outra =
         jdbc.queryForObject(
-            "select id from disciplina where nome = 'Teoria dos Números'", Long.class);
+            "select id from disciplina where nome = 'Física'", Long.class);
     mockMvc
         .perform(
             put("/admin/disciplinas/" + outra)
@@ -345,7 +345,7 @@ class AdministracaoIntegracaoTest {
   @Test
   void escolheOsRepresentantesDaTurma() throws Exception {
     Long compiladores =
-        jdbc.queryForObject("select id from disciplina where nome = 'Compiladores'", Long.class);
+        jdbc.queryForObject("select id from disciplina where nome = 'Matemática'", Long.class);
 
     definirRepresentantes(compiladores, "[" + representante.getId() + "]")
         .andExpect(status().isOk())
@@ -353,7 +353,7 @@ class AdministracaoIntegracaoTest {
     mockMvc
         .perform(
             get("/representante/disciplinas").header("Authorization", bearer(representante)))
-        .andExpect(jsonPath("$[0].nome").value("Compiladores"));
+        .andExpect(jsonPath("$[0].nome").value("Matemática"));
 
     definirRepresentantes(compiladores, "[" + aluno.getId() + "]")
         .andExpect(status().isBadRequest())
@@ -369,7 +369,7 @@ class AdministracaoIntegracaoTest {
   @Test
   void representanteQueMudaDePerfilDeixaAsTurmas() throws Exception {
     Long compiladores =
-        jdbc.queryForObject("select id from disciplina where nome = 'Compiladores'", Long.class);
+        jdbc.queryForObject("select id from disciplina where nome = 'Matemática'", Long.class);
     definirRepresentantes(compiladores, "[" + representante.getId() + "]");
 
     mudarPapel(representante, "ALUNO").andExpect(status().isOk());

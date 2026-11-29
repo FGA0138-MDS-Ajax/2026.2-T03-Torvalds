@@ -25,7 +25,7 @@ class EntregaIntegracaoTest {
   @Test
   void alunoMatriculadoRecebeAtividadesOrdenadasComStatus() throws Exception {
     Long alunoId = idDoAluno("aluno1@cancha.test");
-    Long disciplinaId = idDaDisciplina("Compiladores");
+    Long disciplinaId = idDaDisciplina("Matemática");
 
     mockMvc
         .perform(
@@ -33,11 +33,11 @@ class EntregaIntegracaoTest {
                 .header("Authorization", "Bearer " + jwtService.emitir(alunoId)))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.length()").value(3))
-        .andExpect(jsonPath("$[0].titulo").value("Lista 2: análise léxica"))
+        .andExpect(jsonPath("$[0].titulo").value("Lista 2: funções"))
         .andExpect(jsonPath("$[0].status").value("CONCLUIDA"))
-        .andExpect(jsonPath("$[1].titulo").value("Trabalho: analisador sintático"))
+        .andExpect(jsonPath("$[1].titulo").value("Trabalho: estatística da turma"))
         .andExpect(jsonPath("$[1].status").value("EM_ANDAMENTO"))
-        .andExpect(jsonPath("$[2].titulo").value("Prova 2 de Compiladores"))
+        .andExpect(jsonPath("$[2].titulo").value("Prova 2 de Matemática"))
         .andExpect(jsonPath("$[2].status").value("A_FAZER"))
         .andExpect(jsonPath("$[0].descricao").exists())
         .andExpect(jsonPath("$[0].tipo").value("Lista"))
@@ -47,7 +47,7 @@ class EntregaIntegracaoTest {
   @Test
   void alunoSemMatriculaRecebe403() throws Exception {
     Long alunoId = idDoAluno("aluno1@cancha.test");
-    Long disciplinaId = idDaDisciplina("Compiladores");
+    Long disciplinaId = idDaDisciplina("Matemática");
     jdbc.update(
         "delete from matricula where aluno_id = ? and disciplina_id = ?", alunoId, disciplinaId);
 

@@ -31,11 +31,7 @@ public class AuthService {
 
     private static final List<String> DISCIPLINAS_EXEMPLO =
             List.of(
-                    "Compiladores",
-                    "Gestão e Produção da Qualidade",
-                    "Projeto Integrador em Engenharia",
-                    "Teoria dos Números",
-                    "Métodos de Desenvolvimento de Software");
+                    "Matemática", "Português", "História", "Física", "Química");
 
     private final AlunoRepository alunos;
     private final UsuarioRepository usuarios;

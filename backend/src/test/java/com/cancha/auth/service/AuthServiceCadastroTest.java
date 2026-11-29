@@ -129,10 +129,10 @@ class AuthServiceCadastroTest {
 
   private List<Disciplina> disciplinasDeExemplo() {
     return List.of(
-        new Disciplina("Compiladores", "2026.2"),
-        new Disciplina("Gestão e Produção da Qualidade", "2026.2"),
-        new Disciplina("Projeto Integrador em Engenharia", "2026.2"),
-        new Disciplina("Teoria dos Números", "2026.2"),
-        new Disciplina("Métodos de Desenvolvimento de Software", "2026.2"));
+        new Disciplina("Matemática", "2026.2"),
+        new Disciplina("Português", "2026.2"),
+        new Disciplina("História", "2026.2"),
+        new Disciplina("Física", "2026.2"),
+        new Disciplina("Química", "2026.2"));
   }
 }

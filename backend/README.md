@@ -261,7 +261,7 @@ Devolve só as disciplinas em que o aluno da requisição está matriculado, em 
 
 ```json
 [
-  { "id": 3, "nome": "Compiladores", "periodoLetivo": "2026.2", "progressoPercentual": 0.0 }
+  { "id": 1, "nome": "Matemática", "periodoLetivo": "2026.2", "progressoPercentual": 0.0 }
 ]
 ```
 
@@ -276,7 +276,7 @@ Conta de Representante ou de Administrador recebe 403 nas rotas do aluno (a cont
 
 ### Quem matricula o aluno
 
-O aluno não escolhe nem cria disciplina: ao entrar, ele vê as turmas em que foi matriculado. O cadastro já matricula a conta nova nas cinco disciplinas de exemplo, como uma grade montada; nas outras turmas, quem matricula é o Representante da turma (ver "Rotas do Representante Escolar"). A migration V11 cria a tabela `disciplina_representante`, que diz quem cuida de cada turma.
+O aluno não escolhe nem cria disciplina: ao entrar, ele vê as turmas em que foi matriculado. O cadastro já matricula a conta nova nas cinco disciplinas de exemplo (Física, História, Matemática, Português e Química, renomeadas pela V13), como uma grade montada; nas outras turmas, quem matricula é o Representante da turma (ver "Rotas do Representante Escolar"). A migration V11 cria a tabela `disciplina_representante`, que diz quem cuida de cada turma.
 
 ## Formato de erro
 
