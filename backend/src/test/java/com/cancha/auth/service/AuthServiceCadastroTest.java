@@ -9,6 +9,8 @@ import static org.mockito.Mockito.when;
 import com.cancha.auth.dto.CadastroRequest;
 import com.cancha.auth.exception.CadastroDuplicadoException;
 import com.cancha.auth.model.Aluno;
+import com.cancha.auth.model.Papel;
+import com.cancha.auth.model.RepresentanteEscolar;
 import com.cancha.auth.repository.AlunoRepository;
 import com.cancha.auth.repository.UsuarioRepository;
 import com.cancha.auth.security.JwtService;
@@ -26,10 +28,11 @@ class AuthServiceCadastroTest {
   private final AlunoRepository alunos = mock(AlunoRepository.class);
   private final DisciplinaRepository disciplinas = mock(DisciplinaRepository.class);
   private final MatriculaRepository matriculas = mock(MatriculaRepository.class);
+  private final UsuarioRepository usuarios = mock(UsuarioRepository.class);
   private final AuthService service =
       new AuthService(
           alunos,
-          mock(UsuarioRepository.class),
+          usuarios,
           disciplinas,
           matriculas,
           mock(JwtService.class),
@@ -37,7 +40,7 @@ class AuthServiceCadastroTest {
 
   @BeforeEach
   void prepararCadastro() {
-    when(alunos.existsByEmail("novo@cancha.test")).thenReturn(false);
+    when(usuarios.existsByEmail("novo@cancha.test")).thenReturn(false);
     when(alunos.existsByMatriculaUnB("260000099")).thenReturn(false);
     when(disciplinas.findByNomeIn(anyCollection())).thenReturn(disciplinasDeExemplo());
   }
@@ -69,6 +72,50 @@ class AuthServiceCadastroTest {
     when(alunos.saveAndFlush(any(Aluno.class))).thenThrow(erro);
 
     assertThatThrownBy(() -> service.cadastrar(request("260000099"))).isSameAs(erro);
+  }
+
+  @Test
+  void servicoRecusaPerfilAdministradorMesmoSemPassarPelaValidacao() {
+    var pedido =
+        new CadastroRequest(
+            "Novo Admin",
+            "novo@cancha.test",
+            "senha-segura-123",
+            "senha-segura-123",
+            null,
+            Papel.ADMINISTRADOR_SISTEMA);
+
+    assertThatThrownBy(() -> service.cadastrar(pedido))
+        .isInstanceOf(IllegalArgumentException.class);
+  }
+
+  @Test
+  void conflitoDeUnicidadeNoCadastroDeRepresentanteRetornaErroDeCadastroDuplicado() {
+    var causa = new SQLException("duplicate key", "23505");
+    when(usuarios.saveAndFlush(any(RepresentanteEscolar.class)))
+        .thenThrow(new DataIntegrityViolationException("duplicate key", causa));
+
+    assertThatThrownBy(() -> service.cadastrar(representante()))
+        .isInstanceOf(CadastroDuplicadoException.class);
+  }
+
+  @Test
+  void outraViolacaoNoCadastroDeRepresentanteContinuaComoErroDoBanco() {
+    var erro =
+        new DataIntegrityViolationException("foreign key", new SQLException("fk", "23503"));
+    when(usuarios.saveAndFlush(any(RepresentanteEscolar.class))).thenThrow(erro);
+
+    assertThatThrownBy(() -> service.cadastrar(representante())).isSameAs(erro);
+  }
+
+  private CadastroRequest representante() {
+    return new CadastroRequest(
+        "Nova Representante",
+        "novo@cancha.test",
+        "senha-segura-123",
+        "senha-segura-123",
+        null,
+        Papel.REPRESENTANTE_ESCOLAR);
   }
 
   private CadastroRequest request(String matriculaUnB) {

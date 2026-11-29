@@ -1,12 +1,13 @@
 package com.cancha.auth.service;
 
-import com.cancha.auth.dto.AlunoResponse;
 import com.cancha.auth.dto.CadastroRequest;
 import com.cancha.auth.dto.LoginRequest;
 import com.cancha.auth.dto.LoginResponse;
 import com.cancha.auth.dto.UsuarioResponse;
 import com.cancha.auth.exception.CadastroDuplicadoException;
 import com.cancha.auth.model.Aluno;
+import com.cancha.auth.model.Papel;
+import com.cancha.auth.model.RepresentanteEscolar;
 import com.cancha.auth.repository.AlunoRepository;
 import com.cancha.auth.repository.UsuarioRepository;
 import com.cancha.auth.security.JwtService;
@@ -61,15 +62,39 @@ public class AuthService {
     }
 
     @Transactional
-    public AlunoResponse cadastrar(CadastroRequest request) {
+    public UsuarioResponse cadastrar(CadastroRequest request) {
+        Papel papel = request.papelEscolhido();
+        if (papel == Papel.ADMINISTRADOR_SISTEMA) {
+            // Também barrado na validação do pedido; aqui protege outras chamadas ao serviço.
+            throw new IllegalArgumentException(
+                    "O perfil Administrador não pode ser escolhido no cadastro.");
+        }
+
         String matriculaUnB = request.matriculaUnB();
         if (matriculaUnB != null && matriculaUnB.isEmpty()) {
             matriculaUnB = null;
         }
 
-        if (alunos.existsByEmail(request.email())) {
+        if (usuarios.existsByEmail(request.email())) {
             throw new CadastroDuplicadoException("E-mail já cadastrado.");
         }
+        String senhaHash = passwordEncoder.encode(request.senha());
+
+        if (papel == Papel.REPRESENTANTE_ESCOLAR) {
+            // O Representante publica conteúdo; não é matriculado nas disciplinas de exemplo.
+            try {
+                return UsuarioResponse.de(
+                        usuarios.saveAndFlush(
+                                new RepresentanteEscolar(
+                                        request.nome(), request.email(), senhaHash)));
+            } catch (DataIntegrityViolationException ex) {
+                if (isViolacaoDeUnicidade(ex)) {
+                    throw new CadastroDuplicadoException("E-mail já cadastrado.");
+                }
+                throw ex;
+            }
+        }
+
         if (matriculaUnB != null && alunos.existsByMatriculaUnB(matriculaUnB)) {
             throw new CadastroDuplicadoException("Matrícula UnB já cadastrada.");
         }
@@ -80,19 +105,14 @@ public class AuthService {
                     "As cinco disciplinas de exemplo necessárias ao cadastro não estão disponíveis.");
         }
 
-        var aluno =
-                new Aluno(
-                        request.nome(),
-                        request.email(),
-                        passwordEncoder.encode(request.senha()),
-                        matriculaUnB);
+        var aluno = new Aluno(request.nome(), request.email(), senhaHash, matriculaUnB);
         try {
             var alunoSalvo = alunos.saveAndFlush(aluno);
             matriculas.saveAll(
                     disciplinasExemplo.stream()
                             .map(disciplina -> new Matricula(alunoSalvo, disciplina))
                             .toList());
-            return AlunoResponse.de(alunoSalvo);
+            return UsuarioResponse.de(alunoSalvo);
         } catch (DataIntegrityViolationException ex) {
             if (isViolacaoDeUnicidade(ex)) {
                 throw new CadastroDuplicadoException(

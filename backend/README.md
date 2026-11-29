@@ -60,13 +60,20 @@ HTTP 401. A autenticação é stateless, sem sessão de usuário no servidor.
 
 ### Criar conta
 
-`POST /auth/cadastro` cria uma conta de aluno com `nome`, `email`, `senha` e
-`matriculaUnB` opcional. A senha deve ter pelo menos 8 caracteres; quando
-informada, a matrícula deve conter 9 dígitos. A senha é armazenada com hash,
-e a conta é matriculada nas cinco disciplinas de exemplo, com progresso zero.
+`POST /auth/cadastro` cria uma conta com `nome`, `email`, `senha`,
+`confirmacaoSenha`, `papel` e `matriculaUnB` opcional. O `papel` escolhe o
+perfil: `ALUNO` (padrão, quando omitido) ou `REPRESENTANTE_ESCOLAR`; o perfil
+`ADMINISTRADOR_SISTEMA` não pode ser escolhido no cadastro. A senha deve ter
+pelo menos 8 caracteres e é armazenada com hash.
 
-- `201`: conta criada; a resposta contém apenas os dados públicos do aluno.
-- `400`: campos inválidos.
+- **Aluno:** a matrícula UnB, quando informada, deve conter 9 dígitos; a conta
+  é matriculada nas cinco disciplinas de exemplo, com progresso zero.
+- **Representante Escolar:** não informa matrícula UnB e não é matriculado em
+  disciplinas.
+
+- `201`: conta criada; a resposta contém só os dados públicos e o `papel`.
+- `400`: campos inválidos, perfil Administrador, perfil desconhecido ou
+  matrícula informada por Representante.
 - `409`: e-mail ou matrícula já cadastrados.
 
 `GET /disciplinas/{disciplinaId}/conteudos` lista os materiais publicados para
