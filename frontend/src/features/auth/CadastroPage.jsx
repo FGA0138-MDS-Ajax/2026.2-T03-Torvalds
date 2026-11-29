@@ -12,6 +12,21 @@ import {
 import { capitalizarNome } from './nomeDoUsuario'
 import { marcarTutorialPendente } from '../../shared/layout/tutorialPassos'
 
+// O perfil Administrador não é escolhido no cadastro: é concedido por outro
+// Administrador (US13a, #222).
+const PERFIS = [
+  {
+    valor: 'ALUNO',
+    rotulo: 'Aluno',
+    descricao: 'Organizo minhas matérias, entregas e agenda.',
+  },
+  {
+    valor: 'REPRESENTANTE_ESCOLAR',
+    rotulo: 'Representante escolar',
+    descricao: 'Publico conteúdos e avisos para a turma.',
+  },
+]
+
 const DIFERENCIAIS = [
   ['Avisos de prazo', 'Veja o que vence antes de virar urgência.'],
   ['Anotações por matéria', 'Cada disciplina com o seu caderno.'],
@@ -103,6 +118,8 @@ export default function CadastroPage() {
   const [carregando, setCarregando] = useState(false)
   const [erro, setErro] = useState('')
   const [mostrarSenha, setMostrarSenha] = useState(false)
+  const [papel, setPapel] = useState('ALUNO')
+  const ehAluno = papel === 'ALUNO'
 
   async function enviar(event) {
     event.preventDefault()
@@ -112,7 +129,7 @@ export default function CadastroPage() {
     const valores = {
       nome: String(dados.get('nome')),
       email: String(dados.get('email')),
-      matricula: String(dados.get('matricula')).trim(),
+      matricula: ehAluno ? String(dados.get('matricula') ?? '').trim() : '',
       senha: String(dados.get('senha')),
       confirmacao: String(dados.get('confirmacao')),
     }
@@ -133,6 +150,7 @@ export default function CadastroPage() {
         valores.senha,
         valores.confirmacao,
         valores.matricula,
+        papel,
       )
       marcarTutorialPendente()
       navegar('/login', {
@@ -204,19 +222,47 @@ export default function CadastroPage() {
                   icone={ICONE_EMAIL}
                 />
               </div>
-              <div className="cadastro-linha-cheia">
-                <Campo
-                  id="matricula"
-                  rotulo="Matrícula UnB (opcional)"
-                  autoComplete="off"
-                  icone={ICONE_MATRICULA}
-                  obrigatorio={false}
-                  inputMode="numeric"
-                  maxLength={9}
-                  placeholder="9 dígitos"
-                  ajuda="Só números. Você pode preencher depois."
-                />
-              </div>
+              <fieldset className="cadastro-perfil cadastro-linha-cheia">
+                <legend className="login-rotulo">Perfil</legend>
+                {PERFIS.map((perfil) => (
+                  <label
+                    key={perfil.valor}
+                    className="cadastro-perfil-opcao"
+                    htmlFor={`perfil-${perfil.valor}`}
+                  >
+                    <input
+                      id={`perfil-${perfil.valor}`}
+                      type="radio"
+                      name="papel"
+                      value={perfil.valor}
+                      checked={papel === perfil.valor}
+                      onChange={() => setPapel(perfil.valor)}
+                      aria-describedby={`perfil-${perfil.valor}-descricao`}
+                    />
+                    <span>
+                      <strong>{perfil.rotulo}</strong>
+                      <small id={`perfil-${perfil.valor}-descricao`}>
+                        {perfil.descricao}
+                      </small>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+              {ehAluno && (
+                <div className="cadastro-linha-cheia">
+                  <Campo
+                    id="matricula"
+                    rotulo="Matrícula UnB (opcional)"
+                    autoComplete="off"
+                    icone={ICONE_MATRICULA}
+                    obrigatorio={false}
+                    inputMode="numeric"
+                    maxLength={9}
+                    placeholder="9 dígitos"
+                    ajuda="Só números. Você pode preencher depois."
+                  />
+                </div>
+              )}
               <Campo
                 id="senha"
                 rotulo="Senha"
