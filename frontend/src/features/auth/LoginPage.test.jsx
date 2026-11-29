@@ -58,6 +58,25 @@ describe('LoginPage', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('começa com a senha oculta e alterna pelo botão, anunciando o estado', () => {
+    abrir()
+    const senha = screen.getByLabelText('Senha')
+    const botao = screen.getByRole('button', { name: 'Mostrar senha' })
+
+    expect(senha).toHaveAttribute('type', 'password')
+    expect(botao).toHaveAttribute('type', 'button')
+    expect(botao).toHaveAttribute('aria-pressed', 'false')
+    expect(botao).toHaveAttribute('aria-controls', 'senha')
+
+    fireEvent.click(botao)
+    expect(senha).toHaveAttribute('type', 'text')
+    expect(botao).toHaveAttribute('aria-pressed', 'true')
+
+    fireEvent.click(botao)
+    expect(senha).toHaveAttribute('type', 'password')
+    expect(botao).toHaveAttribute('aria-pressed', 'false')
+  })
+
   it('preenche o e-mail cadastrado e leva o foco para a senha', () => {
     abrir({
       pathname: '/login',

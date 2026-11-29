@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
+import BotaoMostrarSenha from './BotaoMostrarSenha'
 import LinkFolha from './LinkFolha'
 import ilustracao from '../../assets/cadastro-ilustracao.png'
 import './LoginPage.css'
@@ -118,6 +119,7 @@ export default function CadastroPage() {
   const [carregando, setCarregando] = useState(false)
   const [erro, setErro] = useState('')
   const [mostrarSenha, setMostrarSenha] = useState(false)
+  const [mostrarConfirmacao, setMostrarConfirmacao] = useState(false)
   const [papel, setPapel] = useState('ALUNO')
   const ehAluno = papel === 'ALUNO'
 
@@ -271,32 +273,31 @@ export default function CadastroPage() {
                 placeholder="Mínimo de 8 caracteres"
                 icone={ICONE_SENHA}
                 acao={
-                  <button
-                    className="login-password-toggle"
-                    type="button"
-                    aria-label={
-                      mostrarSenha ? 'Ocultar senhas' : 'Mostrar senhas'
-                    }
-                    aria-pressed={mostrarSenha}
-                    onClick={() => setMostrarSenha(!mostrarSenha)}
-                  >
-                    {iconeSvg(
-                      <>
-                        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
-                        <circle cx="12" cy="12" r="3" />
-                        {!mostrarSenha && <path d="m3 21 18-18" />}
-                      </>,
-                    )}
-                  </button>
+                  <BotaoMostrarSenha
+                    campo="senha"
+                    rotulo="Mostrar senha"
+                    mostrando={mostrarSenha}
+                    onAlternar={() => setMostrarSenha(!mostrarSenha)}
+                  />
                 }
               />
               <Campo
                 id="confirmacao"
                 rotulo="Confirmar senha"
-                tipo={mostrarSenha ? 'text' : 'password'}
+                tipo={mostrarConfirmacao ? 'text' : 'password'}
                 autoComplete="new-password"
                 placeholder="Repita a senha"
                 icone={ICONE_SENHA}
+                acao={
+                  <BotaoMostrarSenha
+                    campo="confirmacao"
+                    rotulo="Mostrar confirmação da senha"
+                    mostrando={mostrarConfirmacao}
+                    onAlternar={() =>
+                      setMostrarConfirmacao(!mostrarConfirmacao)
+                    }
+                  />
+                }
               />
 
               {erro && (
