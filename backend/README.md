@@ -124,7 +124,32 @@ Há três perfis (`papel`): `ALUNO`, `REPRESENTANTE_ESCOLAR` e `ADMINISTRADOR_SI
 
 As rotas em `/admin/**` são exclusivas do Administrador: outros perfis recebem HTTP 403.
 
+Conta desativada não entra: com a senha certa, o login responde 403 com `Conta desativada. Procure o Administrador do cAnCHA.`; com a senha errada, continua o 401 genérico.
+
 A migration V12 cria as tabelas dos dois perfis novos, o estado `ativo` das contas (toda conta nasce ativa) e a autoria (`autor_id`) das entregas e dos materiais, vazia na carga de exemplo.
+
+### Rotas do Administrador (US12)
+
+Todas exigem token de Administrador; Aluno e Representante recebem 403, e sem token, 401.
+
+| Método e rota | Corpo | O que faz |
+| --- | --- | --- |
+| `GET /admin/usuarios` | — | Lista as contas (id, nome, e-mail, matrícula, `papel`, `ativo`), sem senha |
+| `PATCH /admin/usuarios/{id}/papel` | `{"papel": "ADMINISTRADOR_SISTEMA"}` | Troca o perfil, inclusive concedendo o de Administrador |
+| `PATCH /admin/usuarios/{id}/ativo` | `{"ativo": false}` | Desativa (`false`) ou reativa (`true`) a conta |
+| `DELETE /admin/usuarios/{id}` | — | Exclui a conta (204) |
+| `GET /admin/disciplinas` | — | Lista as turmas com os Representantes de cada uma |
+| `POST /admin/disciplinas` | `{"nome": "Cálculo 1", "periodoLetivo": "2027.1"}` | Cria a turma (201) |
+| `PUT /admin/disciplinas/{id}` | `{"nome": "...", "periodoLetivo": "2027.2"}` | Edita nome e período |
+| `PUT /admin/disciplinas/{id}/representantes` | `{"representanteIds": [7, 9]}` | Define quem cuida da turma (a lista substitui a anterior; vazia tira todos) |
+
+Regras:
+
+- O Administrador não altera o perfil, não desativa e não exclui a **própria** conta (409), para o sistema não ficar sem Administrador por engano.
+- **Troca de perfil e a tabela `aluno`:** quem deixa de ser Aluno tem a linha de `aluno` apagada e, com ela (por `ON DELETE CASCADE`), a matrícula UnB, as matrículas nas disciplinas, o progresso nas entregas, e as anotações. Quem deixa de ser Representante deixa de cuidar das turmas que tinha. Quem passa a ser Aluno começa sem matrícula UnB e sem disciplinas. O id, o e-mail e a senha não mudam.
+- **Exclusão:** apaga a conta e o que é só dela (como acima); entregas e materiais que ela publicou continuam, com `autor_id` vazio.
+- Só contas de Representante entram em `representanteIds` (400 se não for).
+- Disciplina com o mesmo nome no mesmo período é recusada (409); o período segue o formato `AAAA.1` ou `AAAA.2` (400 se não seguir); disciplina inexistente dá 404.
 
 ### CORS
 

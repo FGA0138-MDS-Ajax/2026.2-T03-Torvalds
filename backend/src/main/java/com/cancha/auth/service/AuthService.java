@@ -19,6 +19,7 @@ import java.util.List;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -134,6 +135,10 @@ public class AuthService {
         }
 
         var conta = usuario.orElseThrow();
+        if (!conta.isAtivo()) {
+            throw new DisabledException(
+                    "Conta desativada. Procure o Administrador do cAnCHA.");
+        }
         return new LoginResponse(jwtService.emitir(conta.getId(), conta.getPapel()));
     }
 
