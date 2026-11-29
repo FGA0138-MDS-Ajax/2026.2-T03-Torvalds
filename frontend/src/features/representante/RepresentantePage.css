@@ -1,0 +1,32 @@
+.representante > h1 {
+  margin: 0 0 1.25rem;
+  font-size: 2rem;
+  line-height: normal;
+}
+
+@media (min-width: 761px) {
+  .representante > h1 {
+    margin-top: -2.75rem;
+    padding-right: 11.25rem;
+  }
+}
+
+.representante-caixa {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+  padding: 1.25rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.875rem;
+  background: var(--cor-papel);
+}
+
+.representante-caixa p {
+  margin: 0;
+}
+
+.representante-aviso {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--cor-amarelo-claro);
+}

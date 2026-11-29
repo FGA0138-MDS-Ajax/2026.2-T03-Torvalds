@@ -13,6 +13,9 @@ const TITULOS = [
   ['/anotacoes', 'Anotações'],
   ['/configuracoes', 'Configurações'],
   ['/perfil', 'Perfil'],
+  ['/representante', 'Representante'],
+  ['/admin', 'Contas'],
+  ['/admin/disciplinas', 'Disciplinas'],
 ]
 
 export function tituloDaRota(caminho) {

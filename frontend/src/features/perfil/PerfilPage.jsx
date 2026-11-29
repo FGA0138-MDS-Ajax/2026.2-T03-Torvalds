@@ -1,4 +1,5 @@
 import { useSessao } from '../auth/useSessao'
+import { NOME_DO_PERFIL, papelDe } from '../../shared/auth/perfis'
 import './PerfilPage.css'
 
 export default function PerfilPage() {
@@ -21,6 +22,10 @@ export default function PerfilPage() {
           <div>
             <dt>E-mail</dt>
             <dd>{perfil.email}</dd>
+          </div>
+          <div>
+            <dt>Perfil</dt>
+            <dd>{NOME_DO_PERFIL[papelDe(perfil)]}</dd>
           </div>
           {perfil.matriculaUnB && (
             <div>

@@ -10,6 +10,8 @@ const caminhos = {
   seta: 'M6 9l6 6 6-6',
   mover: 'M4 8h14l-4-4M20 16H6l4 4',
   check: 'M5 12.5l4.5 4.5L19 7',
+  pessoas:
+    'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5',
   desfazer: 'M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
 }
 

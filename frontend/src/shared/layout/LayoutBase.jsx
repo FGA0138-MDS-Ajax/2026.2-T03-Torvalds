@@ -1,16 +1,33 @@
 import { useLayoutEffect, useRef } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
+import { useSessao } from '../../features/auth/useSessao'
+import { ADMINISTRADOR, ALUNO, REPRESENTANTE, papelDe } from '../auth/perfis'
 import AcoesDoTopo from './AcoesDoTopo'
 import Icone from './Icone'
 import Tutorial from './Tutorial'
 import './LayoutBase.css'
 
-const itens = [
-  { para: '/', rotulo: 'Início', icone: 'inicio', fim: true },
-  { para: '/materias', rotulo: 'Matérias', icone: 'livro', fim: false },
-  { para: '/anotacoes', rotulo: 'Anotações', icone: 'notas', fim: false },
-  { para: '/agenda', rotulo: 'Agenda', icone: 'calendario', fim: false },
-]
+// Menu de cada perfil: o de administração só aparece para o Administrador.
+const ITENS_DO_PERFIL = {
+  [ALUNO]: [
+    { para: '/', rotulo: 'Início', icone: 'inicio', fim: true },
+    { para: '/materias', rotulo: 'Matérias', icone: 'livro', fim: false },
+    { para: '/anotacoes', rotulo: 'Anotações', icone: 'notas', fim: false },
+    { para: '/agenda', rotulo: 'Agenda', icone: 'calendario', fim: false },
+  ],
+  [REPRESENTANTE]: [
+    { para: '/representante', rotulo: 'Início', icone: 'inicio', fim: true },
+  ],
+  [ADMINISTRADOR]: [
+    { para: '/admin', rotulo: 'Contas', icone: 'pessoas', fim: true },
+    {
+      para: '/admin/disciplinas',
+      rotulo: 'Disciplinas',
+      icone: 'livro',
+      fim: false,
+    },
+  ],
+}
 
 /**
  * Moldura das telas do aluno logado, como no protótipo: menu de caderno na
@@ -20,6 +37,9 @@ const itens = [
 export default function LayoutBase() {
   const linksRef = useRef(null)
   const { pathname } = useLocation()
+  const { perfil } = useSessao()
+  const papel = papelDe(perfil)
+  const itens = ITENS_DO_PERFIL[papel] ?? ITENS_DO_PERFIL[ALUNO]
 
   // O destaque do menu corre até a tela escolhida: posicionado direto no
   // elemento, medindo o link ativo (como as vistas da Agenda)
@@ -89,11 +109,12 @@ export default function LayoutBase() {
         </ul>
       </nav>
 
-      <Tutorial />
+      {/* O tutorial apresenta as telas do aluno */}
+      {papel === ALUNO && <Tutorial />}
 
       <div className="layout-coluna">
         <header className="layout-topo">
-          <AcoesDoTopo />
+          <AcoesDoTopo mostrarNotificacoes={papel === ALUNO} />
         </header>
 
         <main className="layout-conteudo">

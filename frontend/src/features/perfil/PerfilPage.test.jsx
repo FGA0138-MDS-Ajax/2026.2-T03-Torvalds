@@ -33,6 +33,7 @@ describe('Meu perfil', () => {
     expect(screen.getByText('Maria Souza')).toBeInTheDocument()
     expect(screen.getByText('maria@exemplo.test')).toBeInTheDocument()
     expect(screen.getByText('260000001')).toBeInTheDocument()
+    expect(screen.getByText('Aluno')).toBeInTheDocument()
   })
 
   it('não mostra a matrícula quando ela não existe e permite sair', () => {
@@ -43,5 +44,15 @@ describe('Meu perfil', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sair da conta' }))
 
     expect(sair).toHaveBeenCalledTimes(1)
+  })
+
+  it('mostra o perfil de Administrador', () => {
+    abrir({
+      nome: 'Admin',
+      email: 'admin@exemplo.test',
+      papel: 'ADMINISTRADOR_SISTEMA',
+    })
+
+    expect(screen.getByText('Administrador')).toBeInTheDocument()
   })
 })
