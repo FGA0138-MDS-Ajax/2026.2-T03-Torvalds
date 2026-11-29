@@ -74,7 +74,7 @@ describe('menu por perfil', () => {
   it('o representante não vê as telas do aluno nem as de administração', () => {
     const menu = abrir('REPRESENTANTE_ESCOLAR')
 
-    expect(menu.getByRole('link', { name: 'Início' })).toHaveAttribute(
+    expect(menu.getByRole('link', { name: 'Disciplinas' })).toHaveAttribute(
       'href',
       '/representante',
     )

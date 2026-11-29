@@ -16,7 +16,12 @@ const ITENS_DO_PERFIL = {
     { para: '/agenda', rotulo: 'Agenda', icone: 'calendario', fim: false },
   ],
   [REPRESENTANTE]: [
-    { para: '/representante', rotulo: 'Início', icone: 'inicio', fim: true },
+    {
+      para: '/representante',
+      rotulo: 'Disciplinas',
+      icone: 'livro',
+      fim: false,
+    },
   ],
   [ADMINISTRADOR]: [
     { para: '/admin', rotulo: 'Contas', icone: 'pessoas', fim: true },

@@ -13,6 +13,7 @@ import PaginaDisciplina from './features/disciplinas/PaginaDisciplina'
 import InicioPage from './features/inicio/InicioPage'
 import MateriasPage from './features/materias/MateriasPage'
 import PerfilPage from './features/perfil/PerfilPage'
+import PublicacaoDisciplinaPage from './features/representante/PublicacaoDisciplinaPage'
 import RepresentantePage from './features/representante/RepresentantePage'
 import { ADMINISTRADOR, ALUNO, REPRESENTANTE } from './shared/auth/perfis'
 import PaginaNaoEncontrada from './shared/components/PaginaNaoEncontrada'
@@ -58,6 +59,10 @@ function App() {
             </Route>
             <Route element={<RotaDoPerfil papeis={[REPRESENTANTE]} />}>
               <Route path="representante" element={<RepresentantePage />} />
+              <Route
+                path="representante/disciplinas/:id"
+                element={<PublicacaoDisciplinaPage />}
+              />
             </Route>
             <Route element={<RotaDoPerfil papeis={[ADMINISTRADOR]} />}>
               <Route path="admin" element={<AdminContasPage />} />
