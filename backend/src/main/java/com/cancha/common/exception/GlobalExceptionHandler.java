@@ -2,6 +2,7 @@ package com.cancha.common.exception;
 
 import com.cancha.admin.exception.OperacaoNaoPermitidaException;
 import com.cancha.auth.exception.CadastroDuplicadoException;
+import com.cancha.discipline.exception.JaNaTurmaException;
 import com.cancha.common.exception.ApiError.CampoInvalido;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
@@ -60,6 +61,12 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(CadastroDuplicadoException.class)
   public ResponseEntity<ApiError> tratarCadastroDuplicado(
       CadastroDuplicadoException ex, HttpServletRequest request) {
+    return resposta(HttpStatus.CONFLICT, ex.getMessage(), request, null);
+  }
+
+  @ExceptionHandler(JaNaTurmaException.class)
+  public ResponseEntity<ApiError> tratarJaNaTurma(
+      JaNaTurmaException ex, HttpServletRequest request) {
     return resposta(HttpStatus.CONFLICT, ex.getMessage(), request, null);
   }
 

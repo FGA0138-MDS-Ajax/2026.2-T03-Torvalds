@@ -350,6 +350,10 @@ class AdministracaoIntegracaoTest {
     definirRepresentantes(compiladores, "[" + representante.getId() + "]")
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.representantes[0].email").value("rep@cancha.test"));
+    mockMvc
+        .perform(
+            get("/representante/disciplinas").header("Authorization", bearer(representante)))
+        .andExpect(jsonPath("$[0].nome").value("Compiladores"));
 
     definirRepresentantes(compiladores, "[" + aluno.getId() + "]")
         .andExpect(status().isBadRequest())

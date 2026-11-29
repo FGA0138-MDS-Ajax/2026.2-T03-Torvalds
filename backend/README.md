@@ -151,6 +151,25 @@ Regras:
 - Só contas de Representante entram em `representanteIds` (400 se não for).
 - Disciplina com o mesmo nome no mesmo período é recusada (409); o período segue o formato `AAAA.1` ou `AAAA.2` (400 se não seguir); disciplina inexistente dá 404.
 
+### Rotas do Representante Escolar (US11)
+
+Todas exigem token de Representante e valem só nas turmas que o Administrador lhe deu (as outras dão 403); Aluno e Administrador recebem 403.
+
+| Método e rota | Corpo | O que faz |
+| --- | --- | --- |
+| `GET /representante/disciplinas` | — | Lista as turmas dele |
+| `GET /representante/alunos` | — | Todos os alunos ativos cadastrados, para escolher quem matricular |
+| `GET /representante/disciplinas/{id}/alunos` | — | Alunos matriculados na turma |
+| `POST /representante/disciplinas/{id}/alunos` | `{"alunoId": 3}` | Matricula o aluno na turma (201); 409 se ele já está nela, 404 se não é aluno ativo |
+| `DELETE /representante/disciplinas/{id}/alunos/{alunoId}` | — | Tira o aluno da turma (204), apagando a matrícula e o progresso dele nela |
+| `GET /representante/disciplinas/{id}` | — | Atividades e materiais da disciplina; cada item traz `minha: true` quando é dele |
+| `POST /disciplinas/{id}/atividades` | `{"titulo", "descricao", "tipo", "prazo": "2026-12-10T23:59:00"}` | Publica uma atividade (201) |
+| `PUT /atividades/{id}` · `DELETE /atividades/{id}` | o mesmo do POST · — | Edita ou exclui (204) uma atividade **dele** |
+| `POST /disciplinas/{id}/conteudos` | `{"titulo", "tipo", "urlOuArquivo": "https://..."}` | Publica um material (201), com a data de hoje |
+| `PUT /conteudos/{id}` · `DELETE /conteudos/{id}` | o mesmo do POST · — | Edita ou exclui (204) um material **dele** |
+
+Regras: publica só nas turmas dele (inexistente dá 404). Quem deixa de cuidar da turma não edita mais o que publicou nela. Editar ou excluir o que outro publicou, ou a carga de exemplo (sem autor), dá 403. O endereço do material precisa começar com `http://` ou `https://`. Excluir uma atividade apaga junto o progresso dos alunos nela. O que é publicado aparece para os alunos matriculados pelas rotas de sempre (`GET /disciplinas/{id}/atividades` e `/conteudos`).
+
 ### CORS
 
 A API só aceita chamadas feitas pelo navegador a partir das origens listadas em
@@ -254,6 +273,10 @@ A seleção de aluno fixo por CANCHA_ALUNO_PROVISORIO_EMAIL foi removida.
 Para consultar GET /disciplinas, envie Authorization: Bearer <token>.
 
 Conta de Representante ou de Administrador recebe 403 nas rotas do aluno (a conta é válida, só não é de aluno).
+
+### Quem matricula o aluno
+
+O aluno não escolhe nem cria disciplina: ao entrar, ele vê as turmas em que foi matriculado. O cadastro já matricula a conta nova nas cinco disciplinas de exemplo, como uma grade montada; nas outras turmas, quem matricula é o Representante da turma (ver "Rotas do Representante Escolar"). A migration V11 cria a tabela `disciplina_representante`, que diz quem cuida de cada turma.
 
 ## Formato de erro
 
