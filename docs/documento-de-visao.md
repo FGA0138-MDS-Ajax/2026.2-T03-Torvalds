@@ -2,7 +2,7 @@
 
 # VISÃO DO PRODUTO E DO PROJETO
 
-**Versão 1.6**
+**Versão 1.7**
 
 ## Integrantes do Grupo
 
@@ -29,6 +29,7 @@
 | 16/11/2026 | 1.4 | Processo alinhado ao praticado, sem trabalho em pares; testes de usabilidade com 2 estudantes por sprint a partir da Sprint 9, com métricas M6 a M12 e risco R6 ajustados; M4 medida nos pull requests; Ponto de Controle e Review da Sprint 7 registrados; Tabela 1, backlog, calendário e roteiro de testes atualizados; novo risco R8; quadros citados no texto. | Eduardo |
 | 19/11/2026 | 1.5 | Resultado da Sprint 8 registrado na Tabela 1, conforme a Review (ata 9): a US04b não foi entregue e passou para a Sprint 9 pelo critério 3 de replanejamento, com cenário, backlog e calendário de testes ajustados. Registro do replanejamento da Sprint 6 feito na v1.2: o plano passou de 11 para 10 sprints, e o login e as telas Início e Matérias passaram para a Sprint 7. Remissão da seção 2.1 corrigida. As versões 1.0 e 1.1 foram elaboradas antes de o documento entrar no repositório, em 30/10/2026. Retirada a estimativa em pontos de história, que o grupo não pratica (DEF-014): a DoR, o risco R3 e os critérios 1, 3 e 4 de replanejamento deixam de citar pontos, e a M2 passa a medir as tarefas concluídas. | Eduardo |
 | 23/11/2026 | 1.6 | Decisões da Planning da Sprint 9 (19/11): US04b aceita, com o critério de aceitação ajustado ao protótipo; criação de conta (US13a e US13b) no backlog como item 13, com o cenário CEN-08 e o perfil Aluno atualizado; rodada 1 de usabilidade com 3 estudantes, depois de a criação de conta estar publicada, na seção 5.1, no risco R6 e na Tabela 1; Tabela 1 com o escopo da Sprint 9 e as datas de apresentação do software; desempenho identificado como REQ-13 na seção 6.1. Complemento ao roteiro de testes (seção 6.2), entregue depois do merge da v1.6 (#170): CT-05 passa a verificar o filtro por matéria em todas as vistas da Agenda e novo CT-11 para a criação de conta; a tarefa T4 do procedimento de usabilidade passa a pedir a porcentagem concluída de uma matéria, redação definida na Sprint 8 e aplicada aqui. | Eduardo / João Lucas |
+| 30/11/2026 | 1.7 | Resultado da Sprint 9 registrado na Tabela 1, conforme a Review (ata 11) e o registro de métricas consolidado (#176): US04b e US13a aceitas (M1 de 100%) e 11 de 20 tarefas concluídas (M2 de 55%). Sprint 10 na Tabela 1 com o que foi entregue até o congelamento do código. Perfis Administrador e Representante Escolar implementados (Quadro 4), com os cenários CEN-06 e CEN-07 e as histórias US11 e US12 no backlog, com critérios de aceitação. Anotações divididas em US06a e US06b, consultadas dentro de cada matéria e reunidas na tela Anotações. Escolha de perfil acrescentada à US13a. US13b retirada do escopo por decisão do PO (30/11) e registrada em Fora desta versão. Riscos R1 e R7 atualizados. Incorporadas a esta versão as mudanças da #227: CT-06 e CT-11 atualizados, CT-12 a CT-14 novos e o cancelamento da rodada 2 de usabilidade. | Eduardo / João Lucas |
 
 ## Sumário
 
@@ -189,8 +190,8 @@ O percentual é atualizado na Sprint Review de cada sprint, e toda mudança de e
 | Sprint 6 | Base técnica e disciplinas | 29/10/26 | 04/11/26 | Estrutura do back-end, banco, CI, deploy, GET/disciplinas, autenticação no back-end | Escopo replanejado na v1.2 (10/11): o plano anterior, de 11 sprints, previa também o login e as telas Início e Matérias, que passaram para a Sprint 7, e o plano passou a ter 10 sprints. As pendências registradas nas atas 7 e 8 foram concluídas durante a Sprint 7, e a milestone foi fechada em 10/11 | DEV, QA, SM | 100% do escopo replanejado |
 | Sprint 7 | Primeira versão utilizável pelo aluno | 05/11/26 | 11/11/26 | Tela de login, Início com disciplinas e próximas entregas, página da disciplina com entregas e materiais, Agenda Kanban, Visão v1.2; concluir entrega e progresso por disciplina, adiantados da Sprint 8 | Releases v0.1.0 e v0.1.1 na main em 11/11 (prevista para 09/11); Ponto de Controle em 11/11, sem apontamentos significativos; Review feita presencialmente em sala | Todos | 100% |
 | Sprint 8 | Agenda filtrada e documentação alinhada | 12/11/26 | 18/11/26 | Filtro por disciplina na Agenda (US04b, adiantada da Sprint 9); documentação sem trabalho em pares; registro das métricas das Sprints 6 e 7; Visão v1.4; Documento de Arquitetura com a correção do professor; reexecução de CT-03, CT-04, CT-05 e CT-07 | Inspeção mútua entre os grupos em 16/11 (Perlman: aprovado com ressalvas); Review em 18/11 ([ata 9](atas-reuniao/ata-reuniao-9.md)): US04b não entregue e levada para a Sprint 9 pelo critério 3 de replanejamento; três PRs de tarefas integrados à developer em 18/11 (#115, #141 e #142); a US04b foi aceita depois, na Planning da Sprint 9, em 19/11 | Todos | 83% (5 de 6 entregáveis) |
-| Sprint 9 | Validação e ajustes | 19/11/26 | 25/11/26 | Criação de conta (US13a); testes de usabilidade com 3 estudantes (rodada 1), depois de a criação de conta estar publicada; reparos dos defeitos da inspeção; Visão v1.6 e Documento de Arquitetura v1.4; US13b, se couber | Planning em 19/11: US04b aceita, com o critério ajustado ao protótipo; testes de usabilidade (rodada 1) | Todos | Em andamento |
-| Sprint 10 | Entregar o produto | 26/11/26 | 02/12/26 | Anotações (US06a e US06b); criação de disciplinas próprias (US13b); Representante Escolar (US11); Administrador (US12); execução de CT-01 a CT-14; correções; congelamento do código, release v1.0.0 | A rodada 2 de usabilidade foi cancelada (motivo registrado na Review, conforme a #204); apresentação do software rodando, em 30/11 ou 02/12, conforme o cronograma da disciplina | Todos | 0% |
+| Sprint 9 | Validação e ajustes | 19/11/26 | 25/11/26 | Criação de conta (US13a); testes de usabilidade com 3 estudantes (rodada 1), depois de a criação de conta estar publicada; reparos dos defeitos da inspeção; Visão v1.6 e Documento de Arquitetura v1.4; US13b, se couber | Planning em 19/11: US04b aceita, com o critério ajustado ao protótipo; rodada 1 de usabilidade em 25/11, com SUS de 81,67; Review em 25/11 ([ata 11](atas-reuniao/ata-reuniao-11.md)): US13a aceita; o CT-11 encontrou o defeito D3, corrigido em 26/11 (PR #198); a US13b não coube e passou para a Sprint 10 | Todos | 100% das histórias (2 de 2); 55% das tarefas (11 de 20) |
+| Sprint 10 | Entregar o produto | 26/11/26 | 02/12/26 | Anotações (US06a e US06b); Representante Escolar (US11) e Administrador (US12), com a escolha de perfil no cadastro (US13a); matérias gerais na carga de exemplo; correções da rodada 1 de usabilidade; execução de CT-01 a CT-14; Visão v1.7 e Documento de Arquitetura v1.5; congelamento do código e release v1.0.0 | Planning feita de forma assíncrona (#228); a rodada 2 de usabilidade foi cancelada (#204); congelamento do código em 29/11; US13b retirada do escopo por decisão do PO em 30/11; aceite da US06a, da US06b, da US11 e da US12 em 30/11; apresentação do software rodando em 30/11; Review e retrospectiva final em 02/12 | Todos | Em andamento (percentual na Review de 02/12) |
 
 *Fonte: elaborado pelo grupo (2026)*
 
@@ -217,13 +218,13 @@ O Quadro 3 reúne os eventos do projeto, com objetivo, participantes, condução
 
 Os riscos são avaliados em duas escalas de 1 a 3. Probabilidade: 1 = Improvável; 2 = pode acontecer; 3 = deve acontecer. Impacto: 1 = atrasa uma tarefa; 2 = atrasa uma história; 3 = compromete uma entrega avaliada (como o Ponto de Controle). A exposição é o produto das duas notas (1 a 2 = baixa; 3 a 4 = média; 6 a 9 = alta).
 
-- **R1: Atraso por outras disciplinas (Exposição 6, alta).** Mitigação: informar provas na Planning; tarefas de até dois dias. Contingência: outro integrante do grupo assume a tarefa; o PO move itens Should/Could. Responsável: Scrum Master.
+- **R1: Atraso por outras disciplinas (Exposição 6, alta).** Ocorreu na Sprint 10, com as provas e entregas das outras disciplinas na última semana (ata 11): a contingência foi aplicada, e tarefas de alguns integrantes foram assumidas por outros para cumprir o congelamento do código. Mitigação: informar provas na Planning; tarefas de até dois dias. Contingência: outro integrante do grupo assume a tarefa; o PO move itens Should/Could. Responsável: Scrum Master.
 - **R2: Dificuldade técnica (Spring Boot, React, JWT) (Exposição 6, alta).** Mitigação: código de exemplo no repositório; tirar dúvidas com quem sabe. Contingência: apoio da monitoria; fatiar a história. Responsável: Scrum Master.
 - **R3: Esforço subestimado (Exposição 6, alta).** Mitigação: na Planning, quebrar cada história em tarefas com responsável e prazo, e dividir a que não couber numa sprint. Contingência: mover Should/Could; registrar no cronograma. Responsável: PO.
 - **R4: Requisitos pouco claros (Exposição 4, média).** Mitigação: critérios de aceitação antes da Planning. Contingência: congelar a história e registrar no backlog. Responsável: PO.
 - **R5: Falta de dados acadêmicos reais (Exposição 6, alta).** Mitigação: carga inicial realista, sem dados pessoais. Contingência: cadastrar por migration antes dos testes. Responsável: PO.
 - **R6: Poucos alunos para testes de usabilidade (Exposição 6, alta).** Ocorreu: o grupo não conseguiu os 5 estudantes previstos, e os testes passaram a ser feitos em rodadas pequenas, uma por sprint, a partir da Sprint 9. A rodada 1 foi realizada na Sprint 9, com 3 estudantes. A rodada 2, prevista para a Sprint 10, foi cancelada (motivo registrado na Review, conforme a #204): o projeto encerra com uma única rodada, e a limitação de número de participantes fica registrada no [resultado da rodada 1](metricas/rodada-1-usabilidade.md). Mitigação aplicada: sessões remotas de até 20 min, com participantes confirmados na sprint anterior. Responsável: Analista de Qualidade.
-- **R7: Serviço gratuito fora do ar na apresentação (Exposição 6, alta).** Mitigação: acordar o serviço 5 minutos antes. Contingência: apresentar pelo ambiente local. Responsável: Desenvolvedores.
+- **R7: Serviço gratuito fora do ar na apresentação (Exposição 6, alta).** No plano gratuito, o Render desliga o backend depois de 15 minutos sem uso, e o primeiro acesso seguinte chega a levar minutos. Mitigação: desde a Sprint 10, um monitor externo acessa o backend periodicamente e o mantém acordado (#215); no dia da apresentação, nenhum merge na `developer`, porque cada merge dispara um novo deploy; nas sessões de usabilidade, o serviço foi acordado 5 minutos antes. Contingência: apresentar pelo ambiente local. Responsável: Desenvolvedores.
 - **R8: Ausência de um integrante (Exposição 6, alta).** Ocorreu na Sprint 7, quando as tarefas de um integrante foram assumidas pelo PO. Mitigação: tarefas pequenas; pull requests revisados por outra pessoa; README atualizado. Contingência: outro integrante assume a tarefa, como o grupo combinou; o Scrum Master registra na ata e o PO repactua a sprint. Responsável: Scrum Master.
 
 ## 2.6 Critérios de Replanejamento
@@ -327,15 +328,15 @@ Após a elicitação, os requisitos são analisados pela equipe e pelo Product O
 
 ## 4.2 Perfis
 
-O Quadro 4 descreve os perfis de acesso previstos e suas permissões. Nesta versão, só o perfil Aluno é implementado; as funcionalidades dos outros dois perfis estão fora desta versão (seção 4.4).
+O Quadro 4 descreve os perfis de acesso e suas permissões. Na versão 1.0.0, os três perfis estão implementados: cada conta tem um perfil, escolhido no cadastro (Aluno ou Representante Escolar) ou concedido por um Administrador, e a API libera cada recurso só ao perfil correspondente (itens 13 a 15 da seção 4.4).
 
 **Quadro 4 – Perfis de acesso**
 
 | # | Nome do perfil | Características do perfil | Permissões de acesso |
 | --- | --- | --- | --- |
-| 1 | Administrador | Responsável por manter os perfis de acesso da aplicação, alterar usuários já existentes, fazer a gestão e manutenção interna do sistema. | Gerenciar contas e perfis de acesso; configurar disciplinas e períodos letivos; acesso de leitura irrestrito para fins de suporte |
-| 2 | Aluno | Estudante de EaD; usuário principal da plataforma, cria a própria conta (com a matrícula UnB opcional), consome conteúdo, acompanha prazos e registra anotações | Criar a própria conta; visualizar agenda e conteúdos das disciplinas em que está matriculado, incluindo as de exemplo, recebidas ao criar a conta; criar as próprias disciplinas; registrar/editar suas próprias anotações; visualizar seu painel de progresso |
-| 3 | Representante Escolar | Preposto da instituição de ensino responsável por publicar informações acadêmicas | Adicionar, remover e editar conteúdos e atividades |
+| 1 | Administrador | Responsável por manter as contas, os perfis de acesso e as disciplinas da aplicação. O primeiro Administrador é criado na implantação, a partir de variáveis de ambiente; os demais recebem o perfil de outro Administrador | Listar as contas; mudar o perfil de uma conta, inclusive conceder o de Administrador; desativar, reativar e excluir contas, exceto a própria; criar e editar disciplinas, com o período letivo; escolher os Representantes de cada disciplina |
+| 2 | Aluno | Estudante de EaD; usuário principal da plataforma, cria a própria conta (com a matrícula UnB opcional), consome conteúdo, acompanha prazos e registra anotações | Criar a própria conta; visualizar agenda e conteúdos das disciplinas em que está matriculado, incluindo as de exemplo, recebidas ao criar a conta; criar, editar e excluir as próprias anotações, dentro de cada matéria e na tela Anotações; visualizar seu painel de progresso |
+| 3 | Representante Escolar | Preposto da instituição de ensino responsável por publicar informações acadêmicas; cria a própria conta escolhendo este perfil no cadastro, sem matrícula UnB | Nas disciplinas para as quais o Administrador o designou: publicar atividades e materiais, editar e excluir os que ele mesmo publicou, e matricular e remover os alunos da turma |
 
 *Fonte: elaborado pelo grupo (2026)*
 
@@ -353,7 +354,9 @@ O Quadro 5 lista os cenários funcionais e as sprints em que cada um é desenvol
 | CEN-03 | Acompanhamento na Agenda Unificada (Kanban) | Sprint 7 a 9 |
 | CEN-04 | Controle e Progresso (marcar concluídas e atualizar barra) | Sprint 7 (adiantado da Sprint 8) |
 | CEN-05 | Criação e Gestão de Anotações (cadernos digitais) | Sprint 10 |
-| CEN-08 | Criação de conta e de disciplinas próprias | Sprint 9 (US13b, se couber) |
+| CEN-06 | Publicação de conteúdos pelo Representante Escolar | Sprint 10 |
+| CEN-07 | Administração de contas, perfis e disciplinas | Sprint 10 |
+| CEN-08 | Criação de conta, com escolha de perfil | Sprint 9 e 10 (a criação de disciplinas próprias, US13b, saiu do escopo) |
 
 *Fonte: elaborado pelo grupo (2026)*
 
@@ -435,7 +438,7 @@ O Product Backlog do projeto cAnCHA está organizado por ordem de prioridade. O 
 
 - **Tipo:** Funcional | **MoSCoW:** Could | **Sprint:** 10
 - **História:** US06a: Como aluno, quero criar anotações dentro de uma disciplina, para centralizar meus estudos. US06b: Como aluno, quero editar e excluir minhas anotações, para manter o caderno organizado.
-- **Critérios de Aceitação:** Dado uma disciplina, quando o aluno cria uma anotação com título e texto, então ela aparece na lista da disciplina com a data. Dado uma anotação, quando o aluno edita, então o novo texto é salvo; quando exclui, o sistema pede confirmação. Outro aluno nunca vê a anotação.
+- **Critérios de Aceitação:** US06a: Dado uma disciplina em que o aluno está matriculado, quando ele cria uma anotação com título (até 120 caracteres) e texto, então ela aparece na lista da disciplina com a data. As anotações aparecem de duas formas: dentro da página de cada matéria, só para leitura, e na tela Anotações, que reúne as matérias do aluno, com busca. Outro aluno nunca vê a anotação. US06b: Dado uma anotação, quando o aluno a edita, então o novo texto é salvo e aparece nas duas formas de consulta; quando a exclui, o sistema pede confirmação e ela some. Ninguém edita nem exclui a anotação de outro aluno.
 - **Teste:** CT-06
 
 ### 12. Dados sempre vindos da API (Todos / REQ-07)
@@ -447,15 +450,30 @@ O Product Backlog do projeto cAnCHA está organizado por ordem de prioridade. O 
 
 ### 13. Criação de conta (CEN-08 / REQ-14)
 
-- **Tipo:** Funcional | **MoSCoW:** Should (US13a) e Could (US13b) | **Sprint:** 9 (a US13b, se couber)
-- **História:** US13a: Como aluno, quero criar a minha conta, para usar o cAnCHA sem depender de uma conta de teste. US13b: Como aluno, quero criar as minhas próprias disciplinas, para organizar no cAnCHA as matérias que eu curso de verdade.
-- **Critérios de Aceitação:** US13a: Dado o formulário com nome, e-mail, senha e confirmação válidos, quando o aluno envia, então a conta é criada e o Login mostra "Conta criada!". A matrícula UnB é opcional; se preenchida, tem 9 dígitos e não pode ser de outra conta. Dado um e-mail ou uma matrícula já cadastrados, então a conta não é criada e a tela avisa. A senha tem no mínimo 8 caracteres e é igual à confirmação, e o backend repete essas validações. Dada uma conta recém-criada, quando o aluno entra pela primeira vez, então já está matriculado nas disciplinas de exemplo, com progresso 0%, e não vê nada de outro aluno. US13b: Dado "Nova disciplina" em Matérias, quando o aluno informa nome e período, então a disciplina é criada sem entregas e aparece só para ele; o mesmo aluno não repete nome e período, e as disciplinas de exemplo continuam na conta.
-- **Teste:** CT-11 (US13a) e CT-12 (US13b)
+- **Tipo:** Funcional | **MoSCoW:** Should | **Sprint:** 9, com a escolha de perfil na 10
+- **História:** US13a: Como aluno, quero criar a minha conta, para usar o cAnCHA sem depender de uma conta de teste.
+- **Critérios de Aceitação:** US13a: Dado o formulário com nome, e-mail, senha e confirmação válidos, quando o aluno envia, então a conta é criada e o Login mostra "Conta criada!". A matrícula UnB é opcional; se preenchida, tem 9 dígitos e não pode ser de outra conta. Dado um e-mail ou uma matrícula já cadastrados, então a conta não é criada e a tela avisa. A senha tem no mínimo 8 caracteres e é igual à confirmação, e o backend repete essas validações. Dada uma conta recém-criada, quando o aluno entra pela primeira vez, então já está matriculado nas disciplinas de exemplo, com progresso 0%, e não vê nada de outro aluno. No cadastro, a pessoa escolhe o perfil Aluno ou Representante Escolar: a matrícula UnB só vale para o Aluno, só o Aluno recebe as disciplinas de exemplo, e o perfil Administrador não pode ser escolhido.
+- **Teste:** CT-11
+
+### 14. Publicação pelo Representante Escolar (CEN-06 / REQ-11)
+
+- **Tipo:** Funcional | **MoSCoW:** Could | **Sprint:** 10 (fora da versão até a v1.6)
+- **História:** US11: Como representante escolar, quero publicar, editar e remover as atividades e os materiais das turmas sob minha responsabilidade e matricular os alunos nelas, para manter as disciplinas atualizadas.
+- **Critérios de Aceitação:** Dado um Representante, quando entra, então vê só as disciplinas para as quais o Administrador o designou, sem as telas do Aluno. Dada uma dessas disciplinas, quando publica uma atividade (título, tipo e prazo) ou um material (título, tipo e link), então os alunos matriculados o veem, e o conteúdo guarda quem o publicou. Ele edita e exclui, com confirmação, só o que ele mesmo publicou; o conteúdo de outra pessoa e as turmas de outro Representante são recusados (HTTP 403). Ele matricula e remove os alunos da turma.
+- **Teste:** CT-13
+
+### 15. Administração de contas e disciplinas (CEN-07 / REQ-12)
+
+- **Tipo:** Funcional | **MoSCoW:** Could | **Sprint:** 10 (fora da versão até a v1.6)
+- **História:** US12: Como administrador, quero gerenciar as contas, os perfis e as disciplinas, para manter o sistema.
+- **Critérios de Aceitação:** Dado um Administrador, quando entra, então vê as telas Contas e Disciplinas, fechadas aos outros perfis (HTTP 403). Ele muda o perfil das contas, inclusive concedendo o de Administrador, e desativa, reativa e exclui contas, com confirmação, mas não mexe na própria conta. Conta desativada não entra. Ele cria e edita disciplinas com nome e período letivo, sem repetir nome e período, e escolhe os Representantes de cada uma.
+- **Teste:** CT-14
 
 ### Fora desta versão (Won't)
 
-- **Publicação pelo Representante (CEN-06 / REQ-11):** US11: Como representante escolar, quero publicar, editar e remover conteúdos e entregas, para manter as disciplinas atualizadas. (Dados entram por carga inicial.)
-- **Administração (CEN-07 / REQ-12):** US12: Como administrador, quero gerenciar contas, disciplinas e períodos, para manter o sistema. (Dados entram por migrações.)
+- **Criação de disciplinas próprias (CEN-08 / REQ-14):** US13b: Como aluno, quero criar as minhas próprias disciplinas, para organizar no cAnCHA as matérias que eu curso de verdade. Retirada do escopo por decisão do PO em 30/11/2026: com os perfis da Sprint 10, as disciplinas passaram a ser criadas pelo Administrador (US12). O CT-12 continua escrito na seção 6.2, para o caso de a história ser retomada.
+
+Até a v1.6, as histórias US11 (Representante Escolar) e US12 (Administrador) estavam nesta lista; elas saíram dela na Planning da Sprint 10 e estão nos itens 14 e 15.
 
 ---
 
@@ -498,7 +516,7 @@ Para o acompanhamento do projeto cAnCHA, a equipe adotará o método GQM (*Goal-
 
 Pela curva de Nielsen (2000), um participante encontra em média 31% dos problemas de uso, e dois encontram cerca de metade. O autor recomenda várias rodadas pequenas, com correções entre elas, e pelo menos três pessoas por perfil para cobrir a variedade de comportamentos. O grupo planejou uma rodada por sprint com essa justificativa, mas realizou apenas a rodada 1: com três participantes, ela alcança o mínimo de três pessoas por perfil que o autor recomenda, embora não cumpra a recomendação de repetir a avaliação depois das correções. Essa limitação está registrada no resultado da rodada.
 
-Os valores coletados a cada sprint ficam registrados na pasta de métricas da documentação, começando pelo [registro das Sprints 6 e 7](metricas/relatorio-sprints-6-e-7.md).
+Os valores coletados a cada sprint ficam registrados na pasta de métricas da documentação, começando pelo [registro das Sprints 6 e 7](metricas/relatorio-sprints-6-e-7.md). O registro da Sprint 9 reúne as doze métricas, de M1 a M12, porque foi a sprint da rodada 1 de usabilidade ([registro da Sprint 9](metricas/metricas-m1-m5-sprint-9.md)).
 
 ---
 
