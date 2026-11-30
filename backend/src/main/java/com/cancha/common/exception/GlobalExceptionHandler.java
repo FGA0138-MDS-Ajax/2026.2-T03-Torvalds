@@ -105,7 +105,10 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(AccessDeniedException.class)
   public ResponseEntity<ApiError> tratarAcessoNegado(
       AccessDeniedException ex, HttpServletRequest request) {
-    return resposta(HttpStatus.FORBIDDEN, "Acesso negado.", request, null);
+    // Só a recusa do domínio leva a própria mensagem; a do Spring Security fica genérica.
+    String mensagem =
+        ex instanceof AcessoNegadoException ? ex.getMessage() : "Acesso negado.";
+    return resposta(HttpStatus.FORBIDDEN, mensagem, request, null);
   }
 
   @ExceptionHandler(AuthenticationException.class)

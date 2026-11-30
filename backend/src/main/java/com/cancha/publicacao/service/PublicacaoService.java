@@ -1,5 +1,6 @@
 package com.cancha.publicacao.service;
 
+import com.cancha.common.exception.AcessoNegadoException;
 import com.cancha.agenda.model.Entrega;
 import com.cancha.agenda.repository.EntregaRepository;
 import com.cancha.auth.model.Usuario;
@@ -27,7 +28,6 @@ import com.cancha.publicacao.dto.MaterialRequest;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -210,7 +210,7 @@ public class PublicacaoService {
             .findById(disciplinaId)
             .orElseThrow(() -> new RecursoNaoEncontradoException("Disciplina não encontrada."));
     if (!disciplina.temRepresentante(usuarioId)) {
-      throw new AccessDeniedException("Você não é Representante desta turma.");
+      throw new AcessoNegadoException("Você não é Representante desta turma.");
     }
     return disciplina;
   }
@@ -237,7 +237,7 @@ public class PublicacaoService {
 
   private static void exigirAutor(Usuario autor, Long usuarioId) {
     if (autor == null || !autor.getId().equals(usuarioId)) {
-      throw new AccessDeniedException("Você só pode alterar o que você mesmo publicou.");
+      throw new AcessoNegadoException("Você só pode alterar o que você mesmo publicou.");
     }
   }
 

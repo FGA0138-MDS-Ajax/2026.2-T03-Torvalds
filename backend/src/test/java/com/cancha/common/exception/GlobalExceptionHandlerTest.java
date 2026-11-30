@@ -55,7 +55,16 @@ class GlobalExceptionHandlerTest {
 
   @Test
   void acessoNegadoDevolve403EnaoEm500() throws Exception {
-    mvc.perform(get("/teste/proibido")).andExpect(status().isForbidden());
+    mvc.perform(get("/teste/proibido"))
+        .andExpect(status().isForbidden())
+        .andExpect(jsonPath("$.mensagem").value("Acesso negado."));
+  }
+
+  @Test
+  void recusaDoDominioMostraAPropriaMensagem() throws Exception {
+    mvc.perform(get("/teste/proibido-dominio"))
+        .andExpect(status().isForbidden())
+        .andExpect(jsonPath("$.mensagem").value("Você não é Representante desta turma."));
   }
 
   @Test
@@ -81,6 +90,11 @@ class GlobalExceptionHandlerTest {
     @GetMapping("/teste/proibido")
     void proibido() {
       throw new AccessDeniedException("sem permissão");
+    }
+
+    @GetMapping("/teste/proibido-dominio")
+    void proibidoDominio() {
+      throw new AcessoNegadoException("Você não é Representante desta turma.");
     }
 
     @GetMapping("/teste/erro")
