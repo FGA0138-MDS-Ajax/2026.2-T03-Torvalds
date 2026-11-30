@@ -1,6 +1,5 @@
 package com.cancha.auth.controller;
 
-import com.cancha.auth.dto.AlunoResponse;
 import com.cancha.auth.dto.CadastroRequest;
 import com.cancha.auth.dto.LoginRequest;
 import com.cancha.auth.dto.LoginResponse;
@@ -27,7 +26,12 @@ public class AuthController {
         this.service = service;
     }
 
-    @Operation(summary = "Cria uma conta de aluno")
+    @Operation(
+            summary = "Cria uma conta de Aluno ou de Representante Escolar",
+            description =
+                    "O campo papel aceita ALUNO (padrão) ou REPRESENTANTE_ESCOLAR. "
+                            + "ADMINISTRADOR_SISTEMA é recusado com 400. O Aluno é matriculado "
+                            + "nas disciplinas de exemplo; o Representante, não.")
     @ApiResponses({
       @ApiResponse(responseCode = "201", description = "Conta criada"),
       @ApiResponse(responseCode = "400", description = "Campos inválidos"),
@@ -35,7 +39,7 @@ public class AuthController {
     })
     @PostMapping("/auth/cadastro")
     @ResponseStatus(HttpStatus.CREATED)
-    public AlunoResponse cadastrar(@Valid @RequestBody CadastroRequest request) {
+    public UsuarioResponse cadastrar(@Valid @RequestBody CadastroRequest request) {
         return service.cadastrar(request);
     }
 

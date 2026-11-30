@@ -31,11 +31,7 @@ class DisciplinaIntegracaoTest {
     assertThat(disciplinas)
         .extracting(DisciplinaResumoResponse::nome)
         .containsExactly(
-            "Compiladores",
-            "Gestão e Produção da Qualidade",
-            "Métodos de Desenvolvimento de Software",
-            "Projeto Integrador em Engenharia",
-            "Teoria dos Números");
+            "Física", "História", "Matemática", "Português", "Química");
   }
 
   @Test
@@ -60,7 +56,7 @@ class DisciplinaIntegracaoTest {
     Long aluno2 = idDoAluno("aluno2@cancha.test");
     jdbc.update(
         "delete from matricula where aluno_id = ? and disciplina_id ="
-            + " (select id from disciplina where nome = 'Compiladores')",
+            + " (select id from disciplina where nome = 'Matemática')",
         aluno2);
 
     assertThat(service.listarDoAluno(aluno2)).hasSize(4);

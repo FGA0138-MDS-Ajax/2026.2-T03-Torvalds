@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
+import BotaoMostrarSenha from './BotaoMostrarSenha'
 import LinkFolha from './LinkFolha'
 import ilustracao from '../../assets/cadastro-ilustracao.png'
 import './LoginPage.css'
@@ -11,6 +12,21 @@ import {
 } from './validacaoCadastro'
 import { capitalizarNome } from './nomeDoUsuario'
 import { marcarTutorialPendente } from '../../shared/layout/tutorialPassos'
+
+// O perfil Administrador não é escolhido no cadastro: é concedido por outro
+// Administrador (US13a, #222).
+const PERFIS = [
+  {
+    valor: 'ALUNO',
+    rotulo: 'Aluno',
+    descricao: 'Organizo minhas matérias, entregas e agenda.',
+  },
+  {
+    valor: 'REPRESENTANTE_ESCOLAR',
+    rotulo: 'Representante escolar',
+    descricao: 'Publico conteúdos e avisos para a turma.',
+  },
+]
 
 const DIFERENCIAIS = [
   ['Avisos de prazo', 'Veja o que vence antes de virar urgência.'],
@@ -103,6 +119,9 @@ export default function CadastroPage() {
   const [carregando, setCarregando] = useState(false)
   const [erro, setErro] = useState('')
   const [mostrarSenha, setMostrarSenha] = useState(false)
+  const [mostrarConfirmacao, setMostrarConfirmacao] = useState(false)
+  const [papel, setPapel] = useState('ALUNO')
+  const ehAluno = papel === 'ALUNO'
 
   async function enviar(event) {
     event.preventDefault()
@@ -112,7 +131,7 @@ export default function CadastroPage() {
     const valores = {
       nome: String(dados.get('nome')),
       email: String(dados.get('email')),
-      matricula: String(dados.get('matricula')).trim(),
+      matricula: ehAluno ? String(dados.get('matricula') ?? '').trim() : '',
       senha: String(dados.get('senha')),
       confirmacao: String(dados.get('confirmacao')),
     }
@@ -133,6 +152,7 @@ export default function CadastroPage() {
         valores.senha,
         valores.confirmacao,
         valores.matricula,
+        papel,
       )
       marcarTutorialPendente()
       navegar('/login', {
@@ -204,19 +224,47 @@ export default function CadastroPage() {
                   icone={ICONE_EMAIL}
                 />
               </div>
-              <div className="cadastro-linha-cheia">
-                <Campo
-                  id="matricula"
-                  rotulo="Matrícula UnB (opcional)"
-                  autoComplete="off"
-                  icone={ICONE_MATRICULA}
-                  obrigatorio={false}
-                  inputMode="numeric"
-                  maxLength={9}
-                  placeholder="9 dígitos"
-                  ajuda="Só números. Você pode preencher depois."
-                />
-              </div>
+              <fieldset className="cadastro-perfil cadastro-linha-cheia">
+                <legend className="login-rotulo">Perfil</legend>
+                {PERFIS.map((perfil) => (
+                  <label
+                    key={perfil.valor}
+                    className="cadastro-perfil-opcao"
+                    htmlFor={`perfil-${perfil.valor}`}
+                  >
+                    <input
+                      id={`perfil-${perfil.valor}`}
+                      type="radio"
+                      name="papel"
+                      value={perfil.valor}
+                      checked={papel === perfil.valor}
+                      onChange={() => setPapel(perfil.valor)}
+                      aria-describedby={`perfil-${perfil.valor}-descricao`}
+                    />
+                    <span>
+                      <strong>{perfil.rotulo}</strong>
+                      <small id={`perfil-${perfil.valor}-descricao`}>
+                        {perfil.descricao}
+                      </small>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+              {ehAluno && (
+                <div className="cadastro-linha-cheia">
+                  <Campo
+                    id="matricula"
+                    rotulo="Matrícula UnB (opcional)"
+                    autoComplete="off"
+                    icone={ICONE_MATRICULA}
+                    obrigatorio={false}
+                    inputMode="numeric"
+                    maxLength={9}
+                    placeholder="9 dígitos"
+                    ajuda="Só números. Você pode preencher depois."
+                  />
+                </div>
+              )}
               <Campo
                 id="senha"
                 rotulo="Senha"
@@ -225,32 +273,31 @@ export default function CadastroPage() {
                 placeholder="Mínimo de 8 caracteres"
                 icone={ICONE_SENHA}
                 acao={
-                  <button
-                    className="login-password-toggle"
-                    type="button"
-                    aria-label={
-                      mostrarSenha ? 'Ocultar senhas' : 'Mostrar senhas'
-                    }
-                    aria-pressed={mostrarSenha}
-                    onClick={() => setMostrarSenha(!mostrarSenha)}
-                  >
-                    {iconeSvg(
-                      <>
-                        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
-                        <circle cx="12" cy="12" r="3" />
-                        {!mostrarSenha && <path d="m3 21 18-18" />}
-                      </>,
-                    )}
-                  </button>
+                  <BotaoMostrarSenha
+                    campo="senha"
+                    rotulo="Mostrar senha"
+                    mostrando={mostrarSenha}
+                    onAlternar={() => setMostrarSenha(!mostrarSenha)}
+                  />
                 }
               />
               <Campo
                 id="confirmacao"
                 rotulo="Confirmar senha"
-                tipo={mostrarSenha ? 'text' : 'password'}
+                tipo={mostrarConfirmacao ? 'text' : 'password'}
                 autoComplete="new-password"
                 placeholder="Repita a senha"
                 icone={ICONE_SENHA}
+                acao={
+                  <BotaoMostrarSenha
+                    campo="confirmacao"
+                    rotulo="Mostrar confirmação da senha"
+                    mostrando={mostrarConfirmacao}
+                    onAlternar={() =>
+                      setMostrarConfirmacao(!mostrarConfirmacao)
+                    }
+                  />
+                }
               />
 
               {erro && (

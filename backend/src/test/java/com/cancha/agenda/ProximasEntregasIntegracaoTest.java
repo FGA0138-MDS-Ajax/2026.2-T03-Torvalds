@@ -75,7 +75,7 @@ class ProximasEntregasIntegracaoTest {
   @Test
   void soTrazEntregasDasDisciplinasEmQueOAlunoEstaMatriculado() throws Exception {
     Long aluno1 = idDoAluno("aluno1@cancha.test");
-    Long compiladores = idDaDisciplina("Compiladores");
+    Long compiladores = idDaDisciplina("Matemática");
     jdbc.update(
         "delete from matricula where aluno_id = ? and disciplina_id <> ?", aluno1, compiladores);
 
@@ -102,7 +102,7 @@ class ProximasEntregasIntegracaoTest {
   @Test
   void entregaVencidaENaoConcluidaVemPrimeiroEMarcadaComoAtrasada() throws Exception {
     Long aluno1 = idDoAluno("aluno1@cancha.test");
-    Long compiladores = idDaDisciplina("Compiladores");
+    Long compiladores = idDaDisciplina("Matemática");
     jdbc.update(
         "insert into entrega (disciplina_id, titulo, tipo, prazo) values (?, ?, ?, ?)",
         compiladores,
@@ -117,7 +117,7 @@ class ProximasEntregasIntegracaoTest {
         .andExpect(jsonPath("$[0].tipo").value("Lista"))
         .andExpect(jsonPath("$[0].status").value("A_FAZER"))
         .andExpect(jsonPath("$[0].disciplinaId").value(compiladores))
-        .andExpect(jsonPath("$[0].disciplinaNome").value("Compiladores"))
+        .andExpect(jsonPath("$[0].disciplinaNome").value("Matemática"))
         .andExpect(jsonPath("$[0].prazo").exists())
         .andExpect(jsonPath("$[0].atrasada").value(true));
   }

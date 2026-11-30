@@ -8,7 +8,7 @@ import './AcoesDoTopo.css'
  * Botões do canto direito do topo (notificações, configurações e perfil). Só um painel fica
  * aberto por vez; ele fecha ao clicar fora, ao apertar Esc ou ao escolher uma opção.
  */
-export default function AcoesDoTopo() {
+export default function AcoesDoTopo({ mostrarNotificacoes = true }) {
   const [aberto, setAberto] = useState(null)
   const raiz = useRef(null)
 
@@ -43,11 +43,14 @@ export default function AcoesDoTopo() {
 
   return (
     <div className="layout-acoes" ref={raiz}>
-      <NotificacoesMenu
-        aberto={aberto === 'notificacoes'}
-        aoAlternar={alternar('notificacoes')}
-        aoFechar={fechar}
-      />
+      {/* Os avisos são de prazos de entregas, que só o aluno tem */}
+      {mostrarNotificacoes && (
+        <NotificacoesMenu
+          aberto={aberto === 'notificacoes'}
+          aoAlternar={alternar('notificacoes')}
+          aoFechar={fechar}
+        />
+      )}
       <ConfiguracoesMenu
         aberto={aberto === 'configuracoes'}
         aoAlternar={alternar('configuracoes')}

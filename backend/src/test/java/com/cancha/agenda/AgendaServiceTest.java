@@ -24,7 +24,7 @@ class AgendaServiceTest {
   private static final Long ALUNO_ID = 1L;
 
   private static final DisciplinaResumoResponse COMPILADORES =
-      new DisciplinaResumoResponse(10L, "Compiladores", "2026.2", null);
+      new DisciplinaResumoResponse(10L, "Matemática", "2026.2", null);
 
   private static final DisciplinaResumoResponse QUALIDADE =
       new DisciplinaResumoResponse(20L, "Qualidade", "2026.2", null);
@@ -67,7 +67,7 @@ class AgendaServiceTest {
         .extracting(EntregaAgendaResponse::id)
         .containsExactly(5L, 2L);
 
-    assertThat(resultado.aFazer().get(0).disciplina()).isEqualTo("Compiladores");
+    assertThat(resultado.aFazer().get(0).disciplina()).isEqualTo("Matemática");
     assertThat(resultado.aFazer().get(0).tipo()).isEqualTo("Lista");
     assertThat(resultado.aFazer().get(0).situacao()).isEqualTo(StatusEntrega.A_FAZER);
   }

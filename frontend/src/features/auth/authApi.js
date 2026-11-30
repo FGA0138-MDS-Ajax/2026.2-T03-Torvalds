@@ -18,7 +18,15 @@ export function consultarPerfil(signal) {
   return requisicao('/me', { signal })
 }
 
-export function cadastrar(nome, email, senha, confirmacaoSenha, matriculaUnB) {
+// papel: 'ALUNO' (padrão) ou 'REPRESENTANTE_ESCOLAR'. Só o Aluno envia matrícula.
+export function cadastrar(
+  nome,
+  email,
+  senha,
+  confirmacaoSenha,
+  matriculaUnB,
+  papel = 'ALUNO',
+) {
   return requisicao('/auth/cadastro', {
     method: 'POST',
     dados: {
@@ -26,7 +34,8 @@ export function cadastrar(nome, email, senha, confirmacaoSenha, matriculaUnB) {
       email,
       senha,
       confirmacaoSenha,
-      ...(matriculaUnB ? { matriculaUnB } : {}),
+      papel,
+      ...(papel === 'ALUNO' && matriculaUnB ? { matriculaUnB } : {}),
     },
     autenticada: false,
   })

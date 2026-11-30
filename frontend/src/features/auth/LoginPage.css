@@ -212,8 +212,9 @@
 }
 
 .login-register {
-  background: #6f7d55;
-  box-shadow: 0 0.25rem 0.625rem #6f7d554d;
+  /* #697750 com texto branco: 4,82:1 (WCAG 1.4.3). O #6f7d55 dava 4,42:1. */
+  background: #697750;
+  box-shadow: 0 0.25rem 0.625rem #6977504d;
   color: #fff;
   font-weight: 700;
 }

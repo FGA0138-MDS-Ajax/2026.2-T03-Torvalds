@@ -38,8 +38,8 @@ class ConteudoServiceTest {
         .thenReturn(
             List.of(
                 new Conteudo(
-                    new Disciplina("Compiladores", "2026.2"),
-                    "Introdução aos compiladores",
+                    new Disciplina("Matemática", "2026.2"),
+                    "Khan Academy: Matemática",
                     "Livro",
                     "https://example.org/compiladores",
                     dataPublicacao)));
@@ -48,7 +48,7 @@ class ConteudoServiceTest {
 
     assertThat(resultado)
         .extracting(ConteudoResponse::titulo)
-        .containsExactly("Introdução aos compiladores");
+        .containsExactly("Khan Academy: Matemática");
     assertThat(resultado.get(0).tipo()).isEqualTo("Livro");
     assertThat(resultado.get(0).urlOuArquivo()).isEqualTo("https://example.org/compiladores");
     assertThat(resultado.get(0).dataPublicacao()).isEqualTo(dataPublicacao);

@@ -117,18 +117,44 @@ describe('CadastroPage', () => {
     expect(screen.getByLabelText('E-mail')).toHaveValue('ana@exemplo.com')
   })
 
-  it('mostra e esconde as senhas com o botão do olho', () => {
+  it('começa com as senhas ocultas e mostra cada uma pelo próprio botão', () => {
     abrir()
+    const senha = screen.getByLabelText('Senha')
+    const confirmacao = screen.getByLabelText('Confirmar senha')
+    const botaoSenha = screen.getByRole('button', { name: 'Mostrar senha' })
+    const botaoConfirmacao = screen.getByRole('button', {
+      name: 'Mostrar confirmação da senha',
+    })
 
-    expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'password')
+    expect(senha).toHaveAttribute('type', 'password')
+    expect(confirmacao).toHaveAttribute('type', 'password')
+    expect(botaoSenha).toHaveAttribute('aria-pressed', 'false')
+    expect(botaoSenha).toHaveAttribute('aria-controls', 'senha')
+    expect(botaoConfirmacao).toHaveAttribute('aria-controls', 'confirmacao')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Mostrar senhas' }))
+    fireEvent.click(botaoSenha)
 
-    expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'text')
-    expect(screen.getByLabelText('Confirmar senha')).toHaveAttribute(
-      'type',
-      'text',
-    )
+    expect(senha).toHaveAttribute('type', 'text')
+    expect(botaoSenha).toHaveAttribute('aria-pressed', 'true')
+    expect(confirmacao).toHaveAttribute('type', 'password')
+
+    fireEvent.click(botaoConfirmacao)
+    expect(confirmacao).toHaveAttribute('type', 'text')
+    expect(botaoConfirmacao).toHaveAttribute('aria-pressed', 'true')
+
+    fireEvent.click(botaoSenha)
+    expect(senha).toHaveAttribute('type', 'password')
+    expect(botaoSenha).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('deixa os botões de senha alcançáveis pelo teclado', () => {
+    abrir()
+    for (const nome of ['Mostrar senha', 'Mostrar confirmação da senha']) {
+      const botao = screen.getByRole('button', { name: nome })
+      expect(botao.tagName).toBe('BUTTON')
+      expect(botao).toHaveAttribute('type', 'button')
+      expect(botao).not.toHaveAttribute('tabindex', '-1')
+    }
   })
 
   it('mostra o formulário, o painel informativo e o link para entrar', () => {
@@ -197,6 +223,7 @@ describe('CadastroPage', () => {
       email: 'ana@exemplo.com',
       senha: 'senha1234',
       confirmacaoSenha: 'senha1234',
+      papel: 'ALUNO',
     })
   })
 
@@ -281,7 +308,60 @@ describe('CadastroPage', () => {
       email: 'ana@exemplo.com',
       senha: 'senha1234',
       confirmacaoSenha: 'senha1234',
+      papel: 'ALUNO',
       matriculaUnB: '123456789',
     })
+  })
+  it('oferece só os perfis Aluno e Representante escolar, com Aluno marcado', () => {
+    abrir()
+    const grupo = screen.getByRole('group', { name: 'Perfil' })
+    expect(grupo).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: /Aluno/ })).toBeChecked()
+    expect(
+      screen.getByRole('radio', { name: /Representante escolar/ }),
+    ).not.toBeChecked()
+    expect(screen.getAllByRole('radio')).toHaveLength(2)
+    expect(screen.queryByRole('radio', { name: /Administrador/ })).toBeNull()
+  })
+
+  it('cadastra Representante escolar sem pedir matrícula', async () => {
+    fetch.mockResolvedValue(
+      new Response(JSON.stringify({ id: 2 }), {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    )
+    abrir()
+    preencher({ matricula: '123456789' })
+    fireEvent.click(
+      screen.getByRole('radio', { name: /Representante escolar/ }),
+    )
+
+    expect(screen.queryByLabelText('Matrícula UnB (opcional)')).toBeNull()
+
+    cadastrar()
+
+    await waitFor(() =>
+      expect(screen.getByText('Tela de login')).toBeInTheDocument(),
+    )
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({
+      nome: 'Ana Souza',
+      email: 'ana@exemplo.com',
+      senha: 'senha1234',
+      confirmacaoSenha: 'senha1234',
+      papel: 'REPRESENTANTE_ESCOLAR',
+    })
+  })
+
+  it('volta a mostrar a matrícula ao escolher Aluno de novo', () => {
+    abrir()
+    fireEvent.click(
+      screen.getByRole('radio', { name: /Representante escolar/ }),
+    )
+    fireEvent.click(screen.getByRole('radio', { name: /Aluno/ }))
+
+    expect(
+      screen.getByLabelText('Matrícula UnB (opcional)'),
+    ).toBeInTheDocument()
   })
 })

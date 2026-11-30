@@ -1,3 +1,4 @@
+import BotaoMostrarSenha from './BotaoMostrarSenha'
 import { useState } from 'react'
 import { useLocation } from 'react-router'
 import LinkFolha from './LinkFolha'
@@ -136,27 +137,12 @@ export default function LoginPage({ onEntrar }) {
                     autoFocus={Boolean(state?.email)}
                     required
                   />
-                  <button
-                    className="login-password-toggle"
-                    type="button"
-                    aria-label={
-                      mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'
-                    }
-                    aria-pressed={mostrarSenha}
-                    onClick={() => setMostrarSenha(!mostrarSenha)}
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      aria-hidden="true"
-                    >
-                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
-                      <circle cx="12" cy="12" r="3" />
-                      {!mostrarSenha && <path d="m3 21 18-18" />}
-                    </svg>
-                  </button>
+                  <BotaoMostrarSenha
+                    campo="senha"
+                    rotulo="Mostrar senha"
+                    mostrando={mostrarSenha}
+                    onAlternar={() => setMostrarSenha(!mostrarSenha)}
+                  />
                 </div>
               </div>
 

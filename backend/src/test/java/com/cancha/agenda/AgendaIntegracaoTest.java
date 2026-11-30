@@ -50,7 +50,7 @@ class AgendaIntegracaoTest {
   void retornaSomenteDisciplinasMatriculadasEStatusDoAlunoAutenticado() throws Exception {
     Long aluno1 = idDoAluno("aluno1@cancha.test");
     Long aluno2 = idDoAluno("aluno2@cancha.test");
-    Long compiladoresId = idDaDisciplina("Compiladores");
+    Long compiladoresId = idDaDisciplina("Matemática");
 
     jdbc.update(
         "delete from matricula where aluno_id = ? and disciplina_id <> ?",
@@ -64,9 +64,9 @@ class AgendaIntegracaoTest {
     assertThat(entregasAluno1).isNotEmpty();
     assertThat(entregasAluno1)
         .allSatisfy(
-            entrega -> assertThat(entrega.get("disciplina")).isEqualTo("Compiladores"));
+            entrega -> assertThat(entrega.get("disciplina")).isEqualTo("Matemática"));
 
-    String titulo = "Trabalho: analisador sintático";
+    String titulo = "Trabalho: estatística da turma";
 
     List<String> emAndamentoAluno1 =
         JsonPath.read(agendaAluno1, "$.EM_ANDAMENTO[*].titulo");

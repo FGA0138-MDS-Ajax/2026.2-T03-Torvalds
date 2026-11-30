@@ -37,6 +37,63 @@
   grid-column: 1 / -1;
 }
 
+.cadastro-perfil {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.cadastro-perfil legend {
+  grid-column: 1 / -1;
+  margin-bottom: 0.35rem;
+  padding: 0;
+}
+
+.cadastro-perfil-opcao {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #b8ad9f;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cadastro-perfil-opcao:has(input:checked) {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.cadastro-perfil-opcao input {
+  margin-top: 0.2rem;
+  accent-color: #72528e;
+}
+
+.cadastro-perfil-opcao input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.cadastro-perfil-opcao span {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.cadastro-perfil-opcao small {
+  color: #655c52;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 480px) {
+  .cadastro-perfil {
+    grid-template-columns: 1fr;
+  }
+}
+
 .cadastro-enviar {
   grid-column: 1 / -1;
   justify-self: center;

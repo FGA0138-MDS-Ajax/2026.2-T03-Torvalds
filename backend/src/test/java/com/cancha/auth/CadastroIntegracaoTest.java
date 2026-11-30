@@ -236,7 +236,7 @@ class CadastroIntegracaoTest {
         .andExpect(status().isOk())
         .andExpect(
             jsonPath("$.paths['/auth/cadastro'].post.summary")
-                .value("Cria uma conta de aluno"));
+                .value("Cria uma conta de Aluno ou de Representante Escolar"));
   }
 
   private void assertMatriculadaNasDisciplinasDeExemplo(String email) {
@@ -277,5 +277,98 @@ class CadastroIntegracaoTest {
 
   private String cadastroJson(String nome, String email, String matriculaUnB) {
     return cadastroJson(nome, email, matriculaUnB, "senha-segura-123");
+  }
+
+  @Test
+  void cadastroSemPerfilCriaAlunoEInformaOPerfil() throws Exception {
+    mockMvc
+        .perform(post("/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(
+            corpo("Aluno Sem Perfil", "sem.perfil@cancha.test", null, null)))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.papel").value("ALUNO"));
+  }
+
+  @Test
+  void cadastroDeRepresentanteNaoMatriculaEPermiteLoginComPerfil() throws Exception {
+    mockMvc
+        .perform(post("/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(
+            corpo("Nova Representante", "nova.rep@cancha.test", null, "REPRESENTANTE_ESCOLAR")))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.papel").value("REPRESENTANTE_ESCOLAR"))
+        .andExpect(jsonPath("$.matriculaUnB").doesNotExist())
+        .andExpect(jsonPath("$.senhaHash").doesNotExist());
+
+    assertThat(
+            jdbc.queryForObject(
+                "select papel from usuario where email = ?", String.class, "nova.rep@cancha.test"))
+        .isEqualTo("REPRESENTANTE_ESCOLAR");
+    assertThat(
+            jdbc.queryForObject(
+                "select count(*) from representante_escolar r join usuario u on u.id = r.id"
+                    + " where u.email = ?",
+                Integer.class,
+                "nova.rep@cancha.test"))
+        .isEqualTo(1);
+    assertThat(
+            jdbc.queryForObject(
+                "select count(*) from matricula m join usuario u on u.id = m.aluno_id"
+                    + " where u.email = ?",
+                Integer.class,
+                "nova.rep@cancha.test"))
+        .isZero();
+
+    mockMvc
+        .perform(post("/auth/login").contentType(MediaType.APPLICATION_JSON).content(
+            "{\"email\": \"nova.rep@cancha.test\", \"senha\": \"senha-segura-123\"}"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.token").isNotEmpty());
+  }
+
+  @Test
+  void cadastroRecusaOPerfilAdministrador() throws Exception {
+    mockMvc
+        .perform(post("/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(
+            corpo("Quer Ser Admin", "quer.admin@cancha.test", null, "ADMINISTRADOR_SISTEMA")))
+        .andExpect(status().isBadRequest());
+
+    assertThat(
+            jdbc.queryForObject(
+                "select count(*) from usuario where email = ?",
+                Integer.class,
+                "quer.admin@cancha.test"))
+        .isZero();
+  }
+
+  @Test
+  void cadastroRecusaPerfilDesconhecido() throws Exception {
+    mockMvc
+        .perform(post("/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(
+            corpo("Perfil Estranho", "estranho@cancha.test", null, "PROFESSOR")))
+        .andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void representanteNaoInformaMatriculaUnB() throws Exception {
+    mockMvc
+        .perform(post("/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(
+            corpo("Rep Com Matricula", "rep.mat@cancha.test", "260000098",
+                "REPRESENTANTE_ESCOLAR")))
+        .andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void representanteNaoReusaEmailDeOutraConta() throws Exception {
+    mockMvc
+        .perform(post("/auth/cadastro").contentType(MediaType.APPLICATION_JSON).content(
+            corpo("Rep Duplicada", "aluno1@cancha.test", null, "REPRESENTANTE_ESCOLAR")))
+        .andExpect(status().isConflict());
+  }
+
+  private static String corpo(String nome, String email, String matricula, String papel) {
+    return "{\"nome\": \"" + nome + "\", \"email\": \"" + email + "\","
+        + " \"senha\": \"senha-segura-123\", \"confirmacaoSenha\": \"senha-segura-123\""
+        + (matricula == null ? "" : ", \"matriculaUnB\": \"" + matricula + "\"")
+        + (papel == null ? "" : ", \"papel\": \"" + papel + "\"")
+        + "}";
   }
 }
