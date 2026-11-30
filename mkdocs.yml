@@ -26,7 +26,7 @@ nav:
   - Métricas:
     - "Sprints 6 e 7": "metricas/relatorio-sprints-6-e-7.md"
     - "Sprint 8": "metricas/relatorio-sprint-8.md"
-    - "M1 a M5 — Sprint 9": "metricas/metricas-m1-m5-sprint-9.md"
+    - "Sprint 9 (M1 a M12)": "metricas/metricas-m1-m5-sprint-9.md"
     - "Rodada 1 de usabilidade": "metricas/rodada-1-usabilidade.md"
 
 theme:

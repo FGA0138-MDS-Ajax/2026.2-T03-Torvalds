@@ -5,12 +5,12 @@
 |---|---|
 | **Período previsto** | Sprint 9 (19/11 a 25/11/2026) |
 | **Plano de referência** | [Documento de Visão](../documento-de-visao.md), seção 5.1 (GQM) |
-| **Fontes dos dados** | Milestone Sprint 9, issues, pull requests, GitHub Actions e relatório de execução dos testes da Sprint 9 |
-| **Data do registro** | 26/11/2026 |
+| **Fontes dos dados** | Milestone Sprint 9, issues, pull requests, GitHub Actions, relatório de execução dos testes da Sprint 9 e [resultados da rodada 1 de usabilidade](rodada-1-usabilidade.md) |
+| **Data do registro** | 26/11/2026; consolidação de M1 a M12 em 30/11/2026 (#176) |
 
 Este documento registra os valores das métricas do GQM (BASILI; CALDIERA; ROMBACH, 1994) definidas na seção 5.1 do Documento de Visão para a Sprint 9, compara cada valor com a meta estabelecida e registra as ações decorrentes.
 
-A coleta contempla os dados disponíveis até 26/11/2026, considerando o adiamento da Sprint Review em razão da execução dos testes.
+A coleta contempla os dados disponíveis até 26/11/2026, considerando o adiamento da Sprint Review em razão da execução dos testes. As métricas de usabilidade (M6 a M12) foram coletadas na rodada 1, detalhadas nos [resultados da rodada 1 de usabilidade](rodada-1-usabilidade.md) e consolidadas com M1 a M5 na seção 5.
 
 ## 1. Valores coletados
 
@@ -103,6 +103,33 @@ O Quadro 3 registra as limitações identificadas durante a coleta e as ações 
 | Defeito D3 registrado sem a label `bug` | Revisar a classificação da issue conforme a seção 6.1 do Documento de Visão | Analista de Qualidade | Sprint 10 |
 
 *Fonte: elaborado pelo grupo (2026).*
+
+## 5. Consolidação de M1 a M12
+
+O Quadro 4 reúne as doze métricas do GQM na Sprint 9: M1 a M5, deste registro, e M6 a M12, da rodada 1 de usabilidade, feita em 25/11 com três estudantes no ambiente publicado (v0.1.1).
+
+**Quadro 4 – Métricas M1 a M12 na Sprint 9**
+
+| Métrica | Meta | Sprint 9 | Situação |
+|---|---|---|---|
+| M1 – Histórias concluídas | ≥ 80% | 100% (2 de 2: US04b e US13a) | Atingida |
+| M2 – Tarefas concluídas | ≥ 80% | 55% (11 de 20) | Não atingida |
+| M3 – Defeitos por sprint | Queda a partir da Sprint 9 | 4 (#158, #159, #200 e #201) | Não atingida |
+| M4 – Aprovação dos testes na CI | Nenhum PR integrado com a CI falhando | 91,67% (11 de 12 execuções) | Atingida: a falha foi corrigida antes do merge |
+| M5 – Correção de defeitos | 100% antes da Review | 100% (1 de 1) em código | Atingida depois da Review: o D3 foi corrigido em 26/11 (PR #198) |
+| M6 – Cliques até a disciplina | ≤ 3 | 2, 2 e 1 cliques | Atingida |
+| M7 – Cliques até a entrega | ≤ 3 | Não coletada | Sem valor: a tarefa começou já na página da disciplina |
+| M8 – Taxa de sucesso | ≥ 80% | 83,3% ou 94,4%, conforme o critério de ajuda | Atingida nas duas leituras |
+| M9 – Tempo até o próximo prazo | ≤ 30 s para cada participante | 13 s, 66 s e 23 s | Não atingida (1 de 3) |
+| M10 – Acerto na leitura do progresso | ≥ 80% | 100% (3 de 3) | Atingida |
+| M11 – Nota SUS | Média ≥ 68 | 81,67 | Atingida |
+| M12 – Problemas de usabilidade | Graves corrigidos antes do congelamento do código | 4 problemas: nenhum grave, 2 moderados e 2 leves | Atingida |
+
+*Fonte: elaborado pelo grupo (2026), com os dados das seções 1 a 4 e dos [resultados da rodada 1](rodada-1-usabilidade.md).*
+
+**Valor da M2.** Pela definição da seção 5.1 da Visão, a M2 conta as tarefas da milestone fechadas até a Review. Em 25/11, a milestone Sprint 9 tinha 20 tarefas, 11 delas fechadas: 55%, o valor registrado na [ata 11](../atas-reuniao/ata-reuniao-11.md). Os 57,89% da seção 1 são uma leitura ajustada, que tira a #195 da conta por ela ter sido aberta depois do período previsto, e os 78,95% da seção 3 projetam as entregas feitas ainda sem a issue fechada. O resultado da Sprint 9 na Tabela 1 da Visão (v1.7) usa a M1 e os 55% da M2.
+
+**Encaminhamento na Sprint 10.** Os quatro problemas da M12 foram resolvidos antes do congelamento do código: o 1 e o 4 no PR #196 (#195), o 2 no PR #243 (#200) e o 3 no PR #196 (#201). Com o cancelamento da rodada 2 (#204), a M7 não foi coletada e não foi possível verificar se o atraso da M9 se repete com as matérias gerais da carga de exemplo (#231); as duas limitações ficam registradas para a Review final.
 
 ## Referências
 
