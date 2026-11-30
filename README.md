@@ -14,7 +14,7 @@ No EaD, quase tudo acontece dentro de ambientes virtuais e sistemas acadêmicos 
 - **Atividades e materiais** de cada disciplina em um só lugar.
 - **Agenda unificada de entregas**, nas vistas Mês, Semana, Lista e Quadro (kanban), com filtro por matéria.
 - **Painel de progresso** por disciplina e no semestre, a partir das atividades concluídas.
-- **Anotações** do aluno, dentro de cada matéria e todas juntas, com edição e exclusão.
+- **Anotações** do aluno: dentro da página de cada matéria e na tela Anotações, que reúne as matérias, com criação, edição, exclusão e busca.
 - **Criação de conta** com escolha de perfil e tutorial no primeiro acesso.
 - **Três perfis:** o Aluno organiza os estudos; o Representante Escolar publica atividades e materiais e matricula os alunos das turmas que cuida; o Administrador gerencia as contas e as disciplinas e designa os Representantes.
 
