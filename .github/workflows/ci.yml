@@ -36,7 +36,9 @@ jobs:
           cache: maven
 
       # Os testes usam H2 em memória; não precisa de PostgreSQL no runner.
-      - name: Compila e roda os testes
+      # O `test` também roda o `jacoco:check`: o passo falha se a cobertura ficar abaixo do mínimo
+      # definido no pom.xml (propriedades jacoco.minimo.linhas e jacoco.minimo.ramos).
+      - name: Compila, roda os testes e confere a cobertura mínima
         run: ./mvnw -B test
 
       # O JaCoCo gera o relatório em HTML durante o `test`. Fica disponível para baixar na página
@@ -79,8 +81,26 @@ jobs:
       - name: Formatação (Prettier)
         run: npm run format:check
 
-      - name: Testes da interface
-        run: npm test
+      # Roda os testes e mede a cobertura (DEF-028). Por enquanto só registra o valor:
+      # não há cobertura mínima que faça o passo falhar.
+      - name: Testes da interface e cobertura
+        run: npm run test:coverage
+
+      - name: Resumo da cobertura do front-end
+        if: always()
+        run: |
+          if [ -f coverage/coverage-summary.json ]; then
+            node -e "const t = require('./coverage/coverage-summary.json').total; const n = { lines: 'Linhas', statements: 'Instruções', branches: 'Ramos', functions: 'Funções' }; console.log('## Cobertura do front-end (Vitest)\n\n| Medida | Cobertura |\n|---|---|\n' + Object.keys(n).map((k) => '| ' + n[k] + ' | ' + t[k].pct + '% |').join('\n'))" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publica o relatório de cobertura (Vitest)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-cobertura-frontend
+          path: frontend/coverage
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Build
         run: npm run build

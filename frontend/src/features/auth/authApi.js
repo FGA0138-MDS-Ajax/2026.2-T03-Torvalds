@@ -17,3 +17,26 @@ export async function entrar(email, senha) {
 export function consultarPerfil(signal) {
   return requisicao('/me', { signal })
 }
+
+// papel: 'ALUNO' (padrão) ou 'REPRESENTANTE_ESCOLAR'. Só o Aluno envia matrícula.
+export function cadastrar(
+  nome,
+  email,
+  senha,
+  confirmacaoSenha,
+  matriculaUnB,
+  papel = 'ALUNO',
+) {
+  return requisicao('/auth/cadastro', {
+    method: 'POST',
+    dados: {
+      nome,
+      email,
+      senha,
+      confirmacaoSenha,
+      papel,
+      ...(papel === 'ALUNO' && matriculaUnB ? { matriculaUnB } : {}),
+    },
+    autenticada: false,
+  })
+}

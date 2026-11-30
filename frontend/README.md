@@ -47,6 +47,22 @@ npm run format:check
 
 Execute esses comandos dentro da pasta `frontend`.
 
+## Testes e cobertura
+
+Para rodar os testes (Vitest e Testing Library):
+
+```
+npm test
+```
+
+Para rodar os testes e medir a cobertura:
+
+```
+npm run test:coverage
+```
+
+O resumo aparece no terminal, e o relatório completo fica em `coverage/index.html`. Na CI, o mesmo relatório fica na página da execução (aba Actions, seção Artifacts, arquivo `relatorio-cobertura-frontend`), e o resumo aparece no topo da execução. Por enquanto a cobertura só é medida; não há um mínimo que faça a CI falhar.
+
 ## Gerar a versão de produção
 
 Para gerar os arquivos de produção:

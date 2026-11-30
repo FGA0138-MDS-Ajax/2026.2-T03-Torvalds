@@ -28,6 +28,10 @@ services:
       DB_PASSWORD: cancha
       JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET antes de iniciar o backend}
       JWT_EXPIRATION: ${JWT_EXPIRATION:-PT1H}
+      # Primeiro Administrador (opcional): criado ao subir a API, se ainda não houver nenhum.
+      CANCHA_ADMIN_EMAIL: ${CANCHA_ADMIN_EMAIL:-}
+      CANCHA_ADMIN_SENHA: ${CANCHA_ADMIN_SENHA:-}
+      CANCHA_ADMIN_NOME: ${CANCHA_ADMIN_NOME:-}
     ports:
       - '8080:8080'
 

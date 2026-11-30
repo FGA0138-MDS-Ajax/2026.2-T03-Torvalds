@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -48,6 +49,7 @@ function responder(
       if (opcoes.method === 'PATCH') return patch(url, opcoes)
       if (url.endsWith('/disciplinas'))
         return json([{ id: 7, nome: 'Compiladores', periodoLetivo: '2026.2' }])
+      if (url.endsWith('/anotacoes')) return json([])
       if (url.endsWith('/conteudos'))
         return materiais === null
           ? json({ mensagem: 'Falha nos materiais' }, 500)
@@ -96,7 +98,7 @@ describe('Página de disciplina com API HTTP', () => {
     abrir()
     expect(await screen.findByText('Atrasada')).toBeInTheDocument()
     expect(screen.getByText('Concluída')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Concluídas' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Concluídas/ }))
     expect(screen.queryByText('Atrasada')).not.toBeInTheDocument()
     expect(screen.getByText('Já entregue')).toBeInTheDocument()
   })
@@ -145,6 +147,102 @@ describe('Página de disciplina com API HTTP', () => {
         name: 'Progresso em Compiladores',
       }),
     ).toHaveAttribute('aria-valuetext', '1 de 2 · 50%')
+  })
+
+  it('volta para a matéria que estava aberta', async () => {
+    abrir()
+
+    expect(
+      await screen.findByRole('link', { name: /Voltar para a matéria/ }),
+    ).toHaveAttribute('href', '/materias?materia=7')
+  })
+
+  describe('com entregas em várias situações', () => {
+    const entregas = [
+      {
+        ...entrega,
+        id: 1,
+        titulo: 'Futura',
+        prazo: '2099-01-01T12:00:00',
+        status: 'A_FAZER',
+      },
+      {
+        ...entrega,
+        id: 2,
+        titulo: 'Já entregue',
+        prazo: '2000-01-02T12:00:00',
+        status: 'CONCLUIDA',
+      },
+      {
+        ...entrega,
+        id: 3,
+        titulo: 'Vencida',
+        prazo: '2000-01-01T12:00:00',
+        status: 'EM_ANDAMENTO',
+      },
+    ]
+
+    it('mostra a contagem em cada filtro, o resumo e o progresso', async () => {
+      responder(entregas)
+      abrir()
+
+      expect(
+        await screen.findByRole('button', { name: 'Todas (3)' }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('button', { name: 'A fazer (1)' }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('button', { name: 'Em andamento (1)' }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('button', { name: 'Concluídas (1)' }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByText('1 atrasada · 1 em andamento'),
+      ).toBeInTheDocument()
+      expect(screen.getByRole('progressbar')).toHaveAttribute(
+        'aria-valuetext',
+        '1 de 3 · 33%',
+      )
+    })
+
+    it('lista as atrasadas primeiro e as concluídas por último', async () => {
+      responder(entregas)
+      abrir()
+
+      await screen.findByRole('heading', { name: 'Vencida' })
+
+      expect(
+        screen
+          .getAllByRole('heading', { level: 3 })
+          .map((titulo) => titulo.textContent),
+      ).toEqual(['Vencida', 'Futura', 'Já entregue'])
+    })
+
+    it('filtra só as entregas em andamento', async () => {
+      responder(entregas)
+      abrir()
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Em andamento (1)' }),
+      )
+
+      expect(screen.getByText('Vencida')).toBeInTheDocument()
+      expect(screen.queryByText('Futura')).not.toBeInTheDocument()
+      expect(screen.queryByText('Já entregue')).not.toBeInTheDocument()
+    })
+
+    it('escreve o prazo em palavras, menos nas concluídas', async () => {
+      responder(entregas)
+      abrir()
+
+      await screen.findByRole('heading', { name: 'Vencida' })
+
+      // A vencida e a futura trazem o prazo em palavras; a concluída não.
+      expect(screen.getAllByText(/^venceu há \d+ dias$/)).toHaveLength(1)
+      expect(screen.getAllByText(/^faltam \d+ dias$/)).toHaveLength(1)
+    })
   })
 })
 
@@ -252,5 +350,63 @@ describe('Concluir e desfazer uma entrega', () => {
       'aria-valuetext',
       '0 de 1 · 0%',
     )
+  })
+
+  describe('depois de concluir, a entrega fica no lugar antes de a lista mudar', () => {
+    const duas = [
+      { ...entrega, id: 1, titulo: 'Primeira', prazo: '2099-01-01T12:00:00' },
+      { ...entrega, id: 2, titulo: 'Segunda', prazo: '2099-02-01T12:00:00' },
+    ]
+    const titulos = () =>
+      screen
+        .getAllByRole('heading', { level: 3 })
+        .map((titulo) => titulo.textContent)
+
+    afterEach(() => vi.useRealTimers())
+
+    it('mantém a ordem e destaca a entrega, e só depois a manda para o fim', async () => {
+      responder(duas)
+      abrir()
+      await screen.findByRole('heading', { name: 'Primeira' })
+
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+      fireEvent.click(screen.getByRole('button', { name: 'Concluir Primeira' }))
+
+      // Logo depois de concluir: a Primeira continua no topo, em destaque.
+      expect(titulos()).toEqual(['Primeira', 'Segunda'])
+      expect(screen.getByText('Primeira').closest('li')).toHaveClass(
+        'entrega-recente',
+      )
+      expect(screen.getByRole('status')).toHaveTextContent(
+        '“Primeira” concluída.',
+      )
+
+      await act(async () => {
+        vi.advanceTimersByTime(2000)
+      })
+
+      // Passado o tempo, a concluída vai para o fim e o destaque sai.
+      expect(titulos()).toEqual(['Segunda', 'Primeira'])
+      expect(screen.getByText('Primeira').closest('li')).not.toHaveClass(
+        'entrega-recente',
+      )
+    })
+
+    it('no filtro A fazer, a concluída continua visível até o tempo passar', async () => {
+      responder(duas)
+      abrir()
+      fireEvent.click(await screen.findByRole('button', { name: /^A fazer/ }))
+
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+      fireEvent.click(screen.getByRole('button', { name: 'Concluir Primeira' }))
+
+      expect(titulos()).toEqual(['Primeira', 'Segunda'])
+
+      await act(async () => {
+        vi.advanceTimersByTime(2000)
+      })
+
+      expect(titulos()).toEqual(['Segunda'])
+    })
   })
 })

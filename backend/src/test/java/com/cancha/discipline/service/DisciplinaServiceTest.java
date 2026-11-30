@@ -34,13 +34,13 @@ class DisciplinaServiceTest {
   @Test
   void devolveSoAsDisciplinasDoAlunoPedidoENuncaConsultaOutroAluno() {
     when(matriculas.listarDoAlunoComDisciplina(ALUNO_1))
-        .thenReturn(List.of(matricula("Compiladores", 10L)));
+        .thenReturn(List.of(matricula("Matemática", 10L)));
 
     List<DisciplinaResumoResponse> resultado = service.listarDoAluno(ALUNO_1);
 
     assertThat(resultado)
         .extracting(DisciplinaResumoResponse::nome)
-        .containsExactly("Compiladores");
+        .containsExactly("Matemática");
     verify(matriculas).listarDoAlunoComDisciplina(ALUNO_1);
     verify(matriculas, never()).listarDoAlunoComDisciplina(ALUNO_2);
   }
@@ -48,12 +48,12 @@ class DisciplinaServiceTest {
   @Test
   void copiaOsDadosDaDisciplinaEOPercentualCalculadoDasEntregas() {
     when(matriculas.listarDoAlunoComDisciplina(ALUNO_1))
-        .thenReturn(List.of(matricula("Teoria dos Números", 10L)));
+        .thenReturn(List.of(matricula("Física", 10L)));
     when(percentuais.calcular(ALUNO_1, List.of(10L))).thenReturn(Map.of(10L, 42.5));
 
     DisciplinaResumoResponse resposta = service.listarDoAluno(ALUNO_1).get(0);
 
-    assertThat(resposta.nome()).isEqualTo("Teoria dos Números");
+    assertThat(resposta.nome()).isEqualTo("Física");
     assertThat(resposta.periodoLetivo()).isEqualTo("2026.2");
     assertThat(resposta.progressoPercentual()).isEqualTo(42.5);
   }

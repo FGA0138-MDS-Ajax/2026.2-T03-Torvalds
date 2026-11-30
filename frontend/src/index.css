@@ -1,3 +1,5 @@
+@import './shared/estilos/argolas.css';
+
 :root {
   font-family: var(--fonte-texto);
   color: var(--cor-texto);
@@ -17,7 +19,7 @@
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 20rem;
 }
 
 h1,
@@ -46,8 +48,8 @@ button:disabled {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--cor-lilas-escuro);
-  outline-offset: 3px;
+  outline: 0.1875rem solid var(--cor-lilas-escuro);
+  outline-offset: 0.1875rem;
 }
 
 img {

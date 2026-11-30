@@ -50,12 +50,31 @@ protegidas devem enviar o cabeçalho:
 Não é mais utilizado o usuário provisório `user` com senha gerada no log.
 
 Rotas públicas:
+- POST /auth/cadastro.
 - POST /auth/login.
 - GET /actuator/health.
 - Documentação Swagger: /swagger-ui.html, /swagger-ui/** e /v3/api-docs/**.
 
 As demais rotas exigem autenticação. Tokens inválidos ou expirados recebem
 HTTP 401. A autenticação é stateless, sem sessão de usuário no servidor.
+
+### Criar conta
+
+`POST /auth/cadastro` cria uma conta com `nome`, `email`, `senha`,
+`confirmacaoSenha`, `papel` e `matriculaUnB` opcional. O `papel` escolhe o
+perfil: `ALUNO` (padrão, quando omitido) ou `REPRESENTANTE_ESCOLAR`; o perfil
+`ADMINISTRADOR_SISTEMA` não pode ser escolhido no cadastro. A senha deve ter
+pelo menos 8 caracteres e é armazenada com hash.
+
+- **Aluno:** a matrícula UnB, quando informada, deve conter 9 dígitos; a conta
+  é matriculada nas cinco disciplinas de exemplo, com progresso zero.
+- **Representante Escolar:** não informa matrícula UnB e não é matriculado em
+  disciplinas.
+
+- `201`: conta criada; a resposta contém só os dados públicos e o `papel`.
+- `400`: campos inválidos, perfil Administrador, perfil desconhecido ou
+  matrícula informada por Representante.
+- `409`: e-mail ou matrícula já cadastrados.
 
 `GET /disciplinas/{disciplinaId}/conteudos` lista os materiais publicados para
 uma disciplina do aluno autenticado. O aluno precisa estar matriculado nela;
@@ -76,6 +95,12 @@ levar o aluno à página da disciplina.
 - CORS_ALLOWED_ORIGINS: opcional, com os endereços do frontend autorizados a
   chamar a API pelo navegador, separados por vírgula. O padrão é
   http://localhost:5173. Veja a seção CORS abaixo.
+- CANCHA_ADMIN_EMAIL e CANCHA_ADMIN_SENHA: opcionais. Quando as duas estão
+  definidas e ainda não existe nenhum Administrador, a API cria o primeiro ao
+  iniciar, com a senha guardada só como hash BCrypt. A senha precisa ter pelo
+  menos 8 caracteres e o e-mail não pode pertencer a outra conta.
+  CANCHA_ADMIN_NOME (opcional) define o nome; o padrão é "Administrador".
+  Nunca coloque esses valores no repositório.
 
 Para executar pela IDE, configure essas variáveis no campo de variáveis
 de ambiente da configuração de execução. Pelo terminal, forneça-as na
@@ -85,17 +110,65 @@ Os testes utilizam um segredo exclusivo de testes definido em
 src/test/resources/application.yml e não exigem JWT_SECRET no terminal.
 
 ### Estado da implementação
-POST /auth/login autentica alunos cadastrados por e-mail e senha, comparando a senha com o hash BCrypt armazenado. Em caso de sucesso, retorna {"token": "..."}.
+POST /auth/login autentica contas de qualquer perfil por e-mail e senha, comparando a senha com o hash BCrypt armazenado. Em caso de sucesso, retorna {"token": "..."}.
 
 Credenciais incorretas retornam HTTP 401 com a mensagem "E-mail ou senha inválidos". Campos inválidos retornam HTTP 400.
 
-GET /me exige um token válido e retorna id, nome, email e matriculaUnB do aluno autenticado, sem expor senha ou hash.
+GET /me exige um token válido e retorna id, nome, email, matriculaUnB (só para alunos) e papel da conta autenticada, sem expor senha ou hash.
 
 Os alunos do seed podem realizar login em desenvolvimento com as credenciais descritas na seção de dados de exemplo.
 
-A emissão e a validação dos tokens estão implementadas. O login com
-e-mail e senha e o endpoint GET /me serão entregues em tarefa separada.
-Os alunos do seed ainda não podem realizar login.
+### Perfis e autorização
+
+Há três perfis (`papel`): `ALUNO`, `REPRESENTANTE_ESCOLAR` e `ADMINISTRADOR_SISTEMA`. O token emitido no login leva o perfil na claim `papel`, para o frontend saber quem entrou. Na API, a cada requisição a conta do token é lida do banco e o perfil **atual** vira a autoridade `ROLE_<papel>`: assim a troca de perfil, a desativação e a exclusão feitas pelo Administrador valem na hora, mesmo para tokens já emitidos (conta desativada ou excluída recebe 401). As regras de acesso usam `hasRole(...)` na configuração de segurança ou `@PreAuthorize("hasRole('REPRESENTANTE_ESCOLAR')")` nos controllers.
+
+As rotas em `/admin/**` são exclusivas do Administrador: outros perfis recebem HTTP 403.
+
+Conta desativada não entra: com a senha certa, o login responde 403 com `Conta desativada. Procure o Administrador do cAnCHA.`; com a senha errada, continua o 401 genérico.
+
+A migration V12 cria as tabelas dos dois perfis novos, o estado `ativo` das contas (toda conta nasce ativa) e a autoria (`autor_id`) das entregas e dos materiais, vazia na carga de exemplo.
+
+### Rotas do Administrador (US12)
+
+Todas exigem token de Administrador; Aluno e Representante recebem 403, e sem token, 401.
+
+| Método e rota | Corpo | O que faz |
+| --- | --- | --- |
+| `GET /admin/usuarios` | — | Lista as contas (id, nome, e-mail, matrícula, `papel`, `ativo`), sem senha |
+| `PATCH /admin/usuarios/{id}/papel` | `{"papel": "ADMINISTRADOR_SISTEMA"}` | Troca o perfil, inclusive concedendo o de Administrador |
+| `PATCH /admin/usuarios/{id}/ativo` | `{"ativo": false}` | Desativa (`false`) ou reativa (`true`) a conta |
+| `DELETE /admin/usuarios/{id}` | — | Exclui a conta (204) |
+| `GET /admin/disciplinas` | — | Lista as turmas com os Representantes de cada uma |
+| `POST /admin/disciplinas` | `{"nome": "Cálculo 1", "periodoLetivo": "2027.1"}` | Cria a turma (201) |
+| `PUT /admin/disciplinas/{id}` | `{"nome": "...", "periodoLetivo": "2027.2"}` | Edita nome e período |
+| `PUT /admin/disciplinas/{id}/representantes` | `{"representanteIds": [7, 9]}` | Define quem cuida da turma (a lista substitui a anterior; vazia tira todos) |
+
+Regras:
+
+- O Administrador não altera o perfil, não desativa e não exclui a **própria** conta (409), para o sistema não ficar sem Administrador por engano.
+- **Troca de perfil e a tabela `aluno`:** quem deixa de ser Aluno tem a linha de `aluno` apagada e, com ela (por `ON DELETE CASCADE`), a matrícula UnB, as matrículas nas disciplinas, o progresso nas entregas, e as anotações. Quem deixa de ser Representante deixa de cuidar das turmas que tinha. Quem passa a ser Aluno começa sem matrícula UnB e sem disciplinas. O id, o e-mail e a senha não mudam.
+- **Exclusão:** apaga a conta e o que é só dela (como acima); entregas e materiais que ela publicou continuam, com `autor_id` vazio.
+- Só contas de Representante entram em `representanteIds` (400 se não for).
+- Disciplina com o mesmo nome no mesmo período é recusada (409); o período segue o formato `AAAA.1` ou `AAAA.2` (400 se não seguir); disciplina inexistente dá 404.
+
+### Rotas do Representante Escolar (US11)
+
+Todas exigem token de Representante e valem só nas turmas que o Administrador lhe deu (as outras dão 403); Aluno e Administrador recebem 403.
+
+| Método e rota | Corpo | O que faz |
+| --- | --- | --- |
+| `GET /representante/disciplinas` | — | Lista as turmas dele |
+| `GET /representante/alunos` | — | Todos os alunos ativos cadastrados, para escolher quem matricular |
+| `GET /representante/disciplinas/{id}/alunos` | — | Alunos matriculados na turma |
+| `POST /representante/disciplinas/{id}/alunos` | `{"alunoId": 3}` | Matricula o aluno na turma (201); 409 se ele já está nela, 404 se não é aluno ativo |
+| `DELETE /representante/disciplinas/{id}/alunos/{alunoId}` | — | Tira o aluno da turma (204), apagando a matrícula e o progresso dele nela |
+| `GET /representante/disciplinas/{id}` | — | Atividades e materiais da disciplina; cada item traz `minha: true` quando é dele |
+| `POST /disciplinas/{id}/atividades` | `{"titulo", "descricao", "tipo", "prazo": "2026-12-10T23:59:00"}` | Publica uma atividade (201) |
+| `PUT /atividades/{id}` · `DELETE /atividades/{id}` | o mesmo do POST · — | Edita ou exclui (204) uma atividade **dele** |
+| `POST /disciplinas/{id}/conteudos` | `{"titulo", "tipo", "urlOuArquivo": "https://..."}` | Publica um material (201), com a data de hoje |
+| `PUT /conteudos/{id}` · `DELETE /conteudos/{id}` | o mesmo do POST · — | Edita ou exclui (204) um material **dele** |
+
+Regras: publica só nas turmas dele (inexistente dá 404). Quem deixa de cuidar da turma não edita mais o que publicou nela. Editar ou excluir o que outro publicou, ou a carga de exemplo (sem autor), dá 403. O endereço do material precisa começar com `http://` ou `https://`. Excluir uma atividade apaga junto o progresso dos alunos nela. O que é publicado aparece para os alunos matriculados pelas rotas de sempre (`GET /disciplinas/{id}/atividades` e `/conteudos`).
 
 ### CORS
 
@@ -153,6 +226,8 @@ Os testes usam um banco H2 em memória (ver `src/test/resources/application.yml`
 
 O JaCoCo mede a cobertura dos testes. Depois de `./mvnw test`, abra `backend/target/site/jacoco/index.html` no navegador. Na CI, o mesmo relatório fica na página da execução (aba Actions, seção Artifacts, arquivo `relatorio-jacoco`).
 
+O `./mvnw test` também confere uma cobertura mínima: 90% das linhas e 82% dos ramos do backend inteiro. Abaixo disso o build falha com a mensagem `Coverage checks have not been met`, localmente e na CI. Os limites ficam nas propriedades `jacoco.minimo.linhas` e `jacoco.minimo.ramos` do `pom.xml`. Quando a cobertura subir, suba também o limite; não o reduza para fazer um PR passar, escreva os testes que faltam.
+
 ## Banco de dados e dados de exemplo
 
 O esquema vem das migrations em `src/main/resources/db/migration/` (`V<n>__descricao.sql`). Depois que uma migration for mergeada, não edite o arquivo: crie uma nova com o próximo número.
@@ -186,7 +261,7 @@ Devolve só as disciplinas em que o aluno da requisição está matriculado, em 
 
 ```json
 [
-  { "id": 3, "nome": "Compiladores", "periodoLetivo": "2026.2", "progressoPercentual": 0.0 }
+  { "id": 1, "nome": "Matemática", "periodoLetivo": "2026.2", "progressoPercentual": 0.0 }
 ]
 ```
 
@@ -196,6 +271,12 @@ A implementação AlunoAutenticadoAtual obtém o ID do aluno pelo campo subject 
 A seleção de aluno fixo por CANCHA_ALUNO_PROVISORIO_EMAIL foi removida.
 
 Para consultar GET /disciplinas, envie Authorization: Bearer <token>.
+
+Conta de Representante ou de Administrador recebe 403 nas rotas do aluno (a conta é válida, só não é de aluno).
+
+### Quem matricula o aluno
+
+O aluno não escolhe nem cria disciplina: ao entrar, ele vê as turmas em que foi matriculado. O cadastro já matricula a conta nova nas cinco disciplinas de exemplo (Física, História, Matemática, Português e Química, renomeadas pela V13), como uma grade montada; nas outras turmas, quem matricula é o Representante da turma (ver "Rotas do Representante Escolar"). A migration V11 cria a tabela `disciplina_representante`, que diz quem cuida de cada turma.
 
 ## Formato de erro
 
@@ -229,7 +310,6 @@ backend/
 │   │   │   ├── agenda/          # Entregas e prazos
 │   │   │   ├── progress/        # Cálculo do progresso do aluno
 │   │   │   ├── annotation/      # Anotações por disciplina
-│   │   │   ├── notification/    # Lembretes de prazos
 │   │   │   ├── common/          # config, dto e exception compartilhados
 │   │   │   └── CanchaApplication.java
 │   │   └── resources/

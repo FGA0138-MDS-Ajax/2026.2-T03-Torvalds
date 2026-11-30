@@ -30,6 +30,10 @@ public abstract class Usuario {
   @Column(name = "senha_hash", nullable = false, length = 100)
   private String senhaHash;
 
+  /** Conta desativada pelo Administrador não entra no sistema (US12). */
+  @Column(nullable = false)
+  private boolean ativo = true;
+
   protected Usuario() {}
 
   protected Usuario(String nome, String email, String senhaHash) {
@@ -65,4 +69,15 @@ public abstract class Usuario {
   public void setSenhaHash(String senhaHash) {
     this.senhaHash = senhaHash;
   }
+
+  public boolean isAtivo() {
+    return ativo;
+  }
+
+  public void setAtivo(boolean ativo) {
+    this.ativo = ativo;
+  }
+
+  /** Perfil de acesso desta conta. */
+  public abstract Papel getPapel();
 }

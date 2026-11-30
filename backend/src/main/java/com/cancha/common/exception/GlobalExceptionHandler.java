@@ -1,5 +1,8 @@
 package com.cancha.common.exception;
 
+import com.cancha.admin.exception.OperacaoNaoPermitidaException;
+import com.cancha.auth.exception.CadastroDuplicadoException;
+import com.cancha.discipline.exception.JaNaTurmaException;
 import com.cancha.common.exception.ApiError.CampoInvalido;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
@@ -18,6 +21,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 
 /** Converte as exceções da API no formato único {@link ApiError}. */
 @RestControllerAdvice
@@ -54,6 +58,37 @@ public class GlobalExceptionHandler {
     return resposta(HttpStatus.NOT_FOUND, ex.getMessage(), request, null);
   }
 
+  @ExceptionHandler(CadastroDuplicadoException.class)
+  public ResponseEntity<ApiError> tratarCadastroDuplicado(
+      CadastroDuplicadoException ex, HttpServletRequest request) {
+    return resposta(HttpStatus.CONFLICT, ex.getMessage(), request, null);
+  }
+
+  @ExceptionHandler(JaNaTurmaException.class)
+  public ResponseEntity<ApiError> tratarJaNaTurma(
+      JaNaTurmaException ex, HttpServletRequest request) {
+    return resposta(HttpStatus.CONFLICT, ex.getMessage(), request, null);
+  }
+
+  @ExceptionHandler(DadosInvalidosException.class)
+  public ResponseEntity<ApiError> tratarDadosInvalidos(
+      DadosInvalidosException ex, HttpServletRequest request) {
+    return resposta(HttpStatus.BAD_REQUEST, ex.getMessage(), request, null);
+  }
+
+  @ExceptionHandler(OperacaoNaoPermitidaException.class)
+  public ResponseEntity<ApiError> tratarOperacaoNaoPermitida(
+      OperacaoNaoPermitidaException ex, HttpServletRequest request) {
+    return resposta(HttpStatus.CONFLICT, ex.getMessage(), request, null);
+  }
+
+  // Conta desativada pelo Administrador (US12): a senha confere, mas o acesso é recusado.
+  @ExceptionHandler(DisabledException.class)
+  public ResponseEntity<ApiError> tratarContaDesativada(
+      DisabledException ex, HttpServletRequest request) {
+    return resposta(HttpStatus.FORBIDDEN, ex.getMessage(), request, null);
+  }
+
   @ExceptionHandler(NoResourceFoundException.class)
   public ResponseEntity<ApiError> tratarRotaInexistente(
       NoResourceFoundException ex, HttpServletRequest request) {
@@ -70,7 +105,10 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(AccessDeniedException.class)
   public ResponseEntity<ApiError> tratarAcessoNegado(
       AccessDeniedException ex, HttpServletRequest request) {
-    return resposta(HttpStatus.FORBIDDEN, "Acesso negado.", request, null);
+    // Só a recusa do domínio leva a própria mensagem; a do Spring Security fica genérica.
+    String mensagem =
+        ex instanceof AcessoNegadoException ? ex.getMessage() : "Acesso negado.";
+    return resposta(HttpStatus.FORBIDDEN, mensagem, request, null);
   }
 
   @ExceptionHandler(AuthenticationException.class)

@@ -29,7 +29,7 @@ public class ProgressoIntegracaoTest {
   void calculaPercentualAgregadoComArredondamentoDoExemploDoBacklog() throws Exception {
     Long alunoId = idDoAluno("aluno1@cancha.test");
     List<Long> disciplinaIds =
-        List.of(idDaDisciplina("Compiladores"), idDaDisciplina("Projeto Integrador em Engenharia"));
+        List.of(idDaDisciplina("Matemática"), idDaDisciplina("História"));
     prepararDezoitoEntregasComDozeConcluidas(alunoId, disciplinaIds);
 
     mockMvc
