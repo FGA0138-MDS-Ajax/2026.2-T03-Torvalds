@@ -10,9 +10,10 @@ Versão final do projeto, com as entregas das Sprints 8, 9 e 10.
 
 - **US04b** · Filtrar a agenda por disciplina (#85): o filtro por matéria vale em todas as vistas da Agenda, inclusive no Quadro.
 - **US13a** · Criar a minha conta (#155): cadastro com matrícula UnB opcional, escolha de perfil (Aluno ou Representante Escolar), confirmação de senha validada também no backend e avisos de e-mail ou matrícula já cadastrados.
-- **US06a e US06b** · Anotações (#86): criar, listar, editar e excluir anotações, dentro de cada matéria e todas juntas.
-- **US11** · Representante Escolar: publica atividades e materiais e matricula os alunos nas turmas que o Administrador lhe designa; só altera o que ele mesmo publicou.
-- **US12** · Administrador: muda o perfil das contas, desativa e exclui contas, concede o perfil de Administrador, cria e edita disciplinas e designa os Representantes.
+- **US06a** · Criar e consultar as minhas anotações (#86): dentro da página de cada matéria e na tela Anotações, que reúne as matérias do aluno, com busca.
+- **US06b** · Editar e excluir as minhas anotações (#250), com confirmação antes de excluir.
+- **US11** · Publicar conteúdos como Representante Escolar (#248): publica atividades e materiais e matricula os alunos nas turmas que o Administrador lhe designa; só altera o que ele mesmo publicou.
+- **US12** · Administrar contas e disciplinas (#249): muda o perfil das contas, desativa e exclui contas, concede o perfil de Administrador, cria e edita disciplinas e designa os Representantes.
 
 ### Principais entregas
 
