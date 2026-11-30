@@ -117,18 +117,44 @@ describe('CadastroPage', () => {
     expect(screen.getByLabelText('E-mail')).toHaveValue('ana@exemplo.com')
   })
 
-  it('mostra e esconde as senhas com o botão do olho', () => {
+  it('começa com as senhas ocultas e mostra cada uma pelo próprio botão', () => {
     abrir()
+    const senha = screen.getByLabelText('Senha')
+    const confirmacao = screen.getByLabelText('Confirmar senha')
+    const botaoSenha = screen.getByRole('button', { name: 'Mostrar senha' })
+    const botaoConfirmacao = screen.getByRole('button', {
+      name: 'Mostrar confirmação da senha',
+    })
 
-    expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'password')
+    expect(senha).toHaveAttribute('type', 'password')
+    expect(confirmacao).toHaveAttribute('type', 'password')
+    expect(botaoSenha).toHaveAttribute('aria-pressed', 'false')
+    expect(botaoSenha).toHaveAttribute('aria-controls', 'senha')
+    expect(botaoConfirmacao).toHaveAttribute('aria-controls', 'confirmacao')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Mostrar senhas' }))
+    fireEvent.click(botaoSenha)
 
-    expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'text')
-    expect(screen.getByLabelText('Confirmar senha')).toHaveAttribute(
-      'type',
-      'text',
-    )
+    expect(senha).toHaveAttribute('type', 'text')
+    expect(botaoSenha).toHaveAttribute('aria-pressed', 'true')
+    expect(confirmacao).toHaveAttribute('type', 'password')
+
+    fireEvent.click(botaoConfirmacao)
+    expect(confirmacao).toHaveAttribute('type', 'text')
+    expect(botaoConfirmacao).toHaveAttribute('aria-pressed', 'true')
+
+    fireEvent.click(botaoSenha)
+    expect(senha).toHaveAttribute('type', 'password')
+    expect(botaoSenha).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('deixa os botões de senha alcançáveis pelo teclado', () => {
+    abrir()
+    for (const nome of ['Mostrar senha', 'Mostrar confirmação da senha']) {
+      const botao = screen.getByRole('button', { name: nome })
+      expect(botao.tagName).toBe('BUTTON')
+      expect(botao).toHaveAttribute('type', 'button')
+      expect(botao).not.toHaveAttribute('tabindex', '-1')
+    }
   })
 
   it('mostra o formulário, o painel informativo e o link para entrar', () => {
