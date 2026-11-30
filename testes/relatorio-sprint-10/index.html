@@ -1,0 +1,2418 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../relatorio-sprint-9/">
+      
+      
+        <link rel="next" href="../roteiro-apresentacao-final/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Relatório de execução — Sprint 10 - Documentação</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#relatorio-de-execucao-dos-testes-sprint-10" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Documentação" class="md-header__button md-logo" aria-label="Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentação
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Relatório de execução — Sprint 10
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Documentação" class="md-nav__button md-logo" aria-label="Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentação
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas de Reunião
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/template-ata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 1 — Definição inicial do produto e Documento de Visão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 2 — Revisão do Documento de Visão e delimitação do escopo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 3 — Preparação da apresentação do Documento de Visão e GQM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 4 — Planejamento da Sprint 4, apresentação de arquitetura e identidade visual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 5 — Estruturação do repositório e preparação da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 6 — Planejamento e distribuição das tarefas da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 7 — Revisão da Sprint 6 e preparação da Sprint 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 8 — Redistribuição da Sprint 7 e alinhamento das pendências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 9 — Sprint Review da Sprint 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 10 — Sprint Planning da Sprint 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 11 — Sprint Review da Sprint 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documento-de-visao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documento de Visão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documento-de-arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documento de Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../relatorio-sprint-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório de execução — Sprint 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rodada-1-usabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiais da rodada 1 de usabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../relatorio-sprint-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório de execução — Sprint 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório de execução — Sprint 10
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório de execução — Sprint 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-resumo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Resumo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-execucao-por-caso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Execução por caso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Execução por caso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ct-01-autenticacao-do-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-01 — Autenticação do usuário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-02-acesso-as-disciplinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-02 — Acesso às disciplinas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-03-localizacao-de-entrega-e-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-03 — Localização de entrega e material
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-04-limite-de-navegacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-04 — Limite de navegação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-05-agenda-e-proximas-entregas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-05 — Agenda e próximas entregas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-06-registro-de-anotacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-06 — Registro de anotação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-07-painel-de-progresso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-07 — Painel de progresso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-08-integracao-front-end-e-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-08 — Integração front-end e API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-09-regras-e-componentes-isolados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-09 — Regras e componentes isolados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-10-fluxo-completo-do-aluno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-10 — Fluxo completo do aluno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-11-criacao-de-conta-com-escolha-de-perfil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-11 — Criação de conta, com escolha de perfil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-13-publicacao-de-conteudo-pelo-representante-escolar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-13 — Publicação de conteúdo pelo Representante Escolar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-14-administracao-de-contas-e-disciplinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-14 — Administração de contas e disciplinas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-defeitos-encontrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Defeitos encontrados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Defeitos encontrados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#d1-a-tela-anotacoes-nao-reune-as-anotacoes-de-todas-as-materias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D1 — A tela Anotações não reúne as anotações de todas as matérias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d2-avisos-de-recusa-do-representante-saem-genericos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D2 — Avisos de recusa do Representante saem genéricos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#demais-criterios-conferidos-pela-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demais critérios conferidos pela API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ct-12-nao-executado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. CT-12 não executado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-acessibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Acessibilidade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-situacao-para-o-aceite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Situação para o aceite
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roteiro-apresentacao-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roteiro da apresentação final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/relatorio-sprints-6-e-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprints 6 e 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/relatorio-sprint-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/metricas-m1-m5-sprint-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 9 (M1 a M12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/metricas-m1-m5-sprint-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 10 (M1 a M5)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metricas/rodada-1-usabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rodada 1 de usabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-resumo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Resumo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-execucao-por-caso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Execução por caso
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Execução por caso">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ct-01-autenticacao-do-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-01 — Autenticação do usuário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-02-acesso-as-disciplinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-02 — Acesso às disciplinas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-03-localizacao-de-entrega-e-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-03 — Localização de entrega e material
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-04-limite-de-navegacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-04 — Limite de navegação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-05-agenda-e-proximas-entregas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-05 — Agenda e próximas entregas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-06-registro-de-anotacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-06 — Registro de anotação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-07-painel-de-progresso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-07 — Painel de progresso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-08-integracao-front-end-e-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-08 — Integração front-end e API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-09-regras-e-componentes-isolados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-09 — Regras e componentes isolados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-10-fluxo-completo-do-aluno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-10 — Fluxo completo do aluno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-11-criacao-de-conta-com-escolha-de-perfil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-11 — Criação de conta, com escolha de perfil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-13-publicacao-de-conteudo-pelo-representante-escolar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-13 — Publicação de conteúdo pelo Representante Escolar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ct-14-administracao-de-contas-e-disciplinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CT-14 — Administração de contas e disciplinas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-defeitos-encontrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Defeitos encontrados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Defeitos encontrados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#d1-a-tela-anotacoes-nao-reune-as-anotacoes-de-todas-as-materias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D1 — A tela Anotações não reúne as anotações de todas as matérias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d2-avisos-de-recusa-do-representante-saem-genericos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D2 — Avisos de recusa do Representante saem genéricos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#demais-criterios-conferidos-pela-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demais critérios conferidos pela API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ct-12-nao-executado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. CT-12 não executado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-acessibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Acessibilidade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-situacao-para-o-aceite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Situação para o aceite
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="relatorio-de-execucao-dos-testes-sprint-10">Relatório de execução dos testes — Sprint 10</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Responsável</strong></td>
+<td>Pedro Lucas. A execução foi automatizada pelo Claude Code, a pedido dele, e conferida por ele; revisão de João Lucas R. Cabral (Analista de Qualidade)</td>
+</tr>
+<tr>
+<td><strong>Data da execução</strong></td>
+<td>30/11/2026</td>
+</tr>
+<tr>
+<td><strong>Versão da aplicação</strong></td>
+<td><code>developer</code> em <code>42c50fc</code> (código congelado, preparado para a v1.0.0); a reexecução final inclui as correções dos defeitos D1 e D2 desta sprint</td>
+</tr>
+<tr>
+<td><strong>Casos executados</strong></td>
+<td>CT-01 a CT-11, CT-13 e CT-14. O CT-12 não foi executado (ver <a href="#4-ct-12-não-executado">seção 4</a>)</td>
+</tr>
+<tr>
+<td><strong>Roteiro de referência</strong></td>
+<td><a href="../../documento-de-visao/">Documento de Visão v1.7</a>, seção 6.2</td>
+</tr>
+<tr>
+<td><strong>Ambiente</strong></td>
+<td>Local, com o mesmo código do publicado: PostgreSQL 16 com as migrations V1 a V13, a API empacotada (<code>cancha-backend-1.0.0.jar</code>) e o front-end de produção (<code>vite build</code> servido por <code>vite preview</code>). Banco recriado do zero antes de cada rodada</td>
+</tr>
+</tbody>
+</table>
+<p>A execução foi feita por integrante que não é o Product Owner, conforme a <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/224">issue #224</a>.</p>
+<h2 id="1-resumo">1. Resumo</h2>
+<p>Cada caso foi executado em dois níveis, como no <a href="../relatorio-sprint-7/">relatório da Sprint 7</a>: <strong>interface</strong> (navegador seguindo os passos da seção 6.2, com um print por tela) e <strong>API</strong> (chamadas diretas aos endpoints, para os passos que pedem respostas HTTP e para as recusas que a tela não deixa tentar).</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-01 Autenticação do usuário</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-02 Acesso às disciplinas</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-03 Localização de entrega e material</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-04 Limite de navegação</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-05 Agenda e próximas entregas</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-06 Registro de anotação</td>
+<td><strong>Falhou na 1ª execução</strong> (defeito D1); <strong>passou na reexecução</strong>, com a correção</td>
+</tr>
+<tr>
+<td>CT-07 Painel de progresso</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-08 Integração front-end e API</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-09 Regras e componentes isolados</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-10 Fluxo completo do aluno</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-11 Criação de conta, com escolha de perfil</td>
+<td><strong>Passou</strong></td>
+</tr>
+<tr>
+<td>CT-12 Criação de disciplina própria</td>
+<td><strong>Não executado</strong> — história fora do escopo</td>
+</tr>
+<tr>
+<td>CT-13 Publicação de conteúdo pelo Representante Escolar</td>
+<td><strong>Passou</strong> (com a verificação complementar da <a href="#d2-avisos-de-recusa-do-representante-saem-genericos">seção 3</a>, que revelou o D2)</td>
+</tr>
+<tr>
+<td>CT-14 Administração de contas e disciplinas</td>
+<td><strong>Passou</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Verificações</th>
+<th>Passaram</th>
+<th>Falharam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface (reexecução)</td>
+<td>58</td>
+<td>58</td>
+<td>0</td>
+</tr>
+<tr>
+<td>API</td>
+<td>48</td>
+<td>48</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Testes automatizados (CT-09)</td>
+<td>199 back-end + 324 front-end (com as correções)</td>
+<td>todos</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Na primeira execução pela interface, uma verificação falhou: o passo 5 do CT-06 (defeito <strong>D1</strong>). Além dos passos do roteiro, os critérios de aceitação das histórias da sprint foram conferidos pela API, o que revelou o defeito <strong>D2</strong>, nos avisos de recusa da US11. Os dois foram registrados nas issues <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/255">#255</a> (D1) e <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/256">#256</a> (D2), corrigidos no <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258">PR #258</a> e os casos reexecutados no mesmo dia, com banco limpo: 58 de 58 verificações pela interface e 48 de 48 pela API (<a href="#3-defeitos-encontrados">seção 3</a>).</p>
+<h2 id="2-execucao-por-caso">2. Execução por caso</h2>
+<h3 id="ct-01-autenticacao-do-usuario">CT-01 — Autenticação do usuário</h3>
+<p><strong>Resultado: passou.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Resultado esperado</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Senha errada</td>
+<td>"E-mail ou senha inválidos" e continua no login</td>
+<td>A mensagem aparece e a tela continua em <code>/login</code>. API: <code>401</code></td>
+</tr>
+<tr>
+<td>3. Senha correta</td>
+<td>Abre o Início</td>
+<td>Abre o Início. API: <code>200</code> com token</td>
+</tr>
+<tr>
+<td>4. Sair</td>
+<td>Volta ao login</td>
+<td>Volta ao login</td>
+</tr>
+<tr>
+<td>5. Início sem login</td>
+<td>É levado ao login</td>
+<td>Redireciona para <code>/login</code>. API sem token: <code>401</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Senha errada no login" src="../../imagens/testes/sprint-10/ct01-senha-errada.png" /></p>
+<h3 id="ct-02-acesso-as-disciplinas">CT-02 — Acesso às disciplinas</h3>
+<p><strong>Resultado: passou.</strong> O Início mostra os 5 cards: Matemática, Português, História, Física e Química (carga renomeada na V13). O card de Química abre a página da disciplina (<code>/disciplinas/5</code>).</p>
+<p><img alt="Início com as cinco matérias" src="../../imagens/testes/sprint-10/ct02-inicio-cards.png" /></p>
+<h3 id="ct-03-localizacao-de-entrega-e-material">CT-03 — Localização de entrega e material</h3>
+<p><strong>Resultado: passou.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Resultado esperado</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Abrir Química</td>
+<td>Entregas por prazo, com título, tipo, prazo e situação; atrasadas em destaque</td>
+<td>7 entregas em ordem de prazo, com os quatro campos. Química não tem entrega atrasada na carga atual; o destaque foi conferido em História, onde "Proposta de pesquisa" (prazo 29/11) aparece no topo, marcada "Atrasada"</td>
+</tr>
+<tr>
+<td>2. Primeira entrega pendente</td>
+<td>O prazo é o mesmo da Agenda</td>
+<td>"Relatório de laboratório 1 corrigido", prazo 10/12, igual na Agenda e em <code>GET /disciplinas/5/atividades</code></td>
+</tr>
+<tr>
+<td>3. Primeiro material</td>
+<td>Abre em nova aba</td>
+<td>"Química Nova na Escola" abre em nova aba (<code>target="_blank"</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Página de Química" src="../../imagens/testes/sprint-10/ct03-disciplina.png" /></p>
+<p><img alt="Entrega atrasada em destaque, em História" src="../../imagens/testes/sprint-10/ct03-atrasada-historia.png" /></p>
+<h3 id="ct-04-limite-de-navegacao">CT-04 — Limite de navegação</h3>
+<p><strong>Resultado: passou.</strong> Contagem a partir do Início, logo depois do login; conta cada clique em link, card ou botão.</p>
+<table>
+<thead>
+<tr>
+<th>Alvo</th>
+<th>Caminho</th>
+<th>Computador</th>
+<th>Celular (390 px)</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Química</td>
+<td>Card de Química no Início</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Primeira entrega pendente de Química</td>
+<td>A lista já aparece na página da disciplina</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Primeiro material de Química</td>
+<td>Card de Química → link do material</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Química pelo menu</td>
+<td>Matérias → Química</td>
+<td>2</td>
+<td>—</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Todos os alvos ficam abaixo do limite de 3 do REQ-02. A ressalva do relatório da Sprint 7 continua valendo: se uma tela de detalhe da entrega for criada, o caminho até ela chega a 3 cliques, sem folga.</p>
+<p><img alt="Química no celular" src="../../imagens/testes/sprint-10/ct04-celular-quimica.png" /></p>
+<h3 id="ct-05-agenda-e-proximas-entregas">CT-05 — Agenda e próximas entregas</h3>
+<p><strong>Resultado: passou.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Resultado esperado</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Próximas entregas no Início</td>
+<td>As 5 não concluídas mais próximas, em ordem de prazo</td>
+<td>5 entregas em "Próximas tarefas", em ordem de prazo, nenhuma concluída</td>
+</tr>
+<tr>
+<td>2. Abrir a Agenda</td>
+<td>Todas as entregas, cada uma na coluna da sua situação, em ordem de prazo</td>
+<td>25 cartões no Quadro (10 a fazer, 4 em andamento, 11 concluídas), o mesmo total de <code>GET /agenda</code>, cada coluna em ordem de prazo</td>
+</tr>
+<tr>
+<td>3. Desmarcar uma matéria em cada vista</td>
+<td>A matéria some, em todas as vistas</td>
+<td>Mês: Português, 2 → 1 item. Semana: Matemática, 8 → 7. Lista: Português, 2 → 1. Quadro: Português, 30 → 25 itens. Nenhum item da matéria desmarcada restou</td>
+</tr>
+<tr>
+<td>4. Só duas matérias marcadas</td>
+<td>Só as entregas delas, na ordem por prazo</td>
+<td>Química e Física: 12 cartões, só dessas duas matérias</td>
+</tr>
+<tr>
+<td>5. Mover um cartão com o filtro ativo</td>
+<td>Muda de coluna, grava, mantém o filtro</td>
+<td>"Lista 3: energia" foi para Em andamento; o filtro continuou; depois de recarregar a página, o cartão segue em Em andamento</td>
+</tr>
+<tr>
+<td>6. Limpar o filtro</td>
+<td>Todas voltam</td>
+<td>Os 25 cartões voltam</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Quadro com duas matérias" src="../../imagens/testes/sprint-10/ct05-quadro-duas-materias.png" /></p>
+<p><img alt="Cartão movido com o filtro ativo" src="../../imagens/testes/sprint-10/ct05-cartao-movido.png" /></p>
+<h3 id="ct-06-registro-de-anotacao">CT-06 — Registro de anotação</h3>
+<p><strong>Resultado: falhou na primeira execução (D1); passou na reexecução.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Resultado esperado</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Criar "Resumo GQM" em Química</td>
+<td>Aparece na lista, com a data</td>
+<td>Aparece com data e hora. API: <code>201</code></td>
+</tr>
+<tr>
+<td>2. Editar</td>
+<td>O novo texto fica salvo</td>
+<td>"Objetivo, questão e métrica" salvo. API: <code>200</code></td>
+</tr>
+<tr>
+<td>3. Segunda anotação em Física</td>
+<td>—</td>
+<td>"Leis de Newton" criada. API: <code>201</code></td>
+</tr>
+<tr>
+<td>4. Anotações dentro de Química</td>
+<td>Só as de Química</td>
+<td>Só "Resumo GQM"</td>
+</tr>
+<tr>
+<td>5. Tela com as anotações de todas as matérias</td>
+<td>As duas, cada uma com a matéria</td>
+<td><strong>1ª execução: falhou.</strong> A tela Anotações mostrava uma matéria por vez, sem uma vista com todas juntas (D1). <strong>Reexecução: passou.</strong> "Todas as matérias" mostra "Leis de Newton — Física" e "Resumo GQM — Química"</td>
+</tr>
+<tr>
+<td>6. aluno2 abre Química</td>
+<td>Não vê nada do aluno1</td>
+<td>Nenhuma anotação, nem na matéria nem na tela geral. API: listas vazias; editar a do aluno1 responde <code>404</code></td>
+</tr>
+<tr>
+<td>7. Excluir a de Química</td>
+<td>Pede confirmação, remove das duas vistas</td>
+<td>Pede confirmação ("Excluir a anotação…? Isso não pode ser desfeito.") e a remove</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Todas as matérias, depois da correção" src="../../imagens/testes/sprint-10/ct06-tela-geral.png" /></p>
+<p><img alt="Confirmação antes de excluir" src="../../imagens/testes/sprint-10/ct06-confirmar-exclusao.png" /></p>
+<h3 id="ct-07-painel-de-progresso">CT-07 — Painel de progresso</h3>
+<p><strong>Resultado: passou.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Resultado esperado</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Progresso de Química</td>
+<td>concluídas ÷ total × 100</td>
+<td>3 concluídas de 7</td>
+</tr>
+<tr>
+<td>2–3. Concluir uma entrega e ler de novo</td>
+<td>(concluídas + 1) ÷ total, sem recarregar</td>
+<td>4 de 7 (57%), sem recarregar a página</td>
+</tr>
+<tr>
+<td>4. Progresso do semestre</td>
+<td>concluídas ÷ entregas do semestre × 100</td>
+<td>44% (11 de 25) → 48% (12 de 25). API <code>GET /progresso</code>: <code>{"concluidas": 12, "total": 25, "percentual": 48}</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Antes de concluir" src="../../imagens/testes/sprint-10/ct07-antes.png" /></p>
+<p><img alt="Depois de concluir, sem recarregar" src="../../imagens/testes/sprint-10/ct07-depois.png" /></p>
+<h3 id="ct-08-integracao-front-end-e-api">CT-08 — Integração front-end e API</h3>
+<p><strong>Resultado: passou.</strong></p>
+<ul>
+<li>Passo 1: ao abrir o Início, <code>GET /disciplinas</code> respondeu <strong>200</strong> com 5 itens, os mesmos 5 cards da tela.</li>
+<li>Passo 2: ao concluir uma entrega, <code>PATCH /atividades/14/status</code> respondeu <strong>204</strong> e a tela mudou sem recarregar.</li>
+</ul>
+<blockquote>
+<p><strong>Nota sobre o roteiro:</strong> o CT-08 espera "200" na alteração, mas a API devolve <strong>204 No Content</strong>, que também é sucesso, só que sem corpo, como documentado no Swagger. Sugere-se trocar o texto do caso para "responde com sucesso (204)".</p>
+</blockquote>
+<h3 id="ct-09-regras-e-componentes-isolados">CT-09 — Regras e componentes isolados</h3>
+<p><strong>Resultado: passou</strong>, na mesma versão <code>42c50fc</code>.</p>
+<ul>
+<li>Back-end (<code>./mvnw test</code>): <strong>198 testes, 0 falhas, 0 erros</strong> na versão <code>42c50fc</code>; <strong>199</strong> com a correção do D2. "All coverage checks have been met" (JaCoCo): 96% das instruções e 87% dos ramos. Os casos de 0, 1 e 4 entregas concluídas de 4 estão em <code>PercentualConcluidoServiceTest</code> e <code>ProgressoServiceTest</code>.</li>
+<li>Front-end (<code>npx vitest run</code>): <strong>34 arquivos e 319 testes</strong> passando; com a correção do D1, <strong>324</strong>, com 89,76% das linhas cobertas (meta da Visão: 70%).</li>
+<li>CI do PR de integração (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/243">#243</a>): verde.</li>
+</ul>
+<h3 id="ct-10-fluxo-completo-do-aluno">CT-10 — Fluxo completo do aluno</h3>
+<p><strong>Resultado: passou.</strong> Login → Química (1 clique) → primeira entrega pendente, "Relatório de laboratório 1 corrigido", prazo 10/12, igual ao da lista → Concluir → Início. O progresso de Química subiu de 3/7 para 4/7, e o do semestre de 44% para 48%, pela regra do CT-07. Cada tela-alvo em até 2 cliques.</p>
+<h3 id="ct-11-criacao-de-conta-com-escolha-de-perfil">CT-11 — Criação de conta, com escolha de perfil</h3>
+<p><strong>Resultado: passou.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Resultado esperado</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Aluno com matrícula</td>
+<td>Conta criada, "Conta criada!" no Login</td>
+<td>Criada; o Login mostra "Conta criada!". API: <code>201</code></td>
+</tr>
+<tr>
+<td>2. Aluno sem matrícula</td>
+<td>Idem; a matrícula em branco não impede</td>
+<td>Criada. API: <code>201</code></td>
+</tr>
+<tr>
+<td>3. Representante</td>
+<td>O campo de matrícula some; a conta é criada; matrícula por fora da tela → 400</td>
+<td>O campo some ao escolher Representante; conta criada; com matrícula pela API: <code>400</code></td>
+</tr>
+<tr>
+<td>4. E-mail já cadastrado</td>
+<td>Não cria e avisa</td>
+<td>"Este e-mail já está cadastrado." API: <code>409</code></td>
+</tr>
+<tr>
+<td>5. Matrícula já usada</td>
+<td>Não cria e avisa</td>
+<td>"Esta matrícula UnB já está em uso." API: <code>409</code></td>
+</tr>
+<tr>
+<td>6. Senha curta e confirmação diferente</td>
+<td>A tela recusa; o back-end responde 400 na confirmação</td>
+<td>"A senha precisa ter pelo menos 8 caracteres." e "As senhas não conferem."; API: <code>400</code> nos dois</td>
+</tr>
+<tr>
+<td>7. Perfil Administrador pela API</td>
+<td>400, nenhuma conta criada</td>
+<td><code>400</code></td>
+</tr>
+<tr>
+<td>8. Entrar como o aluno novo</td>
+<td>Matriculado nas 5 de exemplo, com 0%</td>
+<td>As 5 matérias, progresso 0% (0 de 25)</td>
+</tr>
+<tr>
+<td>9. Entrar como o Representante novo</td>
+<td>Não está nas de exemplo; vai às telas dele</td>
+<td>Entra em <code>/representante</code>, sem turmas; <code>GET /disciplinas</code> como aluno: <code>403</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Perfil Representante sem o campo de matrícula" src="../../imagens/testes/sprint-10/ct11-3-representante-sem-matricula.png" /></p>
+<p><img alt="E-mail já cadastrado" src="../../imagens/testes/sprint-10/ct11-4-email-duplicado.png" /></p>
+<p><img alt="Aluno novo com as cinco matérias em 0%" src="../../imagens/testes/sprint-10/ct11-8-aluno-novo-inicio.png" /></p>
+<h3 id="ct-13-publicacao-de-conteudo-pelo-representante-escolar">CT-13 — Publicação de conteúdo pelo Representante Escolar</h3>
+<p><strong>Resultado: passou.</strong> Pré-condição montada pelo Administrador: "Bancos de Dados" designada ao rep1 e Química ao rep2.</p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Resultado esperado</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Lista do Representante</td>
+<td>Só as disciplinas designadas</td>
+<td>Só as designadas a ele</td>
+</tr>
+<tr>
+<td>2. Publicar a atividade</td>
+<td>Criada, com o autor registrado</td>
+<td>"Lista de exercícios 1" publicada. API: <code>201</code>, <code>"minha": true</code></td>
+</tr>
+<tr>
+<td>3. Publicar o material</td>
+<td>Criado</td>
+<td>"Slides da aula 1" publicado. API: <code>201</code></td>
+</tr>
+<tr>
+<td>4. Editar a atividade e excluir o material</td>
+<td>Edição salva; o material some</td>
+<td>Título "(revisada)" e prazo 14/12 salvos; a exclusão pede confirmação ("Os alunos deixam de ver.") e o material some</td>
+</tr>
+<tr>
+<td>5. Matricular e tirar o aluno1</td>
+<td>Entra e sai da turma</td>
+<td>"Aluno Teste 1" entra em "Alunos matriculados" e depois sai</td>
+</tr>
+<tr>
+<td>6. aluno1 abre a disciplina</td>
+<td>Vê a atividade, sem ações de publicação</td>
+<td>Vê "Lista de exercícios 1 (revisada)"; nenhum botão de publicar ou editar</td>
+</tr>
+<tr>
+<td>7. rep2 na disciplina do rep1, pela API</td>
+<td>403, conteúdo intacto</td>
+<td>Abrir, publicar, editar e excluir: <code>403</code> nos quatro</td>
+</tr>
+<tr>
+<td>8. aluno1 tenta publicar, pela API</td>
+<td>403</td>
+<td>Publicar, editar, excluir e publicar material: <code>403</code> nos quatro</td>
+</tr>
+<tr>
+<td>9. Menu de cada perfil</td>
+<td>Cada um só alcança as telas dele</td>
+<td>Representante: só "Disciplinas"; Aluno: Início, Matérias, Anotações e Agenda. O Representante em <code>/agenda</code> volta a <code>/representante</code>; o aluno em <code>/representante</code> volta ao Início</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Atividade e material publicados" src="../../imagens/testes/sprint-10/ct13-2-3-publicados.png" /></p>
+<p><img alt="Aluno vê a atividade publicada" src="../../imagens/testes/sprint-10/ct13-6-aluno-ve-atividade.png" /></p>
+<h3 id="ct-14-administracao-de-contas-e-disciplinas">CT-14 — Administração de contas e disciplinas</h3>
+<p><strong>Resultado: passou.</strong> O primeiro Administrador foi criado na subida da API, a partir de <code>CANCHA_ADMIN_EMAIL</code> e <code>CANCHA_ADMIN_SENHA</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Resultado esperado</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Tela de contas</td>
+<td>Nome, e-mail, perfil e situação</td>
+<td>Lista com os quatro dados de cada conta</td>
+</tr>
+<tr>
+<td>2. Alterar o perfil de um aluno para Representante</td>
+<td>Vale no próximo acesso</td>
+<td>"Bruno Teste agora é Representante escolar."; no login seguinte ele entra em <code>/representante</code>. Foi usada uma conta criada no CT-11, e não o aluno1, para não alterar a conta de teste usada nos outros casos</td>
+</tr>
+<tr>
+<td>3. Conceder Administrador</td>
+<td>A conta alcança a administração</td>
+<td>A conta promovida entra em <code>/admin</code>. API: <code>GET /admin/usuarios</code> → <code>200</code></td>
+</tr>
+<tr>
+<td>4. Desativar o rep1 e tentar entrar</td>
+<td>Login recusado</td>
+<td>"Conta desativada. Procure o Administrador do cAnCHA." API: <code>403</code>; o token antigo passa a receber <code>401</code></td>
+</tr>
+<tr>
+<td>5. Excluir a conta descartável</td>
+<td>Pede confirmação; some da lista</td>
+<td>"Excluir a conta de Descartavel (…)? Esta ação não pode ser desfeita." e a conta some. API: <code>204</code></td>
+</tr>
+<tr>
+<td>6. Criar e editar a disciplina</td>
+<td>Criada; nome e período salvos</td>
+<td>"Banco de Dados · 2026.2" criada e editada para "Bancos de Dados · 2027.1"</td>
+</tr>
+<tr>
+<td>7. Designar um Representante</td>
+<td>Ele passa a ver a disciplina</td>
+<td>"Representantes de Bancos de Dados salvos."; a disciplina aparece na lista do Representante</td>
+</tr>
+<tr>
+<td>8. Aluno e Representante</td>
+<td>Sem menu de administração; API 403</td>
+<td>O menu do aluno não tem administração, e <code>/admin</code> leva ao Início. API: listar, criar, desativar e excluir → <code>403</code> para Aluno e para Representante</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Contas" src="../../imagens/testes/sprint-10/ct14-1-contas.png" /></p>
+<p><img alt="Login da conta desativada" src="../../imagens/testes/sprint-10/ct14-4-login-desativada.png" /></p>
+<p><img alt="Disciplina criada e Representante designado" src="../../imagens/testes/sprint-10/ct14-6-7-disciplina-e-representante.png" /></p>
+<h2 id="3-defeitos-encontrados">3. Defeitos encontrados</h2>
+<h3 id="d1-a-tela-anotacoes-nao-reune-as-anotacoes-de-todas-as-materias">D1 — A tela Anotações não reúne as anotações de todas as matérias</h3>
+<p><strong>Issue:</strong> <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/255">#255</a>. <strong>Correção:</strong> <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258">PR #258</a>.</p>
+<p><strong>Caso:</strong> CT-06, passo 5. <strong>História:</strong> US06a (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/86">#86</a>) e US06b (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/250">#250</a>).</p>
+<p>A tela Anotações mostrava as matérias à esquerda e o caderno de <strong>uma</strong> matéria por vez. O passo 5 do CT-06 espera "a tela geral mostra as anotações das duas disciplinas, cada uma identificada pela matéria", o que a tela não fazia. O back-end já tinha o <code>GET /anotacoes</code>, com <code>disciplinaId</code> e <code>disciplinaNome</code>, mas o front-end não o usava.</p>
+<p><strong>Classificação:</strong> divergência entre o roteiro e a história. O critério 3 da US06a pede uma tela Anotações "que reúne as matérias do aluno", em que ele "escolhe a matéria, abre o caderno dela e busca", e isso a versão congelada já cumpria. Já o CT-06 (seção 6.2 da Visão) pede a vista com todas as anotações juntas. Por isso o D1 reprova o caso de teste, mas não um critério de aceitação.</p>
+<p><strong>Correção:</strong> opção <strong>"Todas as matérias"</strong> na lista da tela Anotações. Ela usa o <code>GET /anotacoes</code> e mostra cada anotação com a etiqueta da matéria, que abre o caderno dela. A busca também filtra pelo nome da matéria, e criar, editar e excluir continuam dentro da matéria. Com ela, a tela atende o critério 3 e o CT-06 ao mesmo tempo. Cinco testes novos em <code>AnotacoesPage.test.jsx</code>.</p>
+<h3 id="d2-avisos-de-recusa-do-representante-saem-genericos">D2 — Avisos de recusa do Representante saem genéricos</h3>
+<p><strong>Issue:</strong> <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/256">#256</a>. <strong>Correção:</strong> <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258">PR #258</a>.</p>
+<p><strong>Verificação:</strong> critérios 4 e 5 da US11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/248">#248</a>), conferidos pela API além dos passos do CT-13. <strong>Gravidade:</strong> impede critério de aceitação.</p>
+<table>
+<thead>
+<tr>
+<th>Critério da US11</th>
+<th>Esperado</th>
+<th>Observado na <code>42c50fc</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4. Editar ou excluir conteúdo de outra pessoa, inclusive da carga inicial</td>
+<td>HTTP 403, "Você só pode alterar o que você mesmo publicou."</td>
+<td>HTTP 403, "Acesso negado."</td>
+</tr>
+<tr>
+<td>5. Abrir ou publicar numa disciplina não designada</td>
+<td>HTTP 403, "Você não é Representante desta turma."</td>
+<td>HTTP 403, "Acesso negado."</td>
+</tr>
+</tbody>
+</table>
+<p>O serviço lançava as mensagens certas, mas o tratador global trocava toda recusa de acesso por "Acesso negado.". As telas não deixam o Representante tentar essas operações, porque os botões só aparecem no que é dele e nas turmas dele. O defeito aparece, portanto, para quem usa a API, e é nela que o critério verifica o aviso.</p>
+<p><strong>Correção:</strong> nova <code>AcessoNegadoException</code>, usada só nessas duas recusas de domínio. O tratador mostra a mensagem dela e mantém "Acesso negado." para as recusas do Spring Security, sem expor detalhes internos. Testes novos: <code>GlobalExceptionHandlerTest</code> (as duas situações) e <code>PublicacaoIntegracaoTest</code> (as mensagens dos critérios 4 e 5).</p>
+<h3 id="demais-criterios-conferidos-pela-api">Demais critérios conferidos pela API</h3>
+<table>
+<thead>
+<tr>
+<th>História</th>
+<th>Critério</th>
+<th>Observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US06a</td>
+<td>2. Título obrigatório</td>
+<td><code>400</code></td>
+</tr>
+<tr>
+<td>US06a</td>
+<td>5. Anotar em disciplina sem matrícula</td>
+<td><code>403</code></td>
+</tr>
+<tr>
+<td>US11</td>
+<td>6. Matricular quem já está na turma</td>
+<td><code>409</code>, "Aluno Teste 1 já está na turma."</td>
+</tr>
+<tr>
+<td>US11</td>
+<td>7. Administrador nas rotas do Representante</td>
+<td><code>403</code></td>
+</tr>
+<tr>
+<td>US12</td>
+<td>7. Administrador muda o próprio perfil ou se desativa</td>
+<td><code>409</code>, "Você não pode alterar o perfil da própria conta."</td>
+</tr>
+<tr>
+<td>US12</td>
+<td>8. Disciplina repetida / período inválido</td>
+<td><code>409</code>, "Já existe uma disciplina com esse nome nesse período." / <code>400</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reexecução:</strong> com as duas correções, os casos foram executados de novo do início, com banco limpo: <strong>58 de 58</strong> verificações pela interface e <strong>48 de 48</strong> pela API.</p>
+<h2 id="4-ct-12-nao-executado">4. CT-12 não executado</h2>
+<p>A US13b (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/156">#156</a>) saiu do escopo por decisão do PO em 30/11, e o <code>POST /disciplinas</code> não existe. A criação de disciplinas ficou com o Administrador e foi verificada no CT-14, passo 6. O caso continua escrito na Visão para o caso de a história ser retomada.</p>
+<h2 id="5-acessibilidade">5. Acessibilidade</h2>
+<p>Verificação automática com <strong>axe-core 4.10.3</strong> (regras WCAG 2.0 e 2.1, níveis A e AA) em 15 telas dos três perfis, no computador (1280×900) e no celular (390×844), num total de 30 auditorias. As telas: Login, Cadastro, Início, Matérias, Disciplina, Agenda, Anotações, Anotações › Todas as matérias, Configurações, Perfil, Página não encontrada, Representante, Disciplina do Representante, Contas e Disciplinas do Administrador.</p>
+<p><strong>Resultado: 30 auditorias sem violações.</strong></p>
+<p>Verificações manuais feitas na execução preliminar de 29/11 e mantidas nesta versão:
+- <code>lang="pt-BR"</code> e título por tela.
+- Ordem do Tab no Cadastro.
+- Grupo "Perfil" com <code>fieldset</code> e <code>legend</code>.
+- Botões de mostrar senha com <code>aria-pressed</code>.
+- Foco visível.</p>
+<p><strong>Limites:</strong> o axe encontra cerca de um terço dos problemas de acessibilidade. O teste com leitor de tela (NVDA ou Orca), o zoom de 200% e o reflow a 320 px não foram feitos.</p>
+<h2 id="6-situacao-para-o-aceite">6. Situação para o aceite</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defeitos encontrados</td>
+<td>2: D1 (CT-06) e D2 (US11, critérios 4 e 5)</td>
+</tr>
+<tr>
+<td>Correções</td>
+<td>As duas integradas pelo <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258">PR #258</a>, com a CI aprovada</td>
+</tr>
+<tr>
+<td>Histórias com todos os casos aprovados</td>
+<td>US06a, US06b, US11, US12 e a escolha de perfil da US13a, considerando as correções</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pendente antes da Review final:</strong>
+- repetir no <strong>ambiente publicado</strong> o passo 5 do CT-06 e a recusa do CT-13;
+- confirmar que o Render tem <code>CANCHA_ADMIN_EMAIL</code> e <code>CANCHA_ADMIN_SENHA</code>, pré-condição do CT-14;
+- ajustar no CT-08 o texto "responde 200" para "responde com sucesso (204)".</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

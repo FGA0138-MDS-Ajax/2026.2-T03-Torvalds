@@ -1,0 +1,1601 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../metricas-m1-m5-sprint-9/">
+      
+      
+        <link rel="next" href="../rodada-1-usabilidade/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Sprint 10 (M1 a M5) - Documentação</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#registro-de-metricas-sprint-10" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Documentação" class="md-header__button md-logo" aria-label="Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentação
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sprint 10 (M1 a M5)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Documentação" class="md-nav__button md-logo" aria-label="Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Documentação
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas de Reunião
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/template-ata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 1 — Definição inicial do produto e Documento de Visão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 2 — Revisão do Documento de Visão e delimitação do escopo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 3 — Preparação da apresentação do Documento de Visão e GQM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 4 — Planejamento da Sprint 4, apresentação de arquitetura e identidade visual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 5 — Estruturação do repositório e preparação da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 6 — Planejamento e distribuição das tarefas da Sprint 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 7 — Revisão da Sprint 6 e preparação da Sprint 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 8 — Redistribuição da Sprint 7 e alinhamento das pendências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 9 — Sprint Review da Sprint 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 10 — Sprint Planning da Sprint 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ata 11 — Sprint Review da Sprint 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documento-de-visao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documento de Visão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documento-de-arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documento de Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testes/relatorio-sprint-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório de execução — Sprint 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testes/rodada-1-usabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiais da rodada 1 de usabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testes/relatorio-sprint-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório de execução — Sprint 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testes/relatorio-sprint-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório de execução — Sprint 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testes/roteiro-apresentacao-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roteiro da apresentação final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../relatorio-sprints-6-e-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprints 6 e 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../relatorio-sprint-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas-m1-m5-sprint-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 9 (M1 a M12)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 10 (M1 a M5)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 10 (M1 a M5)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-valores-coletados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Valores coletados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-como-cada-valor-foi-obtido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Como cada valor foi obtido
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-analise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Análise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Análise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#o1-progresso-do-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O1 – Progresso do desenvolvimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o2-qualidade-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O2 – Qualidade técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-limitacoes-da-coleta-e-acoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Limitações da coleta e ações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rodada-1-usabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rodada 1 de usabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-valores-coletados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Valores coletados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-como-cada-valor-foi-obtido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Como cada valor foi obtido
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-analise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Análise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Análise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#o1-progresso-do-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O1 – Progresso do desenvolvimento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o2-qualidade-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O2 – Qualidade técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-limitacoes-da-coleta-e-acoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Limitações da coleta e ações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="registro-de-metricas-sprint-10">Registro de métricas — Sprint 10</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Período previsto</strong></td>
+<td>Sprint 10 (26/11 a 02/12/2026)</td>
+</tr>
+<tr>
+<td><strong>Plano de referência</strong></td>
+<td><a href="../../documento-de-visao/">Documento de Visão</a>, seção 5.1 (GQM)</td>
+</tr>
+<tr>
+<td><strong>Fontes dos dados</strong></td>
+<td><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/milestone/6">Milestone Sprint 10</a>, issues, pull requests, GitHub Actions e <a href="../../testes/relatorio-sprint-10/">relatório de execução dos testes da Sprint 10</a></td>
+</tr>
+<tr>
+<td><strong>Data do registro</strong></td>
+<td>30/11/2026; atualizado com a integração das correções do D1 e do D2 (PR #258). Os valores da M2 são revistos na Review de 02/12</td>
+</tr>
+</tbody>
+</table>
+<p>Este documento registra os valores das métricas M1 a M5 do GQM (BASILI; CALDIERA; ROMBACH, 1994) na Sprint 10, a última do projeto, e os compara com as metas da seção 5.1 do Documento de Visão. As métricas M6 a M12 dependem das rodadas de usabilidade; a rodada 2 foi cancelada (#204), e o único ponto de coleta continua sendo a <a href="../rodada-1-usabilidade/">rodada 1</a>.</p>
+<h2 id="1-valores-coletados">1. Valores coletados</h2>
+<p><strong>Quadro 1 – Valores das métricas M1 a M5 na Sprint 10</strong></p>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Meta</th>
+<th>Sprint 10 (30/11)</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 – Histórias concluídas</td>
+<td>≥ 80%</td>
+<td>80% (4 de 5)</td>
+<td>Atingida, no limite</td>
+</tr>
+<tr>
+<td>M2 – Tarefas concluídas</td>
+<td>≥ 80%</td>
+<td>86,1% (31 de 36 fechadas)</td>
+<td>Atingida; só as concluídas, 75% (27 de 36)</td>
+</tr>
+<tr>
+<td>M3 – Defeitos por sprint</td>
+<td>Queda a partir da Sprint 9</td>
+<td>2 (#255 e #256), contra 4 na Sprint 9</td>
+<td>Atingida</td>
+</tr>
+<tr>
+<td>M4 – Aprovação dos testes na CI</td>
+<td>Nenhum PR integrado com a CI falhando</td>
+<td>100% (16 de 16 execuções)</td>
+<td>Atingida</td>
+</tr>
+<tr>
+<td>M5 – Correção de defeitos</td>
+<td>100% antes da Review</td>
+<td>100% (2 de 2)</td>
+<td>Atingida</td>
+</tr>
+</tbody>
+</table>
+<p><em>Fonte: elaborado pelo grupo (2026), com dados do GitHub.</em></p>
+<h2 id="2-como-cada-valor-foi-obtido">2. Como cada valor foi obtido</h2>
+<p><strong>Quadro 2 – Origem e cálculo de cada valor</strong></p>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Origem do dado</th>
+<th>Cálculo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Histórias da milestone: US06a (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/86">#86</a>), US06b (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/250">#250</a>), US11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/248">#248</a>) e US12 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/249">#249</a>), aceitas pelo PO em 30/11; US13b (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/156">#156</a>), retirada do escopo</td>
+<td>(4 ÷ 5) × 100 = 80%. Sem a US13b no denominador, por ter sido retirada: 100%</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Issues com a label <code>tarefa</code> na milestone Sprint 10 (36). Fechadas: 31, sendo 27 concluídas e 4 não planejadas (#216, #220, #226 e #228). Abertas: #166, #206, #212, #218 e #224</td>
+<td>(31 ÷ 36) × 100 = 86,1%</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Issues <code>bug</code> abertas no período. A #200 e a #201 foram abertas em 26/11, à noite, e já constam na M3 da Sprint 9. Novos nesta sprint: D1 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/255">#255</a>) e D2 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/256">#256</a>)</td>
+<td>2 defeitos</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Execuções do workflow <code>CI</code> em pull requests para a <code>developer</code> de 26/11 a 30/11 (execuções 88 a 110)</td>
+<td>(16 ÷ 16) × 100 = 100%</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>D1 e D2 do <a href="../../testes/relatorio-sprint-10/#3-defeitos-encontrados">relatório de testes da Sprint 10</a>, corrigidos pelo <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258">PR #258</a></td>
+<td>(2 ÷ 2) × 100 = 100%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Fonte: elaborado pelo grupo (2026).</em></p>
+<h2 id="3-analise">3. Análise</h2>
+<h3 id="o1-progresso-do-desenvolvimento">O1 – Progresso do desenvolvimento</h3>
+<p><strong>M1.</strong> As quatro histórias planejadas e mantidas no escopo foram aceitas pelo PO em 30/11. A US13b saiu do escopo na mesma data, porque a criação de disciplinas passou ao Administrador (US12). Contada no denominador, a M1 fica exatamente na meta (80%).</p>
+<p><strong>Ressalva:</strong> os aceites foram registrados antes da execução dos casos de teste, e o D2 afeta os critérios 4 e 5 da US11. Pela interpretação da M5 ("defeito aberto impede o aceite da história"), a US11 dependia da correção do D2, integrada pelo PR #258; com ela, o aceite se mantém.</p>
+<p><strong>M2.</strong> A Sprint 10 teve 36 tarefas, o maior número do projeto, das quais 31 já estavam fechadas em 30/11. Das 5 abertas:</p>
+<table>
+<thead>
+<tr>
+<th>Tarefa</th>
+<th>Situação</th>
+<th>Fecha quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#224 – Executar CT-01 a CT-14</td>
+<td>Relatório pronto (este PR)</td>
+<td>Merge do relatório</td>
+</tr>
+<tr>
+<td>#206 – Métricas, Review e Retrospectiva</td>
+<td>Este registro; faltam as reuniões</td>
+<td>Retrospectiva</td>
+</tr>
+<tr>
+<td>#212 – Roteiro e ensaio da apresentação</td>
+<td>Roteiro publicado (<code>docs/testes/roteiro-apresentacao-final.md</code>)</td>
+<td>Ensaio feito</td>
+</tr>
+<tr>
+<td>#218 – Release v1.0.0</td>
+<td>Preparada no PR #247; falta o PR <code>developer</code> → <code>main</code>, a tag e as notas</td>
+<td>Publicação da release</td>
+</tr>
+<tr>
+<td>#166 – Ata da Planning da Sprint 9</td>
+<td><strong>Pendência da Sprint 9</strong>, sem PR</td>
+<td>Publicar a ata ou fechar com justificativa</td>
+</tr>
+</tbody>
+</table>
+<p>Se as quatro primeiras fecharem até a Review, a M2 sobe para 97,2% (35 de 36). A #166 é a única sem entrega em andamento.</p>
+<h3 id="o2-qualidade-tecnica">O2 – Qualidade técnica</h3>
+<p><strong>M3.</strong> A execução completa dos casos de teste encontrou dois defeitos:
+- <strong>D1:</strong> o CT-06 pede uma vista com as anotações de todas as matérias, que a tela não tinha.
+- <strong>D2:</strong> os avisos de recusa da US11 saíam como "Acesso negado.".</p>
+<p>São 2 defeitos, registrados nas issues #255 e #256 com a label <code>bug</code>, contra 4 na Sprint 9: queda, como pede a meta.</p>
+<p><strong>M4.</strong> Todas as 16 execuções da CI em PRs para a <code>developer</code> passaram. Os PRs #233 a #239 foram abertos contra outras branches e, por isso, não rodaram a CI. O código deles entrou na <code>developer</code> pelo PR #243, cuja CI passou. Nenhum código foi integrado com a CI falhando.</p>
+<p><strong>M5.</strong> As correções do D1 (front-end, 5 testes novos) e do D2 (back-end, 2 testes novos) foram integradas pelo PR #258, com a CI aprovada: lint, Prettier, 324 testes do front-end e 199 do back-end, com a cobertura do JaCoCo atendida. A M5 fica em 100% (2 de 2) antes da Review.</p>
+<h2 id="4-limitacoes-da-coleta-e-acoes">4. Limitações da coleta e ações</h2>
+<p><strong>Quadro 3 – Limitações e ações</strong></p>
+<table>
+<thead>
+<tr>
+<th>Limitação ou pendência</th>
+<th>Ação</th>
+<th>Responsável</th>
+<th>Quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aceite da US11 registrado antes do D2</td>
+<td>Registrar no aceite da US11 a correção do D2 (PR #258)</td>
+<td>Product Owner</td>
+<td>Antes da Review</td>
+</tr>
+<tr>
+<td>#166 aberta desde a Sprint 9</td>
+<td>Publicar a ata ou fechar como não planejada, com justificativa</td>
+<td>Scrum Master</td>
+<td>Antes da Review</td>
+</tr>
+<tr>
+<td>CT-08 espera 200 na conclusão, mas a API devolve 204</td>
+<td>Ajustar o texto do caso na Visão</td>
+<td>Analista de Qualidade</td>
+<td>Visão v1.8, se houver</td>
+</tr>
+<tr>
+<td>M6 a M12 sem nova coleta</td>
+<td>Registrar na Review que o projeto encerra com uma rodada de usabilidade (#204)</td>
+<td>Product Owner</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>Execução dos casos de teste feita localmente</td>
+<td>Repetir no ambiente publicado o passo 5 do CT-06 e a recusa do CT-13 depois da integração</td>
+<td>Analista de Qualidade</td>
+<td>Antes da Review</td>
+</tr>
+</tbody>
+</table>
+<p><em>Fonte: elaborado pelo grupo (2026).</em></p>
+<h2 id="referencias">Referências</h2>
+<p>BASILI, V. R.; CALDIERA, G.; ROMBACH, H. D. The Goal Question Metric approach. In: MARCINIAK, J. J. (ed.). <strong>Encyclopedia of Software Engineering</strong>. New York: John Wiley &amp; Sons, 1994. p. 528-532.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
