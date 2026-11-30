@@ -28,4 +28,9 @@ public class Aluno extends Usuario {
   public void setMatriculaUnB(String matriculaUnB) {
     this.matriculaUnB = matriculaUnB;
   }
+
+  @Override
+  public Papel getPapel() {
+    return Papel.ALUNO;
+  }
 }

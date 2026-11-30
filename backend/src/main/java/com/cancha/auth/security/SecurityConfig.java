@@ -1,5 +1,7 @@
 package com.cancha.auth.security;
 
+import com.cancha.auth.model.Papel;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -22,11 +24,13 @@ import java.util.List;
 
 /** Centraliza as regras de acesso e as origens permitidas para a API. */
 @Configuration
+@EnableMethodSecurity
 @EnableConfigurationProperties({JwtProperties.class, CorsProperties.class})
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, ContaDoToken contaDoToken)
+            throws Exception {
         return http
                 .cors(Customizer.withDefaults())
                 // A API usa token no cabeçalho, sem autenticação por cookie de sessão
@@ -46,9 +50,16 @@ public class SecurityConfig {
                                                 "/swagger-ui/**",
                                                 "/v3/api-docs/**")
                                         .permitAll()
+                                        // Gestão de contas e disciplinas (US12)
+                                        .requestMatchers("/admin/**")
+                                        .hasRole(Papel.ADMINISTRADOR_SISTEMA.name())
                                         .anyRequest()
                                         .authenticated())
-                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
+                .oauth2ResourceServer(
+                        oauth2 ->
+                                oauth2.jwt(
+                                        jwt ->
+                                                jwt.jwtAuthenticationConverter(contaDoToken)))
                 .build();
     }
 

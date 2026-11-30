@@ -4,9 +4,11 @@ import com.cancha.auth.dto.AlunoResponse;
 import com.cancha.auth.dto.CadastroRequest;
 import com.cancha.auth.dto.LoginRequest;
 import com.cancha.auth.dto.LoginResponse;
+import com.cancha.auth.dto.UsuarioResponse;
 import com.cancha.auth.exception.CadastroDuplicadoException;
 import com.cancha.auth.model.Aluno;
 import com.cancha.auth.repository.AlunoRepository;
+import com.cancha.auth.repository.UsuarioRepository;
 import com.cancha.auth.security.JwtService;
 import com.cancha.discipline.model.Matricula;
 import com.cancha.discipline.repository.DisciplinaRepository;
@@ -20,7 +22,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Gerencia cadastro, autenticação e consulta do perfil do aluno autenticado. */
+/** Gerencia cadastro, autenticação e consulta do perfil da conta autenticada. */
 @Service
 @Transactional(readOnly = true)
 public class AuthService {
@@ -34,24 +36,27 @@ public class AuthService {
                     "Métodos de Desenvolvimento de Software");
 
     private final AlunoRepository alunos;
+    private final UsuarioRepository usuarios;
     private final DisciplinaRepository disciplinas;
     private final MatriculaRepository matriculas;
     private final JwtService jwtService;
-    private final AlunoAtual alunoAtual;
+    private final UsuarioAutenticado usuarioAutenticado;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private final String hashSimulado;
 
     public AuthService(
             AlunoRepository alunos,
+            UsuarioRepository usuarios,
             DisciplinaRepository disciplinas,
             MatriculaRepository matriculas,
             JwtService jwtService,
-            AlunoAtual alunoAtual) {
+            UsuarioAutenticado usuarioAutenticado) {
         this.alunos = alunos;
+        this.usuarios = usuarios;
         this.disciplinas = disciplinas;
         this.matriculas = matriculas;
         this.jwtService = jwtService;
-        this.alunoAtual = alunoAtual;
+        this.usuarioAutenticado = usuarioAutenticado;
         this.hashSimulado = passwordEncoder.encode("comparacao-interna-sem-conta");
     }
 
@@ -98,29 +103,30 @@ public class AuthService {
     }
 
     public LoginResponse login(LoginRequest request) {
-        var aluno = alunos.findByEmail(request.email());
+        var usuario = usuarios.findByEmail(request.email());
 
         // Executa BCrypt mesmo sem encontrar o e-mail, reduzindo diferenças de tempo
-        String hash = aluno.map(a -> a.getSenhaHash()).orElse(hashSimulado);
+        String hash = usuario.map(u -> u.getSenhaHash()).orElse(hashSimulado);
         boolean senhaCorreta = passwordEncoder.matches(request.senha(), hash);
 
-        if (aluno.isEmpty() || !senhaCorreta) {
+        if (usuario.isEmpty() || !senhaCorreta) {
             throw new BadCredentialsException("E-mail ou senha inválidos");
         }
 
-        return new LoginResponse(jwtService.emitir(aluno.orElseThrow().getId()));
+        var conta = usuario.orElseThrow();
+        return new LoginResponse(jwtService.emitir(conta.getId(), conta.getPapel()));
     }
 
-    public AlunoResponse me() {
-        var aluno =
-                alunos
-                        .findById(alunoAtual.id())
+    public UsuarioResponse me() {
+        var usuario =
+                usuarios
+                        .findById(usuarioAutenticado.id())
                         .orElseThrow(
                                 () ->
                                         new AuthenticationCredentialsNotFoundException(
-                                                "Aluno autenticado não encontrado."));
+                                                "Usuário autenticado não encontrado."));
 
-        return AlunoResponse.de(aluno);
+        return UsuarioResponse.de(usuario);
     }
 
     private boolean isViolacaoDeUnicidade(Throwable ex) {
