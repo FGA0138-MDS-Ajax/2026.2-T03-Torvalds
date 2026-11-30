@@ -243,7 +243,6 @@ backend/
 │   │   │   ├── agenda/          # Entregas e prazos
 │   │   │   ├── progress/        # Cálculo do progresso do aluno
 │   │   │   ├── annotation/      # Anotações por disciplina
-│   │   │   ├── notification/    # Lembretes de prazos
 │   │   │   ├── common/          # config, dto e exception compartilhados
 │   │   │   └── CanchaApplication.java
 │   │   └── resources/
