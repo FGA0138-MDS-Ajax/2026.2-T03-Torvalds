@@ -8,7 +8,7 @@
 | **Branch publicada** | `developer` |
 | **Casos demonstrados** | CT-01 a CT-11, CT-13 e CT-14 (todos, menos o CT-12) |
 | **Roteiro de referência** | [Documento de Visão](../documento-de-visao.md), seção 6.2 |
-| **Duração prevista** | 18 a 22 minutos de demonstração |
+| **Duração prevista** | 20 a 25 minutos de demonstração, em doze blocos (0 a 11) |
 | **Atualizado em** | 30/11/2026, depois da integração das entregas da Sprint 10 (PRs #232 a #244) |
 
 Este roteiro organiza a demonstração do sistema em uma sequência única, pensada para que cada tela aberta sirva de evidência de um caso de teste da seção 6.2 do Documento de Visão. A ordem não é a numérica: ela segue o caminho natural de uso do produto, para que a navegação não precise voltar atrás.
@@ -20,7 +20,8 @@ Qualquer integrante do grupo pode conduzir a apresentação a partir deste docum
 | Preparo | Por quê |
 |---|---|
 | **Acordar o backend 5 minutos antes**, abrindo o endereço publicado e esperando a resposta | O plano gratuito do Render suspende o serviço após 15 minutos sem uso, e a primeira resposta levou **176 s** na medição da Sprint 9. É o risco **R7** do Documento de Visão. Sem esse preparo, a primeira tela da apresentação fica em branco por quase três minutos |
-| Abrir o navegador já na tela de login, **sem sessão ativa** | O CT-01 começa pela recusa de credencial inválida |
+| Abrir o navegador numa **aba anônima**, sem sessão ativa | O bloco 0 depende de o tutorial do primeiro acesso ainda não ter sido visto neste navegador: ele é guardado localmente e só dispara uma vez. Ensaiar na aba normal e apresentar na anônima |
+| Ter em mente um **e-mail novo** para a conta criada ao vivo | O bloco 0 cria uma conta na frente do professor; um e-mail já cadastrado faria o cadastro ser recusado |
 | Deixar uma segunda aba com o **resultado da CI** no GitHub Actions | Evidência do CT-09, sem precisar rodar os testes na hora |
 | Ter à mão as credenciais do `aluno1@cancha.test` e do `aluno2@cancha.test` | A senha está no README do repositório |
 | Conferir que **Química tem pelo menos uma entrega pendente** | O CT-07 depende de haver uma entrega para concluir ao vivo |
@@ -33,9 +34,25 @@ Qualquer integrante do grupo pode conduzir a apresentação a partir deste docum
 
 ## 2. Sequência da demonstração
 
+### Bloco 0 — Criar a conta e o tutorial do primeiro acesso (CT-11)
+
+**Este bloco abre a apresentação**, porque é por aqui que um aluno de verdade entra no cAnCHA pela primeira vez. Ele também adianta parte do CT-11.
+
+**O que fazer:** abrir o **Cadastro** e criar uma conta nova ao vivo, no perfil **Aluno**, com a matrícula UnB preenchida. Entrar com ela. O **tutorial do primeiro acesso abre sozinho** — percorrê-lo até o fim, sem pressa.
+
+**O que dizer:** que o tutorial não é enfeite: ele responde ao **problema 1 da rodada 1 de usabilidade**, em que os participantes não entenderam, de cara, que era preciso criar uma conta e por onde começar depois dela. A tarefa de criação de conta foi a **única reprovada no critério de tempo da M8** (2 min 17 s, acima do limite de 2 minutos). O tutorial, o destaque do botão de cadastro e o campo de senha visível vieram todos dessa medição.
+
+**O que o professor deve ver:** a conta sendo criada; o tutorial abrindo automaticamente e destacando, um a um, o Início, o painel, Matérias, Anotações, Agenda, o sino de avisos e as Configurações; e, ao fim, a conta nova já matriculada nas cinco matérias de exemplo, cada uma com **0% de progresso**.
+
+> **Por que isso vale o tempo:** é o único momento da apresentação que liga, numa frase, os testes com usuários a uma funcionalidade concreta do produto. A sequência é "medimos → achamos um problema → construímos a resposta", e ela aparece na tela, não num slide.
+>
+> O tutorial pode ser revisto a qualquer momento nas **Configurações**, o que vale mencionar: quem pulou não fica sem ele.
+
+**Atenção:** o tutorial dispara uma vez por navegador, guardado localmente. Se você ensaiar nesta mesma máquina, **ensaie numa aba anônima**, ou o tutorial não abrirá na hora da apresentação. As contas preparadas de antemão também já estão com ele marcado como visto.
+
 ### Bloco 1 — Entrada no sistema (CT-01)
 
-**O que fazer:** na tela de login, entrar primeiro com uma senha errada. Depois, entrar com a senha correta do `aluno1`.
+**O que fazer:** sair da conta nova. Na tela de login, entrar primeiro com uma senha errada. Depois, entrar com a senha correta do `aluno1`, que tem a carga de exemplo com entregas em situações variadas.
 
 **O que dizer:** que o sistema distingue a credencial inválida sem revelar qual dos dois campos está errado, e que as telas internas são protegidas.
 
@@ -45,11 +62,13 @@ Qualquer integrante do grupo pode conduzir a apresentação a partir deste docum
 
 ### Bloco 2 — Início e disciplinas (CT-02)
 
-**O que fazer:** percorrer o Início com o mouse, sem clicar, apontando os cinco cards de disciplina e a lista de próximas entregas.
+**O que fazer:** percorrer o Início com o mouse, sem clicar, apontando os cinco cards de disciplina e a lista de próximas entregas. Abrir o **sino de avisos** e mostrar as entregas mais urgentes.
 
-**O que dizer:** que as disciplinas vêm das matrículas do aluno autenticado, e que outro aluno vê outro conjunto.
+**O que dizer:** que as disciplinas vêm das matrículas do aluno autenticado, e que outro aluno vê outro conjunto. O sino lê as mesmas próximas entregas do Início, as mais urgentes primeiro.
 
-**O que o professor deve ver:** cinco cards — Matemática, Português, História, Física e Química.
+**O que o professor deve ver:** cinco cards — Matemática, Português, História, Física e Química — e o sino com as entregas que estão chegando.
+
+> **Diferença do bloco 0:** aqui o Início está cheio, com entregas em todas as situações. A conta nova do bloco 0 mostra o estado inicial, com 0%; o `aluno1` mostra o produto em uso. Vale dizer isso em voz alta, para o contraste ficar claro.
 
 ### Bloco 3 — Navegação em até 3 cliques (CT-04)
 
@@ -119,11 +138,13 @@ Este bloco fecha o **CT-10** (fluxo completo: login → disciplina → entrega �
 
 Aqui a apresentação troca de perfil. Convém **sair da conta do aluno** antes de começar.
 
-**O que fazer:** abrir o Cadastro e mostrar a **escolha de perfil** — Aluno ou Representante Escolar — e que o campo de matrícula UnB aparece só para o Aluno. Depois, entrar com a conta de Representante preparada antes: abrir a lista de disciplinas sob sua responsabilidade, **publicar uma atividade** numa delas e mostrar os **alunos da turma**.
+**O que fazer:** voltar ao Cadastro e, desta vez, escolher o perfil **Representante Escolar** — mostrando que o campo de matrícula UnB **desaparece**, porque matrícula é coisa de aluno. Depois, entrar com a conta de Representante preparada antes: abrir a lista de disciplinas sob sua responsabilidade, **publicar uma atividade** numa delas e mostrar os **alunos da turma**.
 
 **O que dizer:** que o cadastro escolhe entre dois perfis e que o terceiro, o Administrador, **não pode ser escolhido no cadastro** — a tentativa é recusada com HTTP 400 no back-end, não só escondida na tela. E que o Representante só alcança as disciplinas que o Administrador designou a ele.
 
-**O que o professor deve ver:** o campo de perfil no formulário; o campo de matrícula desaparecendo ao escolher Representante; a atividade publicada aparecendo na disciplina.
+**O que o professor deve ver:** o campo de matrícula desaparecendo ao trocar o perfil; o menu lateral do Representante, **diferente do menu do Aluno**; a atividade publicada aparecendo na disciplina.
+
+> **O bloco 0 já criou uma conta de Aluno.** Aqui a graça é o contraste: o mesmo formulário, outro perfil, outro campo, outro menu depois de entrar. Não repita a criação completa — basta trocar o perfil e apontar a diferença.
 
 > **Ponto forte:** a atividade publicada aqui pelo Representante é a mesma que o aluno veria na página da disciplina. Se o tempo permitir, vale entrar de novo como aluno e mostrar a atividade recém-publicada — fecha o ciclo entre os dois perfis.
 
@@ -152,6 +173,8 @@ Dois dos problemas encontrados **geraram correções já no produto** (PR #196),
 
 É um ponto forte: mostra que o grupo mediu usabilidade com gente de fora e agiu sobre o resultado, em vez de só afirmar que o sistema é fácil de usar.
 
+**Esta seção e o bloco 0 contam a mesma história.** Se o tempo permitir, vale ligá-las: o tutorial que o professor viu abrir sozinho é a resposta ao problema 1 desta tabela. Dito nessa ordem — primeiro a medição, depois a tela — o argumento fica mais forte do que qualquer afirmação sobre usabilidade.
+
 ## 4. O que não demonstrar, e o que dizer se for perguntado
 
 Dos catorze casos de teste, **treze são demonstráveis**. Só um ficou de fora.
@@ -168,18 +191,20 @@ Dos catorze casos de teste, **treze são demonstráveis**. Só um ficou de fora.
 
 ## 5. Divisão sugerida da fala
 
-A sequência tem onze blocos. Uma divisão possível, se o grupo quiser dividir a condução:
+A sequência tem doze blocos, do 0 ao 11. Uma divisão possível, se o grupo quiser dividir a condução:
 
 | Quem | Blocos |
 |---|---|
-| Quem conduzir a demonstração funcional | 1 a 7 (login até progresso), no perfil Aluno |
+| Quem conduzir a demonstração funcional | 0 a 7 (cadastro e tutorial até o progresso), no perfil Aluno |
 | Quem conduzir a parte técnica | 8 e 9 (integração e testes) |
 | Quem implementou os perfis | 10 e 11 (Representante e Administrador) |
 | Analista de Qualidade | Seção 3 (resultados de usabilidade) e as respostas da seção 4 |
 
-O importante é que **uma pessoa só** fique com o mouse durante os blocos 1 a 7: a contagem de cliques do CT-04 e a sequência de telas perdem o sentido se a condução trocar de mão no meio.
+O importante é que **uma pessoa só** fique com o mouse durante os blocos 0 a 7: a contagem de cliques do CT-04 e a sequência de telas perdem o sentido se a condução trocar de mão no meio.
 
-**Se o tempo apertar**, a ordem de corte é: bloco 8 (integração, resumido a uma chamada), depois a seção 3, depois o bloco 9. Os blocos 5 (Agenda), 7 (progresso) e 11 (autorização por perfil) são os que mais mostram produto e devem ser os últimos a sair.
+**Se o tempo apertar**, a ordem de corte é: bloco 8 (integração, resumido a uma chamada), depois a seção 3, depois o bloco 9. Os blocos **0** (cadastro e tutorial), 5 (Agenda), 7 (progresso) e 11 (autorização por perfil) são os que mais mostram produto e devem ser os últimos a sair.
+
+Se for preciso encurtar o bloco 0 sem perdê-lo, percorra o tutorial até o passo do painel e depois pule para o fim: os primeiros cartões já mostram o recurso, e o argumento da medição se faz numa frase.
 
 ## Referências
 
