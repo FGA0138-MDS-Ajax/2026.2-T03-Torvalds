@@ -22,11 +22,13 @@ nav:
     - "Relatório de execução — Sprint 7": "testes/relatorio-sprint-7.md"
     - "Materiais da rodada 1 de usabilidade": "testes/rodada-1-usabilidade.md"
     - "Relatório de execução — Sprint 9": "testes/relatorio-sprint-9.md"
+    - "Relatório de execução — Sprint 10": "testes/relatorio-sprint-10.md"
     - "Roteiro da apresentação final": "testes/roteiro-apresentacao-final.md"
   - Métricas:
     - "Sprints 6 e 7": "metricas/relatorio-sprints-6-e-7.md"
     - "Sprint 8": "metricas/relatorio-sprint-8.md"
     - "Sprint 9 (M1 a M12)": "metricas/metricas-m1-m5-sprint-9.md"
+    - "Sprint 10 (M1 a M5)": "metricas/metricas-m1-m5-sprint-10.md"
     - "Rodada 1 de usabilidade": "metricas/rodada-1-usabilidade.md"
 
 theme:
