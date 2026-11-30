@@ -38,7 +38,7 @@ Cada caso foi executado em dois níveis, como no [relatório da Sprint 7](relato
 | API | 48 | 48 | 0 |
 | Testes automatizados (CT-09) | 199 back-end + 324 front-end (com as correções) | todos | 0 |
 
-Na primeira execução pela interface, uma verificação falhou: o passo 5 do CT-06 (defeito **D1**). Além dos passos do roteiro, os critérios de aceitação das histórias da sprint foram conferidos pela API, o que revelou o defeito **D2**, nos avisos de recusa da US11. Os dois foram corrigidos e os casos reexecutados no mesmo dia, com banco limpo: 58 de 58 verificações pela interface e 48 de 48 pela API ([seção 3](#3-defeitos-encontrados)).
+Na primeira execução pela interface, uma verificação falhou: o passo 5 do CT-06 (defeito **D1**). Além dos passos do roteiro, os critérios de aceitação das histórias da sprint foram conferidos pela API, o que revelou o defeito **D2**, nos avisos de recusa da US11. Os dois foram registrados nas issues [#255](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/255) (D1) e [#256](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/256) (D2), corrigidos no [PR #258](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258) e os casos reexecutados no mesmo dia, com banco limpo: 58 de 58 verificações pela interface e 48 de 48 pela API ([seção 3](#3-defeitos-encontrados)).
 
 ## 2. Execução por caso
 
@@ -227,6 +227,8 @@ Todos os alvos ficam abaixo do limite de 3 do REQ-02. A ressalva do relatório d
 
 ### D1 — A tela Anotações não reúne as anotações de todas as matérias
 
+**Issue:** [#255](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/255). **Correção:** [PR #258](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258).
+
 **Caso:** CT-06, passo 5. **História:** US06a ([#86](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/86)) e US06b ([#250](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/250)).
 
 A tela Anotações mostrava as matérias à esquerda e o caderno de **uma** matéria por vez. O passo 5 do CT-06 espera "a tela geral mostra as anotações das duas disciplinas, cada uma identificada pela matéria", o que a tela não fazia. O back-end já tinha o `GET /anotacoes`, com `disciplinaId` e `disciplinaNome`, mas o front-end não o usava.
@@ -236,6 +238,8 @@ A tela Anotações mostrava as matérias à esquerda e o caderno de **uma** mat�
 **Correção:** opção **"Todas as matérias"** na lista da tela Anotações. Ela usa o `GET /anotacoes` e mostra cada anotação com a etiqueta da matéria, que abre o caderno dela. A busca também filtra pelo nome da matéria, e criar, editar e excluir continuam dentro da matéria. Com ela, a tela atende o critério 3 e o CT-06 ao mesmo tempo. Cinco testes novos em `AnotacoesPage.test.jsx`.
 
 ### D2 — Avisos de recusa do Representante saem genéricos
+
+**Issue:** [#256](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/256). **Correção:** [PR #258](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258).
 
 **Verificação:** critérios 4 e 5 da US11 ([#248](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/issues/248)), conferidos pela API além dos passos do CT-13. **Gravidade:** impede critério de aceitação.
 
@@ -285,12 +289,10 @@ Verificações manuais feitas na execução preliminar de 29/11 e mantidas nesta
 | Item | Situação |
 |---|---|
 | Defeitos encontrados | 2: D1 (CT-06) e D2 (US11, critérios 4 e 5) |
-| Correções | As duas prontas e testadas; **ainda não integradas à `developer`** |
+| Correções | As duas integradas pelo [PR #258](https://github.com/FGA0138-MDS-Ajax/2026.2-T03-Torvalds/pull/258), com a CI aprovada |
 | Histórias com todos os casos aprovados | US06a, US06b, US11, US12 e a escolha de perfil da US13a, considerando as correções |
 
 **Pendente antes da Review final:**
-- integrar as correções do D1 e do D2 na `developer` (sem isso, a M5 fica em 0%);
-- abrir uma issue `bug` para cada defeito, ligada ao caso e à história (seção 6.1 da Visão);
 - repetir no **ambiente publicado** o passo 5 do CT-06 e a recusa do CT-13;
 - confirmar que o Render tem `CANCHA_ADMIN_EMAIL` e `CANCHA_ADMIN_SENHA`, pré-condição do CT-14;
 - ajustar no CT-08 o texto "responde 200" para "responde com sucesso (204)".
