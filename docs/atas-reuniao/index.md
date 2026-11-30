@@ -18,5 +18,6 @@ Os nomes dos integrantes seguem o cadastro do projeto usado no template. Nas tra
 | [Ata 8](ata-reuniao-8.md) | Redistribuição da Sprint 7 e alinhamento das pendências | `Reunião em _T03 - Torvalds_  (5).vtt` |
 | [Ata 9](ata-reuniao-9.md) | Sprint Review da Sprint 8 | — (escrita no dia da Review) |
 | [Ata 10](ata-reuniao-10.md) | Sprint Planning da Sprint 8 (13/11) | — (escrita em 18/11, a partir do plano da reunião e da distribuição de tarefas) |
+| [Ata 11](ata-reuniao-11.md) | Sprint Review da Sprint 9 e rodada 1 de testes de usabilidade (25/11) | Transcrição da reunião de 25/11/2026 |
 
 [Template para novas atas](template-ata.md).
