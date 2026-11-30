@@ -9,9 +9,16 @@ import {
 import { useRequisicao } from '../../shared/hooks/useRequisicao'
 import { corDaDisciplina } from '../../shared/utils/coresDisciplina'
 import CadernoDaDisciplina from './CadernoDaDisciplina'
+import TodasAsAnotacoes from './TodasAsAnotacoes'
 import './AnotacoesPage.css'
 
-/** Tela do menu Anotações: disciplinas à esquerda e o caderno da escolhida. */
+// Valor de ?disciplina= que abre as anotações de todas as matérias juntas.
+const TODAS = 'todas'
+
+/**
+ * Tela do menu Anotações: disciplinas à esquerda e o caderno da escolhida, ou
+ * as anotações de todas as matérias juntas, cada uma com o nome da matéria.
+ */
 export default function AnotacoesPage() {
   const { dados, erro, carregando, tentarNovamente } =
     useRequisicao(listarDisciplinas)
@@ -45,12 +52,17 @@ export default function AnotacoesPage() {
     return <EstadoVazio mensagem="Você ainda não tem matérias." />
   }
 
+  const todas = pedida === TODAS
+
   // Sem escolha (ou com um id que não existe), abre a primeira disciplina.
-  const escolhida =
-    dados.find((disciplina) => String(disciplina.id) === pedida) ?? dados[0]
+  const escolhida = todas
+    ? null
+    : (dados.find((disciplina) => String(disciplina.id) === pedida) ?? dados[0])
 
   // A cor segue a disciplina escolhida, a mesma do cartão dela em Matérias.
-  const cor = corDaDisciplina(escolhida.nome, dados.indexOf(escolhida))
+  const cor = todas
+    ? 'lilas'
+    : corDaDisciplina(escolhida.nome, dados.indexOf(escolhida))
 
   function escolher(id) {
     setParametros({ disciplina: String(id) })
@@ -81,19 +93,31 @@ export default function AnotacoesPage() {
                 <button
                   type="button"
                   className={`anot-cartao anot-cartao-${corDaDisciplina(disciplina.nome, indice)}`}
-                  aria-pressed={disciplina.id === escolhida.id}
+                  aria-pressed={disciplina.id === escolhida?.id}
                   onClick={() => escolher(disciplina.id)}
                 >
                   {disciplina.nome}
                 </button>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                className="anot-cartao anot-cartao-todas"
+                aria-pressed={todas}
+                onClick={() => escolher(TODAS)}
+              >
+                Todas as matérias
+              </button>
+            </li>
           </ul>
         </aside>
 
         <div className="anot-principal">
           <header className="anot-cabecalho">
-            <h2 className="anot-nome">{escolhida.nome}</h2>
+            <h2 className="anot-nome">
+              {todas ? 'Todas as matérias' : escolhida.nome}
+            </h2>
             <label className="anot-busca">
               <span className="anot-so-leitor">Buscar anotações</span>
               <input
@@ -105,11 +129,18 @@ export default function AnotacoesPage() {
             </label>
           </header>
 
-          <CadernoDaDisciplina
-            key={escolhida.id}
-            disciplinaId={escolhida.id}
-            busca={busca}
-          />
+          {todas ? (
+            <TodasAsAnotacoes
+              busca={busca}
+              aoAbrirMateria={(id) => escolher(id)}
+            />
+          ) : (
+            <CadernoDaDisciplina
+              key={escolhida.id}
+              disciplinaId={escolhida.id}
+              busca={busca}
+            />
+          )}
         </div>
       </div>
     </section>
