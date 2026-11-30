@@ -529,22 +529,22 @@ Os casos usam a carga de teste do banco (`aluno1@cancha.test` e `aluno2@cancha.t
 
 - **Objetivo:** Verificar que o aluno vê só as suas disciplinas e abre cada uma.
 - **Pré-condições:** Logado como aluno1.
-- **Passos:** 1. Observar o Início. 2. Clicar no card de Métodos de Desenvolvimento de Software.
-- **Resultado esperado:** 1: 5 cards (Compiladores, Gestão e Produção da Qualidade, Projeto Integrador em Engenharia, Teoria dos Números e Métodos de Desenvolvimento de Software). 2: abre a página de MDS.
+- **Passos:** 1. Observar o Início. 2. Clicar no card de Química.
+- **Resultado esperado:** 1: 5 cards (Matemática, Português, História, Física e Química, pela carga renomeada na migration V13). 2: abre a página da disciplina escolhida.
 
 ### CT-03. Localização de entrega e material
 
 - **Objetivo:** Verificar a lista de entregas e de materiais da disciplina.
 - **Pré-condições:** Logado como aluno1; carga de entregas e materiais.
-- **Dados de entrada:** A primeira entrega pendente de MDS; o primeiro material de MDS.
-- **Passos:** 1. Abrir MDS. 2. Localizar a primeira entrega pendente. 3. Abrir o primeiro material.
+- **Dados de entrada:** A primeira entrega pendente de Química; o primeiro material de Química.
+- **Passos:** 1. Abrir Química. 2. Localizar a primeira entrega pendente. 3. Abrir o primeiro material.
 - **Resultado esperado:** 1: entregas ordenadas por prazo, cada uma com título, tipo, prazo (dd/mm) e situação; as atrasadas em destaque. 2: o prazo mostrado é o mesmo da Agenda. 3: o material abre em nova aba.
 
 ### CT-04. Limite de navegação
 
 - **Objetivo:** Contar os cliques do Início até uma disciplina, uma entrega e um material.
 - **Pré-condições:** Logado como aluno1, no Início.
-- **Dados de entrada:** Alvos: MDS, a primeira entrega pendente de MDS e o primeiro material de MDS.
+- **Dados de entrada:** Alvos: Química, a primeira entrega pendente de Química e o primeiro material de Química.
 - **Passos:** Para cada alvo, partir do Início e contar os cliques até ele aparecer.
 - **Resultado esperado:** No máximo 3 cliques para cada alvo.
 
@@ -561,15 +561,15 @@ Os casos usam a carga de teste do banco (`aluno1@cancha.test` e `aluno2@cancha.t
 - **Objetivo:** Verificar criar, editar e excluir anotação, as duas formas de consultá-las e a privacidade.
 - **Pré-condições:** Logado como aluno1, matriculado em mais de uma disciplina.
 - **Dados de entrada:** Título "Resumo GQM"; texto "Objetivo, questão, métrica"; novo texto "Objetivo, questão e métrica"; uma segunda anotação em outra disciplina.
-- **Passos:** 1. Criar a anotação em MDS. 2. Editá-la. 3. Criar uma segunda anotação em outra disciplina. 4. Abrir as anotações dentro de MDS. 5. Abrir a tela com as anotações de todas as matérias. 6. Entrar como aluno2 e abrir MDS. 7. Voltar como aluno1 e excluir a anotação de MDS.
+- **Passos:** 1. Criar a anotação em Química. 2. Editá-la. 3. Criar uma segunda anotação em outra disciplina. 4. Abrir as anotações dentro de Química. 5. Abrir a tela com as anotações de todas as matérias. 6. Entrar como aluno2 e abrir Química. 7. Voltar como aluno1 e excluir a anotação de Química.
 - **Resultado esperado:** 1: aparece na lista com a data. 2: o novo texto fica salvo. 4: dentro da matéria aparecem só as anotações dela. 5: a tela geral mostra as anotações das duas disciplinas, cada uma identificada pela matéria a que pertence. 6: aluno2 não vê nenhuma anotação do aluno1. 7: o sistema pede confirmação e a remove, e ela some das duas formas de consulta.
 
 ### CT-07. Painel de progresso
 
 - **Objetivo:** Verificar o cálculo e a atualização do progresso.
-- **Pré-condições:** Logado como aluno1; MDS com pelo menos uma entrega pendente.
-- **Dados de entrada:** Uma entrega pendente de MDS.
-- **Passos:** 1. Anotar o total de entregas e as concluídas de MDS e ler o progresso. 2. Concluir a entrega. 3. Ler de novo. 4. Ler o progresso do semestre.
+- **Pré-condições:** Logado como aluno1; Química com pelo menos uma entrega pendente.
+- **Dados de entrada:** Uma entrega pendente de Química.
+- **Passos:** 1. Anotar o total de entregas e as concluídas de Química e ler o progresso. 2. Concluir a entrega. 3. Ler de novo. 4. Ler o progresso do semestre.
 - **Resultado esperado:** 1: progresso = concluídas ÷ total × 100. 3: o valor passa a (concluídas + 1) ÷ total × 100, sem recarregar a página. 4: entregas concluídas no semestre ÷ entregas do semestre × 100.
 
 ### CT-08. Integração front-end e API
@@ -592,8 +592,8 @@ Os casos usam a carga de teste do banco (`aluno1@cancha.test` e `aluno2@cancha.t
 - **Objetivo:** Verificar o fluxo login, disciplina, entrega, conclusão e progresso.
 - **Pré-condições:** Ambiente publicado; carga de teste; ninguém logado.
 - **Dados de entrada:** Credenciais do aluno1.
-- **Passos:** 1. Entrar. 2. Abrir MDS. 3. Abrir a primeira entrega pendente e ler o prazo. 4. Concluir. 5. Voltar ao Início.
-- **Resultado esperado:** Fluxo sem erros; o prazo confere com a lista da disciplina; o progresso de MDS e o do semestre aumentam com a entrega concluída, pela regra do CT-07; cada tela-alvo em até 3 cliques.
+- **Passos:** 1. Entrar. 2. Abrir Química. 3. Abrir a primeira entrega pendente e ler o prazo. 4. Concluir. 5. Voltar ao Início.
+- **Resultado esperado:** Fluxo sem erros; o prazo confere com a lista da disciplina; o progresso de Química e o do semestre aumentam com a entrega concluída, pela regra do CT-07; cada tela-alvo em até 3 cliques.
 
 ### CT-11. Criação de conta, com escolha de perfil
 
@@ -601,11 +601,12 @@ Os casos usam a carga de teste do banco (`aluno1@cancha.test` e `aluno2@cancha.t
 - **Pré-condições:** Ambiente publicado; ninguém logado; um e-mail ainda sem conta e outro já cadastrado.
 - **Dados de entrada:** Nome, e-mail novo, senha de no mínimo 8 caracteres e a confirmação igual; uma matrícula UnB de 9 dígitos ainda não usada; um e-mail já cadastrado; uma requisição `POST /auth/cadastro` com o perfil Administrador.
 - **Passos:** 1. Abrir o Cadastro, escolher o perfil Aluno e criar uma conta com matrícula UnB preenchida. 2. Criar outra conta como Aluno, com a matrícula em branco. 3. Escolher o perfil Representante Escolar e observar o campo de matrícula UnB; criar a conta. 4. Tentar criar uma conta com um e-mail já cadastrado. 5. Tentar criar uma conta com a matrícula UnB de outra conta. 6. Enviar o formulário com a senha menor que 8 caracteres e, depois, com a confirmação diferente da senha. 7. Enviar `POST /auth/cadastro` com o perfil Administrador, por fora da tela. 8. Entrar com uma das contas de Aluno criadas e abrir o Início. 9. Entrar com a conta de Representante criada e abrir Matérias.
-- **Resultado esperado:** 1 e 2: a conta é criada e o Login mostra "Conta criada!"; a matrícula em branco não impede o cadastro. 3: o campo de matrícula UnB não é exibido para o Representante Escolar, e a conta é criada. 4: a conta não é criada e a tela avisa que o e-mail já está cadastrado. 5: a conta não é criada e a tela avisa que a matrícula já está em uso. 6: a tela recusa o envio nos dois casos; chamado direto, o back-end responde HTTP 400 também na confirmação diferente (defeito D3 do [relatório da Sprint 9](testes/relatorio-sprint-9.md), corrigido na própria Sprint 9). 7: a resposta é HTTP 400 e nenhuma conta de Administrador é criada. 8: o aluno já está matriculado nas 5 disciplinas de exemplo, cada uma com progresso 0% e nenhuma entrega concluída, e não vê dados de outro aluno. 9: o Representante não está matriculado nas disciplinas de exemplo.
+- **Resultado esperado:** 1 e 2: a conta é criada e o Login mostra "Conta criada!"; a matrícula em branco não impede o cadastro. 3: o campo de matrícula UnB não é exibido para o Representante Escolar, e a conta é criada; enviada por fora da tela, a matrícula com o perfil Representante é recusada com HTTP 400. 4: a conta não é criada e a tela avisa que o e-mail já está cadastrado. 5: a conta não é criada e a tela avisa que a matrícula já está em uso. 6: a tela recusa o envio nos dois casos; chamado direto, o back-end responde HTTP 400 também na confirmação diferente (defeito D3 do [relatório da Sprint 9](testes/relatorio-sprint-9.md), corrigido na própria Sprint 9). 7: a resposta é HTTP 400 e nenhuma conta de Administrador é criada. 8: o aluno já está matriculado nas 5 disciplinas de exemplo, cada uma com progresso 0% e nenhuma entrega concluída, e não vê dados de outro aluno. 9: o Representante não está matriculado nas disciplinas de exemplo e é levado às telas do seu perfil, não às do Aluno.
 
 ### CT-12. Criação de disciplina própria
 
 - **Objetivo:** Verificar a criação de disciplinas próprias pelo aluno, a obrigatoriedade dos campos, a recusa de repetição, o isolamento entre contas e a convivência com as disciplinas de exemplo (US13b).
+- **Situação:** Não executável na Sprint 10. A US13b não foi implementada: o `POST /disciplinas` não existe, e a criação de disciplinas ficou restrita ao Administrador (CT-14). O caso fica escrito para o caso de a história ser retomada.
 - **Pré-condições:** Ambiente publicado; logado como aluno1; uma segunda conta (aluno2) disponível.
 - **Dados de entrada:** Nome "Cálculo 1" e período letivo "2026.2".
 - **Passos:** 1. Em Matérias, abrir "Nova disciplina" e salvar com os campos em branco. 2. Informar nome e período e salvar. 3. Abrir a página da disciplina criada. 4. Abrir o Início. 5. Tentar criar de novo a mesma disciplina, com o mesmo nome e período. 6. Entrar como aluno2 e abrir Matérias. 7. Criar, como aluno2, uma disciplina com o mesmo nome e período da do aluno1.
@@ -613,19 +614,19 @@ Os casos usam a carga de teste do banco (`aluno1@cancha.test` e `aluno2@cancha.t
 
 ### CT-13. Publicação de conteúdo pelo Representante Escolar
 
-- **Objetivo:** Verificar que o Representante Escolar cria, edita e exclui entregas e materiais nas disciplinas de exemplo, e que só mexe no que ele próprio publicou (US11).
-- **Pré-condições:** Ambiente publicado; duas contas de Representante Escolar (rep1 e rep2) e uma de aluno (aluno1); disciplinas de exemplo na base.
-- **Dados de entrada:** Entrega "Lista de exercícios 1", com prazo futuro; material "Slides da aula 1", com link; alterações de título e de prazo.
-- **Passos:** 1. Entrar como rep1, abrir uma disciplina de exemplo e publicar a entrega. 2. Publicar o material na mesma disciplina. 3. Editar o título e o prazo da entrega publicada e, depois, excluir o material. 4. Entrar como aluno1 e abrir a mesma disciplina. 5. Entrar como rep2 e tentar editar e excluir a entrega publicada pelo rep1. 6. Entrar como aluno1 e tentar as mesmas operações de criar, editar e excluir pela API. 7. Conferir, em cada perfil, quais telas e ações ficam visíveis.
-- **Resultado esperado:** 1 e 2: a entrega e o material são criados e aparecem na página da disciplina. 3: a edição é salva e o material deixa de aparecer. 4: o aluno vê a entrega publicada, com prazo e situação, e não vê ações de edição. 5: as duas operações são recusadas com HTTP 403, e o conteúdo do rep1 continua intacto. 6: todas as operações são recusadas com HTTP 403. 7: cada perfil só alcança as telas correspondentes às suas permissões.
+- **Objetivo:** Verificar que o Representante Escolar publica, edita e exclui atividades e materiais nas disciplinas sob sua responsabilidade, matricula alunos na turma, e que não alcança disciplinas de outro Representante nem recursos do Aluno (US11).
+- **Pré-condições:** Ambiente publicado; duas contas de Representante Escolar (rep1 e rep2), cada uma designada pelo Administrador para disciplinas diferentes (vínculo `disciplina_representante`, migration V11); uma conta de aluno (aluno1).
+- **Dados de entrada:** Atividade "Lista de exercícios 1", com prazo futuro; material "Slides da aula 1", com link; alterações de título e de prazo; o aluno1 para matricular.
+- **Passos:** 1. Entrar como rep1 e abrir a lista das disciplinas sob sua responsabilidade. 2. Abrir uma delas e publicar a atividade. 3. Publicar o material na mesma disciplina. 4. Editar o título e o prazo da atividade e, depois, excluir o material. 5. Abrir os alunos da turma, matricular o aluno1 e, em seguida, removê-lo. 6. Entrar como aluno1, abrir a disciplina e conferir a atividade publicada. 7. Como rep2, tentar abrir e publicar numa disciplina do rep1, pela API. 8. Como aluno1, tentar as operações de publicação pela API. 9. Conferir, em cada perfil, quais telas o menu oferece.
+- **Resultado esperado:** 1: a lista traz só as disciplinas designadas ao rep1. 2 e 3: a atividade e o material são criados e aparecem na página da disciplina, com o autor registrado. 4: a edição é salva e o material deixa de aparecer. 5: o aluno passa a constar na turma e, depois, deixa de constar. 6: o aluno vê a atividade publicada, com prazo e situação, e não vê ações de publicação. 7: as operações são recusadas com HTTP 403, e o conteúdo do rep1 continua intacto. 8: todas as operações são recusadas com HTTP 403, pela restrição de papel do controlador. 9: cada perfil só alcança as telas correspondentes às suas permissões, pelas rotas por papel.
 
 ### CT-14. Administração de contas e disciplinas
 
 - **Objetivo:** Verificar que o Administrador lista contas, altera perfis, concede o perfil de Administrador, desativa e exclui contas, e cria e edita disciplinas, e que esses recursos ficam fechados aos outros perfis (US12).
 - **Pré-condições:** Ambiente publicado; uma conta de Administrador; uma conta de aluno (aluno1), uma de Representante (rep1) e uma conta descartável criada para ser excluída.
 - **Dados de entrada:** Nome "Banco de Dados" e período "2026.2" para a disciplina nova; nome corrigido "Bancos de Dados" e período "2027.1" para a edição.
-- **Passos:** 1. Entrar como Administrador e abrir a tela de gerenciamento de contas. 2. Alterar o perfil do aluno1 para Representante Escolar. 3. Conceder o perfil de Administrador a outra conta e entrar com ela. 4. Desativar a conta do rep1 e tentar entrar com ela. 5. Excluir a conta descartável. 6. Criar a disciplina nova e, em seguida, editar o nome e o período dela. 7. Entrar como aluno1 e como rep1 e procurar o menu de administração; tentar as mesmas operações pela API.
-- **Resultado esperado:** 1: a lista mostra as contas com nome, e-mail, perfil e situação. 2: o perfil é alterado e passa a valer no próximo acesso da conta. 3: a conta promovida alcança a tela de administração. 4: o login da conta desativada é recusado. 5: o sistema pede confirmação antes de excluir e, confirmado, a conta deixa de aparecer na lista. 6: a disciplina é criada e a edição de nome e período é salva. 7: o menu de administração não aparece para Aluno nem para Representante Escolar, e as operações pela API são recusadas com HTTP 403.
+- **Passos:** 1. Entrar como Administrador e abrir a tela de gerenciamento de contas. 2. Alterar o perfil do aluno1 para Representante Escolar. 3. Conceder o perfil de Administrador a outra conta e entrar com ela. 4. Desativar a conta do rep1 e tentar entrar com ela. 5. Excluir a conta descartável. 6. Criar a disciplina nova e, em seguida, editar o nome e o período dela. 7. Designar um Representante para a disciplina criada. 8. Entrar como aluno1 e como rep1 e procurar o menu de administração; tentar as mesmas operações pela API.
+- **Resultado esperado:** 1: a lista mostra as contas com nome, e-mail, perfil e situação. 2: o perfil é alterado e passa a valer no próximo acesso da conta. 3: a conta promovida alcança a tela de administração. 4: o login da conta desativada é recusado. 5: o sistema pede confirmação antes de excluir e, confirmado, a conta deixa de aparecer na lista. 6: a disciplina é criada e a edição de nome e período é salva. 7: o Representante designado passa a ver a disciplina na sua lista, pelo vínculo da V11. 8: o menu de administração não aparece para Aluno nem para Representante Escolar, e as operações pela API são recusadas com HTTP 403.
 
 ---
 

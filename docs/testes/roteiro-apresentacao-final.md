@@ -6,9 +6,10 @@
 | **Data** | 30/11/2026 |
 | **Ambiente** | [Frontend publicado](https://cancha-frontend-ew8b.onrender.com) (Render), com o [backend](https://cancha-backend-07nv.onrender.com) e o banco no Neon |
 | **Branch publicada** | `developer` |
-| **Casos demonstrados** | CT-01, CT-02, CT-03, CT-04, CT-05, CT-06, CT-07, CT-08, CT-09 e CT-10 |
+| **Casos demonstrados** | CT-01 a CT-11, CT-13 e CT-14 (todos, menos o CT-12) |
 | **Roteiro de referência** | [Documento de Visão](../documento-de-visao.md), seção 6.2 |
-| **Duração prevista** | 12 a 15 minutos de demonstração |
+| **Duração prevista** | 18 a 22 minutos de demonstração |
+| **Atualizado em** | 30/11/2026, depois da integração das entregas da Sprint 10 (PRs #232 a #244) |
 
 Este roteiro organiza a demonstração do sistema em uma sequência única, pensada para que cada tela aberta sirva de evidência de um caso de teste da seção 6.2 do Documento de Visão. A ordem não é a numérica: ela segue o caminho natural de uso do produto, para que a navegação não precise voltar atrás.
 
@@ -22,7 +23,10 @@ Qualquer integrante do grupo pode conduzir a apresentação a partir deste docum
 | Abrir o navegador já na tela de login, **sem sessão ativa** | O CT-01 começa pela recusa de credencial inválida |
 | Deixar uma segunda aba com o **resultado da CI** no GitHub Actions | Evidência do CT-09, sem precisar rodar os testes na hora |
 | Ter à mão as credenciais do `aluno1@cancha.test` e do `aluno2@cancha.test` | A senha está no README do repositório |
-| Conferir que **MDS tem pelo menos uma entrega pendente** | O CT-07 depende de haver uma entrega para concluir ao vivo |
+| Conferir que **Química tem pelo menos uma entrega pendente** | O CT-07 depende de haver uma entrega para concluir ao vivo |
+| **Confirmar que a conta de Administrador existe** e entrar com ela uma vez, antes de começar | O primeiro Administrador é criado no start da API a partir das variáveis `CANCHA_ADMIN_EMAIL` e `CANCHA_ADMIN_SENHA` do Render. **Se elas não estiverem configuradas, não existe Administrador nenhum** e os blocos 10 e 11 caem |
+| **Criar antes uma conta de Representante Escolar** e pedir ao Administrador que a designe para uma disciplina | O Representante só vê disciplinas que o Administrador designou a ele. Sem esse preparo, o bloco 10 abre uma lista vazia |
+| Ter uma **conta descartável** criada, para ser excluída ao vivo | O bloco 11 demonstra a exclusão de conta |
 | Abrir o **DevTools na aba Rede**, minimizado | Entra em cena só no CT-08 |
 
 **Contingência (R7):** se o ambiente publicado não responder, apresentar pelo ambiente local com `docker compose up`. A decisão precisa ser tomada antes de começar, não no meio da demonstração.
@@ -45,11 +49,11 @@ Qualquer integrante do grupo pode conduzir a apresentação a partir deste docum
 
 **O que dizer:** que as disciplinas vêm das matrículas do aluno autenticado, e que outro aluno vê outro conjunto.
 
-**O que o professor deve ver:** cinco cards — Compiladores, Gestão e Produção da Qualidade, Projeto Integrador em Engenharia, Teoria dos Números e Métodos de Desenvolvimento de Software.
+**O que o professor deve ver:** cinco cards — Matemática, Português, História, Física e Química.
 
 ### Bloco 3 — Navegação em até 3 cliques (CT-04)
 
-**O que fazer:** este é o bloco que exige mais disciplina de execução. **Contar os cliques em voz alta** ao ir do Início até a página de MDS.
+**O que fazer:** este é o bloco que exige mais disciplina de execução. **Contar os cliques em voz alta** ao ir do Início até a página de Química.
 
 **O que dizer:** que o limite de 3 cliques é o requisito **REQ-02**, nascido do problema de usabilidade que motivou o produto, e que ele é medido, não suposto — é a métrica **M6**, que na rodada 1 de usabilidade ficou em 2, 2 e 1 clique com os três participantes.
 
@@ -59,7 +63,7 @@ Qualquer integrante do grupo pode conduzir a apresentação a partir deste docum
 
 ### Bloco 4 — Página da disciplina (CT-03)
 
-**O que fazer:** já em MDS, mostrar a lista de entregas e, depois, abrir o primeiro material de apoio.
+**O que fazer:** já em Química, mostrar a lista de entregas e, depois, abrir o primeiro material de apoio.
 
 **O que dizer:** que as entregas saem ordenadas por prazo, com as atrasadas em destaque no topo, e que o material abre em nova aba.
 
@@ -77,7 +81,7 @@ Qualquer integrante do grupo pode conduzir a apresentação a partir deste docum
 
 ### Bloco 6 — Anotações, nas duas formas de ver (CT-06)
 
-**O que fazer:** dentro de MDS, criar uma anotação e editá-la. Depois, abrir a tela de **Anotações** no menu, onde aparecem as anotações de todas as matérias.
+**O que fazer:** dentro de Química, criar uma anotação e editá-la. Depois, abrir a tela de **Anotações** no menu, onde aparecem as anotações de todas as matérias.
 
 **O que dizer:** que a US06 tem as duas formas de consulta — o caderno da disciplina e a visão geral — e que a anotação é privada do aluno.
 
@@ -87,7 +91,7 @@ Qualquer integrante do grupo pode conduzir a apresentação a partir deste docum
 
 ### Bloco 7 — Progresso calculado ao vivo (CT-07 e CT-10)
 
-**O que fazer:** antes de clicar, **ler em voz alta** o progresso atual de MDS e o do semestre. Então concluir uma entrega pendente. Ler os dois valores de novo.
+**O que fazer:** antes de clicar, **ler em voz alta** o progresso atual de Química e o do semestre. Então concluir uma entrega pendente. Ler os dois valores de novo.
 
 **O que dizer:** que o progresso é derivado, não armazenado: é concluídas ÷ total × 100, recalculado a cada conclusão, e que a conclusão é individual — a mesma entrega pode estar concluída para um aluno e pendente para outro.
 
@@ -111,6 +115,28 @@ Este bloco fecha o **CT-10** (fluxo completo: login → disciplina → entrega �
 
 **O que o professor deve ver:** a execução verde, com os testes do back-end e do front-end.
 
+### Bloco 10 — Cadastro com escolha de perfil e o Representante Escolar (CT-11 e CT-13)
+
+Aqui a apresentação troca de perfil. Convém **sair da conta do aluno** antes de começar.
+
+**O que fazer:** abrir o Cadastro e mostrar a **escolha de perfil** — Aluno ou Representante Escolar — e que o campo de matrícula UnB aparece só para o Aluno. Depois, entrar com a conta de Representante preparada antes: abrir a lista de disciplinas sob sua responsabilidade, **publicar uma atividade** numa delas e mostrar os **alunos da turma**.
+
+**O que dizer:** que o cadastro escolhe entre dois perfis e que o terceiro, o Administrador, **não pode ser escolhido no cadastro** — a tentativa é recusada com HTTP 400 no back-end, não só escondida na tela. E que o Representante só alcança as disciplinas que o Administrador designou a ele.
+
+**O que o professor deve ver:** o campo de perfil no formulário; o campo de matrícula desaparecendo ao escolher Representante; a atividade publicada aparecendo na disciplina.
+
+> **Ponto forte:** a atividade publicada aqui pelo Representante é a mesma que o aluno veria na página da disciplina. Se o tempo permitir, vale entrar de novo como aluno e mostrar a atividade recém-publicada — fecha o ciclo entre os dois perfis.
+
+### Bloco 11 — Administração de contas e disciplinas (CT-14)
+
+**O que fazer:** entrar com a conta de Administrador. Mostrar a **lista de contas** com perfil e situação. Alterar o perfil de uma conta. **Desativar** a conta descartável e tentar entrar com ela, mostrando que o login é recusado. Depois, criar uma disciplina e **designar um Representante** para ela.
+
+**O que dizer:** que a autorização é verificada no back-end, por papel, e não apenas escondida na interface — cada rota do Administrador responde 403 para Aluno e Representante. E que o primeiro Administrador nasce de variáveis de ambiente, nunca de senha no repositório.
+
+**O que o professor deve ver:** a lista de contas, o login da conta desativada sendo recusado e a disciplina nova aparecendo para o Representante designado.
+
+> **Se quiser fechar com força:** tentar abrir `/admin` com a conta de aluno. A rota por papel devolve o aluno às telas dele. É a demonstração mais curta e mais convincente da autorização.
+
 ## 3. Se houver tempo: resultados dos testes com usuários
 
 Vale reservar dois minutos para o que não aparece na tela. A rodada 1 de usabilidade, na Sprint 9, com três estudantes de EaD:
@@ -128,32 +154,32 @@ Dois dos problemas encontrados **geraram correções já no produto** (PR #196),
 
 ## 4. O que não demonstrar, e o que dizer se for perguntado
 
-Quatro casos de teste do roteiro **não têm o que demonstrar**, porque as funcionalidades não entraram no produto. Conhecer o motivo de cada uma evita hesitação na hora da pergunta.
+Dos catorze casos de teste, **treze são demonstráveis**. Só um ficou de fora.
 
 | Caso | Funcionalidade | Situação |
 |---|---|---|
-| **CT-11** (parcial) | Criação de conta **com escolha de perfil** | A criação de conta funciona e está publicada — foi usada pelos três participantes da rodada 1. A **escolha de perfil** (#222) não entrou |
-| **CT-12** | Criar disciplinas próprias (US13b) | Não entrou. O `POST /disciplinas` não existe: o controlador só tem o `GET` |
-| **CT-13** | Representante Escolar (US11) | Não entrou |
-| **CT-14** | Administrador (US12) | Não entrou |
+| **CT-12** | Criar disciplinas próprias pelo aluno (US13b) | **Não entrou.** O `POST /disciplinas` não existe: o controlador do aluno só tem o `GET` |
 
-**O que dizer:** que os três perfis estão **modelados** na arquitetura — a classe `Usuario` é especializada em `Aluno`, `RepresentanteEscolar` e `AdministradorSistema`, com as duas últimas marcadas como previstas no diagrama de classes — e que as histórias US11 e US12 foram escritas com critérios de aceitação e quebradas em tarefas na Sprint 10, mas não houve capacidade para implementá-las no encerramento do semestre. O produto entregue cobre o **perfil Aluno por inteiro**, que é o escopo do problema que o cAnCHA se propôs a resolver.
+**O que dizer, se perguntarem pela US13b:** que a criação de disciplinas foi implementada, mas **pelo Administrador**, não pelo aluno — é o que o bloco 11 demonstra. A decisão faz sentido no modelo que o produto acabou adotando: o Administrador cria a disciplina e designa os Representantes que cuidam dela, e o Representante matricula os alunos e publica os conteúdos. Uma disciplina criada pelo próprio aluno, isolada e sem conteúdo, perdeu a função quando esse fluxo institucional entrou. A história continua no backlog, e o CT-12 fica escrito para o caso de ela ser retomada.
 
-Os casos CT-11 a CT-14 estão escritos e versionados no roteiro de testes: a documentação de teste está pronta para as funcionalidades, o que falta é a implementação.
+**Se perguntarem por que as disciplinas de exemplo são Matemática, Português e História:** a carga foi renomeada em 29/11 (migration V13) de nomes de disciplinas da UnB para nomes de matérias de escola. O produto atende o aluno de EaD em geral, e matérias escolares são mais fáceis de reconhecer numa demonstração do que "Teoria dos Números" ou "Projeto Integrador em Engenharia". Foi decisão do grupo, registrada no comentário da própria migration.
 
 **Sobre a rodada 2 de usabilidade:** foi cancelada por falta de disponibilidade da equipe no encerramento do semestre — o risco **R1** do Documento de Visão, registrado na #204. O projeto encerra com uma rodada de testes com usuários, e essa limitação está registrada no próprio relatório da rodada 1, não escondida.
 
 ## 5. Divisão sugerida da fala
 
-A sequência tem nove blocos. Uma divisão possível, se o grupo quiser dividir a condução:
+A sequência tem onze blocos. Uma divisão possível, se o grupo quiser dividir a condução:
 
 | Quem | Blocos |
 |---|---|
-| Quem conduzir a demonstração funcional | 1 a 7 (login até progresso) |
+| Quem conduzir a demonstração funcional | 1 a 7 (login até progresso), no perfil Aluno |
 | Quem conduzir a parte técnica | 8 e 9 (integração e testes) |
+| Quem implementou os perfis | 10 e 11 (Representante e Administrador) |
 | Analista de Qualidade | Seção 3 (resultados de usabilidade) e as respostas da seção 4 |
 
 O importante é que **uma pessoa só** fique com o mouse durante os blocos 1 a 7: a contagem de cliques do CT-04 e a sequência de telas perdem o sentido se a condução trocar de mão no meio.
+
+**Se o tempo apertar**, a ordem de corte é: bloco 8 (integração, resumido a uma chamada), depois a seção 3, depois o bloco 9. Os blocos 5 (Agenda), 7 (progresso) e 11 (autorização por perfil) são os que mais mostram produto e devem ser os últimos a sair.
 
 ## Referências
 
