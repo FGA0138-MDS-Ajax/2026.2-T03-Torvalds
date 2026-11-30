@@ -44,6 +44,14 @@ public class DisciplinaService {
     return doAluno.stream().map(matricula -> paraResumo(matricula, percentuais)).toList();
   }
 
+  /** Ids das disciplinas em que o aluno está matriculado, em ordem alfabética do nome. */
+  @Transactional(readOnly = true)
+  public List<Long> idsDasDisciplinasDoAluno(Long alunoId) {
+    return matriculas.listarDoAlunoComDisciplina(alunoId).stream()
+        .map(matricula -> matricula.getDisciplina().getId())
+        .toList();
+  }
+
   /** Informa se o aluno está matriculado na disciplina. */
   @Transactional(readOnly = true)
   public boolean estaMatriculado(Long alunoId, Long disciplinaId) {
