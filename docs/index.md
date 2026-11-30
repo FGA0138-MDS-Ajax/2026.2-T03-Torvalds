@@ -10,15 +10,18 @@ No EaD, quase tudo acontece dentro de ambientes virtuais e sistemas acadêmicos 
 
 ## O que já funciona
 
-A versão publicada traz:
+A versão 1.0.0, publicada no Render, traz:
 
-- **Login do aluno**, com as contas de teste.
-- **Início** com as disciplinas e as próximas entregas.
+- **Criação de conta**, com a escolha do perfil Aluno ou Representante Escolar, e **login**, também com as contas de teste.
+- **Início** com as disciplinas, as próximas entregas e o progresso do semestre, com um tutorial no primeiro acesso.
 - **Página da disciplina** com as entregas e os materiais, a no máximo 3 cliques do Início.
-- **Agenda** em estilo kanban, com as entregas de todas as disciplinas; mover um cartão muda a situação da entrega.
+- **Agenda** com as entregas de todas as disciplinas, nas vistas Mês, Semana, Lista e Quadro, com filtro por matéria; mover um cartão no Quadro muda a situação da entrega.
 - **Progresso** por disciplina e no semestre, calculado a partir das entregas concluídas.
+- **Anotações** dentro de cada matéria e na tela Anotações, que reúne as matérias, com edição, exclusão e busca.
+- **Representante Escolar**, que publica atividades e materiais e matricula os alunos nas turmas que o Administrador lhe designa.
+- **Administrador**, que gerencia as contas, os perfis e as disciplinas.
 
-Os próximos passos, como o filtro da Agenda por disciplina e a criação de conta pelo próprio aluno, estão no backlog e no cronograma do Documento de Visão.
+A criação de disciplinas pelo próprio aluno (US13b) saiu do escopo do projeto. O backlog completo e o cronograma estão no Documento de Visão.
 
 ## Onde acessar
 
@@ -32,9 +35,10 @@ Os próximos passos, como o filtro da Agenda por disciplina e a criação de con
 | [Documento de Visão](documento-de-visao.md) | Problema, escopo, backlog priorizado, cronograma das sprints, métricas e estratégia de testes |
 | [Documento de Arquitetura](documento-de-arquitetura.md) | Estilo arquitetural, tecnologias, metas e as visões de casos de uso, lógica, de classes, de componentes e de implantação |
 | [Atas de reunião](atas-reuniao/index.md) | Registro das reuniões do grupo |
-| [Relatório de testes da Sprint 7](testes/relatorio-sprint-7.md) | Execução dos casos de teste funcionais |
+| [Relatórios de testes](testes/relatorio-sprint-9.md) | Execução dos casos de teste funcionais, nas Sprints 7 e 9 |
 | [Materiais da rodada 1 de usabilidade](testes/rodada-1-usabilidade.md) | Roteiro do facilitador, gabarito, modelo de planilha do observador e formulário SUS |
-| [Registro de métricas](metricas/relatorio-sprints-6-e-7.md) | Valores das métricas do GQM por sprint |
+| [Roteiro da apresentação final](testes/roteiro-apresentacao-final.md) | Passo a passo da demonstração da versão 1.0.0, com os três perfis |
+| [Registro de métricas](metricas/metricas-m1-m5-sprint-9.md) | Valores das métricas do GQM por sprint; o da Sprint 9 reúne M1 a M12, com a rodada 1 de usabilidade |
 
 ## Como o grupo trabalha
 
