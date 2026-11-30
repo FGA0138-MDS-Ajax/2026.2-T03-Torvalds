@@ -37,6 +37,17 @@ function responder({
   listaDeDisciplinas = disciplinas,
   anotacoes = [resumo, etapas],
   falhaNasAnotacoes = false,
+  todas = [
+    { ...resumo, disciplinaId: 7, disciplinaNome: 'Compiladores' },
+    {
+      id: 3,
+      titulo: 'Planejamento da sprint',
+      texto: 'Definir o backlog.',
+      dataCriacao: '2026-10-25T08:00:00',
+      disciplinaId: 8,
+      disciplinaNome: 'Gestão de Projetos',
+    },
+  ],
   post,
   put,
   apagar,
@@ -82,6 +93,9 @@ function responder({
             criadaEm: '2026-10-25T08:00:00',
           },
         ])
+      }
+      if (url.endsWith('/anotacoes')) {
+        return json(todas)
       }
       return json([])
     }),
@@ -541,5 +555,96 @@ describe('Tela de Anotações', () => {
     expect(
       screen.getByRole('heading', { name: 'Resumo - CAP 01', level: 3 }),
     ).toBeInTheDocument()
+  })
+
+  describe('Todas as matérias', () => {
+    it('mostra as anotações de todas as matérias, cada uma com a matéria', async () => {
+      responder()
+      abrir('/anotacoes?disciplina=todas')
+
+      expect(
+        await screen.findByRole('heading', {
+          name: 'Planejamento da sprint',
+          level: 3,
+        }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('heading', { name: 'Resumo - CAP 01', level: 3 }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('button', { name: 'Abrir Compiladores' }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('button', { name: 'Abrir Gestão de Projetos' }),
+      ).toBeInTheDocument()
+      expect(screen.getByText('25/10/2026 - 08:00')).toBeInTheDocument()
+      expect(
+        screen.getByRole('heading', { name: 'Todas as matérias', level: 2 }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('button', { name: 'Todas as matérias' }),
+      ).toHaveAttribute('aria-pressed', 'true')
+      expect(fetch.mock.calls.some(([url]) => url.endsWith('/anotacoes'))).toBe(
+        true,
+      )
+    })
+
+    it('abre o caderno da matéria ao clicar no nome dela', async () => {
+      responder()
+      abrir('/anotacoes?disciplina=todas')
+
+      fireEvent.click(
+        await screen.findByRole('button', { name: 'Abrir Gestão de Projetos' }),
+      )
+
+      expect(
+        await screen.findByRole('heading', {
+          name: 'Gestão de Projetos',
+          level: 2,
+        }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('button', { name: 'Gestão de Projetos' }),
+      ).toHaveAttribute('aria-pressed', 'true')
+    })
+
+    it('a busca filtra também pelo nome da matéria', async () => {
+      responder()
+      abrir('/anotacoes?disciplina=todas&busca=gest')
+
+      expect(
+        await screen.findByRole('heading', {
+          name: 'Planejamento da sprint',
+          level: 3,
+        }),
+      ).toBeInTheDocument()
+      expect(
+        screen.queryByRole('heading', { name: 'Resumo - CAP 01', level: 3 }),
+      ).not.toBeInTheDocument()
+    })
+
+    it('avisa quando ainda não há anotações', async () => {
+      responder({ todas: [] })
+      abrir('/anotacoes?disciplina=todas')
+
+      expect(
+        await screen.findByText('Nenhuma anotação ainda.'),
+      ).toBeInTheDocument()
+    })
+
+    it('chega à visão geral pelo botão na lista de matérias', async () => {
+      responder()
+      abrir()
+      await screen.findByRole('heading', { name: 'Compiladores', level: 2 })
+
+      fireEvent.click(screen.getByRole('button', { name: 'Todas as matérias' }))
+
+      expect(
+        await screen.findByRole('heading', {
+          name: 'Planejamento da sprint',
+          level: 3,
+        }),
+      ).toBeInTheDocument()
+    })
   })
 })

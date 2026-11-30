@@ -2,20 +2,8 @@ import { useState } from 'react'
 import { Carregando, ErroCarregamento } from '../../shared/components/Estados'
 import FormularioAnotacao from './FormularioAnotacao'
 import TextoFormatado from './TextoFormatado'
+import { formatarDataHora } from './dataHora'
 import { useAnotacoes } from './useAnotacoes'
-
-const doisDigitos = (numero) => String(numero).padStart(2, '0')
-
-// Montado à mão (e não com toLocaleString) para sair igual em qualquer navegador.
-function formatarDataHora(valor) {
-  const data = new Date(valor)
-
-  if (!valor || Number.isNaN(data.getTime())) return ''
-
-  const dia = `${doisDigitos(data.getDate())}/${doisDigitos(data.getMonth() + 1)}/${data.getFullYear()}`
-
-  return `${dia} - ${doisDigitos(data.getHours())}:${doisDigitos(data.getMinutes())}`
-}
 
 const contem = (anotacao, busca) =>
   `${anotacao.titulo} ${anotacao.texto}`

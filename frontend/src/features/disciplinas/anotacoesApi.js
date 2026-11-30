@@ -17,6 +17,16 @@ export function listarAnotacoes(disciplinaId, signal) {
 }
 
 /**
+ * Anotações do aluno autenticado em todas as matérias (GET /anotacoes), cada
+ * uma com `disciplinaId` e `disciplinaNome`.
+ */
+export function listarTodasAnotacoes(signal) {
+  return requisicao('/anotacoes', { signal }).then((lista) =>
+    (lista ?? []).map(daApi),
+  )
+}
+
+/**
  * Cria uma anotação do aluno autenticado na disciplina
  * (POST /disciplinas/{id}/anotacoes). A API devolve a anotação criada.
  */

@@ -207,7 +207,9 @@ class PublicacaoIntegracaoTest {
         .andExpect(status().isForbidden());
     mockMvc
         .perform(delete("/conteudos/" + material).header("Authorization", bearer(representante)))
-        .andExpect(status().isForbidden());
+        .andExpect(status().isForbidden())
+        .andExpect(
+            jsonPath("$.mensagem").value("Você só pode alterar o que você mesmo publicou."));
   }
 
   @Test
@@ -217,7 +219,9 @@ class PublicacaoIntegracaoTest {
 
     mockMvc
         .perform(delete("/atividades/" + semAutor).header("Authorization", bearer(representante)))
-        .andExpect(status().isForbidden());
+        .andExpect(status().isForbidden())
+        .andExpect(
+            jsonPath("$.mensagem").value("Você só pode alterar o que você mesmo publicou."));
     mockMvc
         .perform(
             delete("/conteudos/" + materialSemAutor)
@@ -237,7 +241,8 @@ class PublicacaoIntegracaoTest {
                 .header("Authorization", bearer(representante))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(ATIVIDADE))
-        .andExpect(status().isForbidden());
+        .andExpect(status().isForbidden())
+        .andExpect(jsonPath("$.mensagem").value("Você não é Representante desta turma."));
     for (String rota :
         new String[] {
           "/representante/disciplinas/" + teoria, "/representante/disciplinas/" + teoria + "/alunos"
